@@ -1,46 +1,22 @@
 import { useEffect, useRef } from 'react'
-import { allLessons, courses, findCourse, lessonExercises, totalExercises } from '../data/program.js'
-import { COURSES, LESSONS, TASKS, plural } from '../lib/plural.js'
+import { allLessons, courses, findCourse, lessonExercises } from '../data/program.js'
+import { LESSONS, TASKS, plural } from '../lib/plural.js'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { countDone, countSolved, findNextLesson, isDone } from '../lib/progress.js'
 import { CourseArt } from '../components/CourseArt.jsx'
 import { ProgressBar } from '../components/ProgressBar.jsx'
 import { TopBar } from '../components/TopBar.jsx'
 
-// Главная: общий прогресс, вкладки курсов и уроки выбранного курса.
+// Главная: вкладки курсов и уроки выбранного курса. Общий прогресс — в меню.
 // id не задан — открываем курс, в котором следующий непройденный урок.
 export function CoursesPage({ id }) {
   const { state } = useProgress()
   const next = findNextLesson(allLessons, state)
   const course = findCourse(id) ?? findCourse(next?.courseId) ?? courses[0]
-  const done = countDone(allLessons, state)
 
   return (
     <main className="page">
       <TopBar />
-
-      <section className="hero-card hero-home">
-        <div className="tags">
-          <span className="tag">{plural(courses.length, COURSES)}</span>
-          <span className="tag">{plural(allLessons.length, LESSONS)}</span>
-          <span className="tag">{plural(totalExercises, TASKS)}</span>
-        </div>
-        <h1 className="hero-home-title">Фронтенд до junior</h1>
-        <p className="hero-home-text">
-          В эру ИИ и вайбкодинга код пишется быстро. Цель — понимать, что в нём происходит, и уметь на это влиять.
-        </p>
-        <ProgressBar done={done} total={allLessons.length} label="Общий прогресс" />
-        {next ? (
-          <a className="btn btn-block" href={`#/lesson/${next.id}`}>
-            <span>{done === 0 ? 'Начать' : 'Продолжить'}</span>
-            <span className="btn-sub">
-              {findCourse(next.courseId).short} · {next.title}
-            </span>
-          </a>
-        ) : (
-          <p className="hero-caption">Программа пройдена. Время оформлять кейс и идти на собеседования.</p>
-        )}
-      </section>
 
       <CourseTabs current={course.id} />
       <CoursePanel course={course} />
@@ -58,8 +34,8 @@ export function CoursesPage({ id }) {
 
 // Вкладки-чипы. Переход заменяет запись в истории, чтобы «назад»
 // не листал вкладки, а уводил туда, откуда пришёл.
-// После нажатия на чип страница прокручивается так, что чипы стоят вверху,
-// а под ними сразу начинается выбранный курс.
+// Если при смене курса чипы уже прилипли к верху, страница возвращается
+// к началу курса: иначе новый курс открылся бы с середины. Вверху страницы — без прокрутки.
 function CourseTabs({ current }) {
   const { state } = useProgress()
   const active = useRef(null)
@@ -67,10 +43,11 @@ function CourseTabs({ current }) {
   const jump = useRef(false)
   const nav = useRef(null)
 
-  // Прокрутка к месту, где чипы прилипают к верху: позиция якоря + верхний отступ чипов.
+  // Место, где чипы прилипают: позиция якоря + их верхний отступ − отступ от верха экрана.
   function scrollToTabs() {
-    const margin = parseFloat(getComputedStyle(nav.current).marginTop)
-    window.scrollTo({ top: anchor.current.getBoundingClientRect().top + window.scrollY + margin })
+    const style = getComputedStyle(nav.current)
+    const top = anchor.current.getBoundingClientRect().top + window.scrollY + parseFloat(style.marginTop) - parseFloat(style.top)
+    if (window.scrollY > top) window.scrollTo({ top })
   }
 
   useEffect(() => {

@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { courses } from '../data/program.js'
+import { allLessons, courses, findCourse, totalExercises } from '../data/program.js'
+import { COURSES, LESSONS, TASKS, plural } from '../lib/plural.js'
+import { ProgressBar } from './ProgressBar.jsx'
 import { useAccount } from '../hooks/useAccount.jsx'
 import { useProgress } from '../hooks/useProgress.jsx'
-import { countDone, findMistakes } from '../lib/progress.js'
+import { countDone, findMistakes, findNextLesson } from '../lib/progress.js'
 import { getThemePref, setThemePref, subscribeTheme } from '../lib/theme.js'
 
 // Бургер-меню: боковая панель на нативном <dialog>.
@@ -67,6 +69,8 @@ function MenuContent({ onClose }) {
         </button>
       </div>
 
+      <ProgramCard />
+
       <ul className="drawer-links">
         <li>
           <a href="#/">Главная</a>
@@ -105,6 +109,40 @@ function MenuContent({ onClose }) {
         ))}
       </ul>
     </nav>
+  )
+}
+
+// Программа целиком: цель, объём, общий прогресс и следующий урок.
+function ProgramCard() {
+  const { state } = useProgress()
+  const done = countDone(allLessons, state)
+  const next = findNextLesson(allLessons, state)
+
+  return (
+    <section className="hero-card program-card">
+      <div className="tags">
+        <span className="tag">{plural(courses.length, COURSES)}</span>
+        <span className="tag">{plural(allLessons.length, LESSONS)}</span>
+        <span className="tag">{plural(totalExercises, TASKS)}</span>
+      </div>
+      <h2 className="program-title">
+        Фронтенд до <span className="slant">Junior</span>
+      </h2>
+      <p className="program-text">
+        В эру ИИ и вайбкодинга код пишется быстро. Цель — понимать, что в нём происходит, и уметь на это влиять.
+      </p>
+      <ProgressBar done={done} total={allLessons.length} label="Общий прогресс" />
+      {next ? (
+        <a className="btn btn-block program-btn" href={`#/lesson/${next.id}`}>
+          <span>{done === 0 ? 'Начать' : 'Продолжить'}</span>
+          <span className="btn-sub">
+            {findCourse(next.courseId).short} · {next.title}
+          </span>
+        </a>
+      ) : (
+        <p className="hero-caption">Программа пройдена. Время оформлять кейс и идти на собеседования.</p>
+      )}
+    </section>
   )
 }
 
