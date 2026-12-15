@@ -17,9 +17,16 @@ export function MenuButton() {
     return () => window.removeEventListener('hashchange', close)
   }, [])
 
+  // showModal() ставит фокус на первую ссылку (аккаунт), и она выглядит выделенной.
+  // Фокусируем саму панель: клавиатурой по-прежнему можно идти по ссылкам с Tab.
+  function open() {
+    ref.current?.showModal()
+    ref.current?.focus()
+  }
+
   return (
     <>
-      <button type="button" className="burger" aria-label="Открыть меню" onClick={() => ref.current?.showModal()}>
+      <button type="button" className="burger" aria-label="Открыть меню" onClick={open}>
         <span />
         <span />
       </button>
@@ -27,8 +34,10 @@ export function MenuButton() {
         ref={ref}
         className="drawer"
         aria-label="Меню"
-        // Клик по затемнению (это сам dialog, а не его содержимое) закрывает панель.
-        onClick={(e) => e.target === ref.current && ref.current.close()}
+        tabIndex={-1}
+        // Закрывают панель клик по затемнению (это сам dialog, а не его содержимое)
+        // и клик по ссылке — даже на текущую страницу, когда хэш не меняется.
+        onClick={(e) => (e.target === ref.current || e.target.closest('a')) && ref.current.close()}
       >
         <MenuContent onClose={() => ref.current?.close()} />
       </dialog>

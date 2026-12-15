@@ -49,6 +49,6 @@ export function practiceStats(state) {
   return {
     tried: results.length,
     firstTry: results.filter((r) => r.ok).length,
-    sureWrong: results.filter((r) => r.ok === false && r.sure).length,
+    wrong: results.filter((r) => r.ok === false).length,
   }
 }
