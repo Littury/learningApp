@@ -17,10 +17,38 @@ export function findNextLesson(lessons, state) {
   return lessons.find((l) => !isDone(state, l.id))
 }
 
-export function answerKey(lessonId, index) {
+// Ключ упражнения: id урока + номер. Поэтому порядок упражнений в уроке
+// после старта лучше не менять — сдвинутся результаты.
+export function exerciseKey(lessonId, index) {
   return `${lessonId}:${index}`
 }
 
-export function countAnswers(state) {
-  return Object.values(state.answers).filter((t) => t.trim() !== '').length
+// Результат последней попытки:
+//   ok     — верно ли с первого раза
+//   sure   — был ли уверен (только у концептуальных вопросов)
+//   solved — дошёл ли в итоге до правильного ответа
+export function getResult(state, key) {
+  return state.practice[key]
+}
+
+export function countSolved(keys, state) {
+  return keys.filter((k) => state.practice[k]?.solved).length
+}
+
+// «Работа над ошибками»: всё, что не вышло с первой попытки.
+// Сначала уверенные ошибки: это заблуждения, а не пробелы, и они опаснее.
+export function findMistakes(state) {
+  return Object.entries(state.practice)
+    .filter(([, r]) => r.ok === false)
+    .sort(([, a], [, b]) => Number(Boolean(b.sure)) - Number(Boolean(a.sure)))
+    .map(([key]) => key)
+}
+
+export function practiceStats(state) {
+  const results = Object.values(state.practice)
+  return {
+    tried: results.length,
+    firstTry: results.filter((r) => r.ok).length,
+    sureWrong: results.filter((r) => r.ok === false && r.sure).length,
+  }
 }

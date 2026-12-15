@@ -1,7 +1,8 @@
 import { allLessons, findLesson, findModule } from '../data/modules.js'
 import { useProgress } from '../hooks/useProgress.jsx'
-import { isDone } from '../lib/progress.js'
-import { AnswerField } from '../components/AnswerField.jsx'
+import { exercisesFor } from '../data/practice.js'
+import { countSolved, exerciseKey, isDone } from '../lib/progress.js'
+import { Exercise } from '../components/Exercise.jsx'
 import { TopBar } from '../components/TopBar.jsx'
 import { NotFound } from './NotFound.jsx'
 
@@ -15,6 +16,9 @@ export function LessonPage({ id }) {
   const prev = allLessons[index - 1]
   const next = allLessons[index + 1]
   const done = isDone(state, id)
+  const exercises = exercisesFor(id)
+  const keys = exercises.map((_, i) => exerciseKey(id, i))
+  const solved = countSolved(keys, state)
 
   return (
     <main className="page">
@@ -60,13 +64,17 @@ export function LessonPage({ id }) {
           </section>
         )}
 
-        <section>
-          <h2>Подумай и ответь письменно</h2>
-          <p className="hint">Правильного ответа часто нет, есть аргументы. Ответы сохраняются на этом устройстве.</p>
-          {lesson.questions.map((q, i) => (
-            <AnswerField key={i} lessonId={id} index={i} question={q} />
-          ))}
-        </section>
+        {exercises.length > 0 && (
+          <section className="practice">
+            <h2>Практика</h2>
+            <p className="hint">
+              Решено {solved} из {exercises.length}. Сначала ответь сам, потом смотри разбор.
+            </p>
+            {exercises.map((ex, i) => (
+              <Exercise key={keys[i]} exKey={keys[i]} exercise={ex} number={i + 1} />
+            ))}
+          </section>
+        )}
 
         <button type="button" className={`btn${done ? ' btn-done' : ''}`} onClick={() => toggleDone(id)} aria-pressed={done}>
           {done ? '✓ Пройдено' : 'Отметить пройденным'}

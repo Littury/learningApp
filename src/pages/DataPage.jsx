@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { allLessons } from '../data/modules.js'
 import { useProgress } from '../hooks/useProgress.jsx'
-import { countAnswers, countDone } from '../lib/progress.js'
+import { countDone, practiceStats } from '../lib/progress.js'
+import { totalExercises } from '../data/practice.js'
 import { TopBar } from '../components/TopBar.jsx'
 
 // Safari может очистить данные сайта, поэтому полезно иметь копию в файле.
 export function DataPage() {
   const { state, replaceAll, reset } = useProgress()
   const [message, setMessage] = useState('')
+  const stats = practiceStats(state)
+  const oldAnswers = Object.values(state.answers).filter((t) => String(t).trim() !== '').length
 
   function exportJson() {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })
@@ -35,7 +38,7 @@ export function DataPage() {
   }
 
   function onReset() {
-    if (window.confirm('Удалить весь прогресс и ответы? Это нельзя отменить.')) {
+    if (window.confirm('Удалить весь прогресс и результаты упражнений? Это нельзя отменить.')) {
       reset()
       setMessage('Всё очищено.')
     }
@@ -47,8 +50,13 @@ export function DataPage() {
       <header className="hero">
         <h1>Мои данные</h1>
         <p>
-          Пройдено уроков: {countDone(allLessons, state)} из {allLessons.length}. Ответов: {countAnswers(state)}.
+          Пройдено уроков: {countDone(allLessons, state)} из {allLessons.length}.
         </p>
+        <p>
+          Упражнений начато: {stats.tried} из {totalExercises}, с первой попытки: {stats.firstTry}.
+          {stats.sureWrong > 0 && ` Уверенных ошибок: ${stats.sureWrong}.`}
+        </p>
+        {oldAnswers > 0 && <p className="hint">Письменные ответы из прошлой версии ({oldAnswers}) остаются в резервной копии.</p>}
       </header>
 
       <section className="card">

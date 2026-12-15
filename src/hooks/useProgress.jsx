@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { loadState, saveState, emptyState } from '../lib/storage.js'
-import { answerKey } from '../lib/progress.js'
+import { loadState, saveState, emptyState, normalize } from '../lib/storage.js'
 
 // Прогресс нужен и списку, и уроку, поэтому он живёт выше них, в контексте.
 const ProgressContext = createContext(null)
@@ -23,22 +22,32 @@ export function ProgressProvider({ children }) {
     })
   }
 
-  function setAnswer(lessonId, index, text) {
+  // Первая проверка в попытке: фиксируем, верно ли с первого раза.
+  function recordFirstTry(key, ok, sure = null) {
     setState((s) => ({
       ...s,
-      answers: { ...s.answers, [answerKey(lessonId, index)]: text },
+      practice: { ...s.practice, [key]: { ok, sure, solved: ok, at: new Date().toISOString() } },
     }))
   }
 
+  // Дошёл до правильного ответа со второй и следующих попыток.
+  function markSolved(key) {
+    setState((s) => {
+      const prev = s.practice[key]
+      if (!prev || prev.solved) return s
+      return { ...s, practice: { ...s.practice, [key]: { ...prev, solved: true } } }
+    })
+  }
+
   function replaceAll(next) {
-    setState({ done: next.done ?? {}, answers: next.answers ?? {} })
+    setState(normalize(next))
   }
 
   function reset() {
     setState(emptyState)
   }
 
-  const value = { state, toggleDone, setAnswer, replaceAll, reset }
+  const value = { state, toggleDone, recordFirstTry, markSolved, replaceAll, reset }
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
 }
 

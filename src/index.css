@@ -9,6 +9,8 @@
   --accent-soft: #eef1fd;
   --done: #2f9e44;
   --danger: #c92a2a;
+  --done-soft: #ebfbee;
+  --danger-soft: #fff5f5;
   --radius: 14px;
   --gap: 16px;
 
@@ -29,6 +31,8 @@
     --accent-soft: #1f2540;
     --done: #51cf66;
     --danger: #ff6b6b;
+    --done-soft: #16301c;
+    --danger-soft: #3a1d1d;
   }
 }
 
@@ -249,34 +253,6 @@ a.card:active {
   word-break: break-word;
 }
 
-.question {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 14px;
-}
-
-.question label {
-  font-weight: 600;
-}
-
-textarea {
-  width: 100%;
-  font: inherit;
-  font-size: 16px; /* меньше 16px — и iPhone зумит страницу при фокусе */
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  resize: vertical;
-}
-
-textarea:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
 .btn {
   display: inline-flex;
   justify-content: center;
@@ -348,6 +324,243 @@ textarea:focus {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* ——— Практика ——— */
+.practice {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exercise-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.badge {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge.is-right {
+  color: var(--done);
+  background: var(--done-soft);
+}
+
+.badge.is-wrong {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.exercise {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exercise legend,
+.exercise-q {
+  font-weight: 600;
+  padding: 0;
+  margin: 0 0 4px;
+}
+
+.code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0;
+  overflow-x: auto;
+}
+
+.options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.option {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.option input {
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.option.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.option.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  cursor: default;
+}
+
+.option.is-wrong .option-text {
+  text-decoration: line-through;
+}
+
+.option.is-right {
+  border-color: var(--done);
+  background: var(--done-soft);
+}
+
+.option.is-faded {
+  color: var(--muted);
+}
+
+.option-mark {
+  flex: 0 0 1em;
+  font-weight: 700;
+  color: var(--done);
+}
+
+.option-text {
+  display: block;
+}
+
+.option-why {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.feedback {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.feedback p {
+  margin: 0;
+}
+
+.feedback.is-right {
+  color: var(--done);
+}
+
+.feedback.is-wrong {
+  color: var(--danger);
+}
+
+.btn-small {
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.parsons-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.parsons-answer,
+.parsons-pool {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.parsons-answer {
+  min-height: 48px;
+  padding: 8px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+
+.parsons-empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 6px;
+}
+
+.parsons-line {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.parsons-line.is-code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.8rem;
+  white-space: pre-wrap; /* отступы сохраняются, длинная строка переносится */
+  overflow-wrap: anywhere;
+}
+
+.parsons-line.is-right {
+  border-color: var(--done);
+}
+
+.parsons-line.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+li.parsons-line {
+  cursor: default;
+}
+
+.review-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.review-link {
+  border-color: var(--danger);
+}
+
+.review-link strong {
+  display: block;
+  margin-top: 4px;
 }
 
 @media (min-width: 768px) {
