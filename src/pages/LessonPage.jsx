@@ -1,6 +1,5 @@
-import { allLessons, findLesson, findModule } from '../data/modules.js'
+import { allLessons, exercisesFor, findCourse, findLesson } from '../data/program.js'
 import { useProgress } from '../hooks/useProgress.jsx'
-import { exercisesFor } from '../data/practice.js'
 import { countSolved, exerciseKey, isDone } from '../lib/progress.js'
 import { Exercise } from '../components/Exercise.jsx'
 import { TopBar } from '../components/TopBar.jsx'
@@ -13,11 +12,12 @@ export function LessonPage({ id }) {
   const lesson = findLesson(id)
   if (!lesson) return <NotFound />
 
-  const module = findModule(lesson.moduleId)
+  const course = findCourse(lesson.courseId)
+  const section = course.sections.find((s) => s.lessons.some((l) => l.id === id))
   const index = allLessons.findIndex((l) => l.id === id)
   const prev = allLessons[index - 1]
   const next = allLessons[index + 1]
-  const inModule = module.lessons.findIndex((l) => l.id === id) + 1
+  const inCourse = course.lessons.findIndex((l) => l.id === id) + 1
   const done = isDone(state, id)
   const exercises = exercisesFor(id)
   const keys = exercises.map((_, i) => exerciseKey(id, i))
@@ -25,15 +25,18 @@ export function LessonPage({ id }) {
 
   return (
     <main className="page">
-      <TopBar backHref={`#/module/${module.id}`} backLabel={`Модуль ${module.num}`}>
+      <TopBar backHref={`#/course/${course.id}`} backLabel={course.short}>
         <span className="topbar-meta">
-          Урок {inModule} из {module.lessons.length}
+          Урок {inCourse} из {course.lessons.length}
         </span>
       </TopBar>
 
       <article className="stack">
         <header className="page-head">
-          <p className="eyebrow">{module.title}</p>
+          <p className="eyebrow" style={{ '--acc': course.color }}>
+            <span className="chip-dot" aria-hidden="true" />
+            {course.title} · {section.title}
+          </p>
           <h1>{lesson.title}</h1>
           <span className="tags">
             {exercises.length > 0 && (

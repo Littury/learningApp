@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { allLessons } from '../data/modules.js'
+import { allLessons, totalExercises } from '../data/program.js'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { countDone, practiceStats } from '../lib/progress.js'
-import { totalExercises } from '../data/practice.js'
 import { TopBar } from '../components/TopBar.jsx'
 
 // Safari может очистить данные сайта, поэтому полезно иметь копию в файле.

@@ -1356,3 +1356,340 @@ li.parsons-line {
     transition: none !important;
   }
 }
+
+/* ——— Курсы: вкладки, карточка курса, уроки ——— */
+
+.hero-home {
+  gap: 16px;
+}
+
+.hero-home .hero-title {
+  font-size: 1.6rem;
+  padding-top: 8px;
+}
+
+/* Кнопка с подписью второй строкой: «Продолжить» + куда именно. */
+.btn-sub {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.75;
+  font-weight: 400;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-home .btn {
+  flex-direction: column;
+  min-height: 60px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* Чипы прокручиваются по горизонтали и прилипают к верху при прокрутке. */
+.course-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 8px calc(-1 * var(--gap)) 0;
+  padding: calc(env(safe-area-inset-top) + 8px) var(--gap) 8px;
+  background: var(--bg);
+  scroll-padding-inline: var(--gap);
+}
+
+.course-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.chip.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.chip-dot {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--acc) 25%, transparent);
+}
+
+/* Курс «Карьера» тёмный: в тёмной теме его точка не видна без обводки. */
+.chip-dot.is-complete {
+  background: var(--green);
+  box-shadow: 0 0 0 2px var(--green-soft);
+}
+
+.course-card {
+  border-radius: var(--radius-xl);
+  background: color-mix(in oklab, var(--acc) 14%, var(--surface));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-art {
+  display: block;
+  width: 100%;
+  max-height: 260px;
+  padding: 12px 8px 0;
+}
+
+.course-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px var(--pad) var(--pad);
+}
+
+.course-card .tag {
+  background: var(--surface);
+}
+
+.course-title {
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  margin-top: 4px;
+}
+
+.course-tagline {
+  font-size: 1.02rem;
+  color: color-mix(in oklab, var(--ink) 75%, transparent);
+}
+
+.course-card .progress-track {
+  background: color-mix(in oklab, var(--ink) 12%, transparent);
+}
+
+.course-card .progress-fill {
+  background: var(--ink);
+}
+
+.course-card .progress-text {
+  color: var(--ink);
+}
+
+.duo {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.duo p {
+  font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+  .duo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .course-card {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .course-art {
+    flex: 0 0 46%;
+    padding: 16px 0 16px 12px;
+  }
+
+  .course-card-body {
+    padding: var(--pad) 28px var(--pad) 8px;
+  }
+}
+
+.course-section .section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-align: left;
+  font-size: 1.3rem;
+  margin: 16px 4px 0;
+}
+
+.section-num {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-row {
+  gap: 14px;
+}
+
+.lesson-row .check {
+  flex-basis: 32px;
+  height: 32px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-row.is-done .check {
+  color: #fff;
+}
+
+.lesson-row.is-next {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.lesson-row.is-next .check {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.row-body-tight {
+  gap: 6px;
+}
+
+.row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.row-meta:empty {
+  display: none;
+}
+
+.row-meta .is-solved {
+  color: var(--green);
+}
+
+.tag.tag-accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+  min-height: 22px;
+  font-size: 0.66rem;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-course {
+  flex: 1;
+}
+
+/* ——— Иллюстрации ——— */
+/* Три оттенка на каждый материал: светлый верх, средняя левая грань, тёмная правая. */
+.art {
+  --acc: var(--accent);
+  --base-t: var(--surface);
+  --base-l: color-mix(in oklab, var(--acc) 30%, var(--surface));
+  --base-r: color-mix(in oklab, var(--acc) 45%, var(--surface));
+  --paper-t: #ffffff;
+  --paper-l: #e8e8ee;
+  --paper-r: #d2d2db;
+  --ink-t: #3b3b42;
+  --ink-l: #24242a;
+  --ink-r: #141418;
+  --acc-t: color-mix(in oklab, var(--acc) 72%, white);
+  --acc-l: var(--acc);
+  --acc-r: color-mix(in oklab, var(--acc) 72%, black);
+  --soft-t: color-mix(in oklab, var(--acc) 30%, white);
+  --soft-l: color-mix(in oklab, var(--acc) 42%, white);
+  --soft-r: color-mix(in oklab, var(--acc) 55%, white);
+  --pink-c: #f91155;
+  --yellow-c: #ffc400;
+  --blue-c: #005bff;
+  --green-c: #12b76a;
+  --shade: color-mix(in oklab, var(--acc) 30%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .art {
+    --paper-t: #4a4a52;
+    --paper-l: #36363d;
+    --paper-r: #2a2a30;
+    --ink-t: #2c2c32;
+    --ink-l: #1b1b20;
+    --ink-r: #101013;
+    --acc-t: color-mix(in oklab, var(--acc) 85%, white);
+    --soft-t: color-mix(in oklab, var(--acc) 45%, #2a2a30);
+    --soft-l: color-mix(in oklab, var(--acc) 35%, #2a2a30);
+    --soft-r: color-mix(in oklab, var(--acc) 25%, #2a2a30);
+    --base-t: #2a2a30;
+    --base-l: color-mix(in oklab, var(--acc) 35%, #1b1b20);
+    --base-r: color-mix(in oklab, var(--acc) 22%, #141418);
+  }
+
+  /* Тёмный курс на тёмном фоне: акцент делаем светлее, чтобы сценка читалась. */
+  .course-card {
+    background: color-mix(in oklab, var(--acc) 22%, var(--surface));
+  }
+}
+
+.art polygon {
+  stroke-width: 0.6;
+  stroke-linejoin: round;
+}
+
+.art .shade { fill: var(--shade); stroke: none; }
+.art .none-t, .art .none-l, .art .none-r { fill: none; stroke: none; }
+.art .base-t { fill: var(--base-t); stroke: var(--base-t); }
+.art .base-l { fill: var(--base-l); stroke: var(--base-l); }
+.art .base-r { fill: var(--base-r); stroke: var(--base-r); }
+.art .paper-t { fill: var(--paper-t); stroke: var(--paper-t); }
+.art .paper-l { fill: var(--paper-l); stroke: var(--paper-l); }
+.art .paper-r { fill: var(--paper-r); stroke: var(--paper-r); }
+.art .ink-t { fill: var(--ink-t); stroke: var(--ink-t); }
+.art .ink-l { fill: var(--ink-l); stroke: var(--ink-l); }
+.art .ink-r { fill: var(--ink-r); stroke: var(--ink-r); }
+.art .acc-t { fill: var(--acc-t); stroke: var(--acc-t); }
+.art .acc-l { fill: var(--acc-l); stroke: var(--acc-l); }
+.art .acc-r { fill: var(--acc-r); stroke: var(--acc-r); }
+.art .soft-t { fill: var(--soft-t); stroke: var(--soft-t); }
+.art .soft-l { fill: var(--soft-l); stroke: var(--soft-l); }
+.art .soft-r { fill: var(--soft-r); stroke: var(--soft-r); }
+.art .pink-t { fill: color-mix(in oklab, var(--pink-c) 70%, white); stroke: none; }
+.art .pink-l, .art .pink { fill: var(--pink-c); stroke: none; }
+.art .pink-r { fill: color-mix(in oklab, var(--pink-c) 70%, black); stroke: none; }
+.art .yellow-t { fill: color-mix(in oklab, var(--yellow-c) 60%, white); stroke: none; }
+.art .yellow-l, .art .yellow { fill: var(--yellow-c); stroke: none; }
+.art .yellow-r { fill: color-mix(in oklab, var(--yellow-c) 75%, black); stroke: none; }
+.art .blue-t { fill: color-mix(in oklab, var(--blue-c) 60%, white); stroke: none; }
+.art .blue-l { fill: var(--blue-c); stroke: none; }
+.art .blue-r { fill: color-mix(in oklab, var(--blue-c) 70%, black); stroke: none; }
+.art .green-t { fill: color-mix(in oklab, var(--green-c) 65%, white); stroke: none; }
+.art .green-l, .art .green { fill: var(--green-c); stroke: none; }
+.art .green-r { fill: color-mix(in oklab, var(--green-c) 70%, black); stroke: none; }
+.art.art rect, .art.art circle, .art.art text { stroke: none; }
+.art .glyph { fill: #fff; font-family: ui-monospace, Menlo, monospace; font-weight: 700; }
+.art .glyph-acc { fill: var(--acc); font-family: ui-monospace, Menlo, monospace; font-weight: 700; }
+.art .wire { fill: none; stroke: var(--acc); stroke-width: 0.22; stroke-linecap: round; stroke-dasharray: 0.01 0.45; }
+.art .ring-line { fill: none; stroke: #fff; stroke-width: 0.12; }
+.art .arrow { fill: none; stroke: #fff; stroke-width: 0.16; stroke-linecap: round; stroke-linejoin: round; }

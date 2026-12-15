@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { modules } from '../data/modules.js'
+import { courses } from '../data/program.js'
 import { useAccount } from '../hooks/useAccount.jsx'
 import { useProgress } from '../hooks/useProgress.jsx'
-import { findMistakes } from '../lib/progress.js'
+import { countDone, findMistakes } from '../lib/progress.js'
 
 // Бургер-меню: боковая панель на нативном <dialog>.
 // showModal() даёт бесплатно фокус внутри панели, закрытие по Esc и затемнение фона.
@@ -75,12 +75,16 @@ function MenuContent({ onClose }) {
         </li>
       </ul>
 
-      <p className="drawer-label">Модули</p>
+      <p className="drawer-label">Курсы</p>
       <ul className="drawer-links drawer-links-small">
-        {modules.map((m) => (
-          <li key={m.id}>
-            <a href={`#/module/${m.id}`}>
-              <span className="muted">{m.num}</span> {m.title}
+        {courses.map((c) => (
+          <li key={c.id}>
+            <a href={`#/course/${c.id}`} style={{ '--acc': c.color }}>
+              <span className="chip-dot" aria-hidden="true" />
+              <span className="drawer-course">{c.title}</span>
+              <span className="muted">
+                {countDone(c.lessons, state)}/{c.lessons.length}
+              </span>
             </a>
           </li>
         ))}
