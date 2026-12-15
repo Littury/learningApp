@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { allLessons, courses, findCourse, lessonExercises } from '../data/program.js'
 import { LESSONS, TASKS, plural } from '../lib/plural.js'
 import { useProgress } from '../hooks/useProgress.jsx'
@@ -51,16 +51,44 @@ function CourseTabs({ current }) {
   }
 
   useEffect(() => {
-    active.current?.scrollIntoView({ block: 'nearest', inline: 'center' })
+    // Ряд чипов плавно доезжает до выбранного — вместе с плашкой. При открытии страницы — сразу.
+    active.current?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: jump.current ? 'smooth' : 'auto' })
     if (!jump.current) return
     jump.current = false
     scrollToTabs()
+  }, [current])
+
+  // Плашка активного чипа — отдельный элемент: при смене курса она переплывает
+  // к новому чипу (transition по left и width). Первый показ — без анимации.
+  const [pill, setPill] = useState(null)
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = active.current
+      if (!el) return
+      // Дробные координаты (offsetLeft округляет до пикселя — была бы щель по краю).
+      const box = nav.current.getBoundingClientRect()
+      const r = el.getBoundingClientRect()
+      const left = r.left - box.left - nav.current.clientLeft + nav.current.scrollLeft
+      setPill((prev) => ({ left, width: r.width, animate: prev !== null }))
+    }
+    place()
+    // Ширина чипов зависит от шрифта: после его загрузки пересчитываем.
+    document.fonts?.ready.then(place)
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
   }, [current])
 
   return (
     <>
       <div ref={anchor} className="tabs-anchor" aria-hidden="true" />
       <nav ref={nav} className="course-tabs" aria-label="Курсы">
+        {pill && (
+          <span
+            className={`chip-pill${pill.animate ? ' is-animated' : ''}`}
+            style={{ transform: `translateX(${pill.left}px)`, width: pill.width }}
+            aria-hidden="true"
+          />
+        )}
         {courses.map((c) => {
           const isActive = c.id === current
           const complete = countDone(c.lessons, state) === c.lessons.length
@@ -83,7 +111,7 @@ function CourseTabs({ current }) {
               }}
             >
               <span className={`chip-dot${complete ? ' is-complete' : ''}`} aria-hidden="true" />
-              {c.short}
+              <span className="chip-label">{c.short}</span>
             </a>
           )
         })}

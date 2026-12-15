@@ -1506,6 +1506,61 @@ li.parsons-line {
   color: var(--strong-ink);
 }
 
+/* Вкладки курсов: подложка чипа — ::before, над ней плывёт плашка активного,
+   а над плашкой — точка и подпись. Так плашка видна и когда проезжает мимо других чипов. */
+.course-tabs {
+  isolation: isolate;
+}
+
+.course-tabs .chip,
+.course-tabs .chip.is-active {
+  position: relative;
+  background: none;
+  transition: color 0.25s ease;
+}
+
+.course-tabs .chip::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface);
+  z-index: 0;
+}
+
+.course-tabs .chip > span {
+  position: relative;
+  z-index: 2;
+}
+
+/* Подпись белеет, когда плашка уже подплыла. */
+.course-tabs .chip.is-active {
+  transition-delay: 0.12s;
+}
+
+.chip-pill {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  height: 40px;
+  border-radius: 999px;
+  background: var(--strong);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.chip-pill.is-animated {
+  transition:
+    transform 0.38s cubic-bezier(0.3, 1.25, 0.5, 1),
+    width 0.38s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-pill.is-animated {
+    transition: none;
+  }
+}
+
 .chip-dot {
   flex: 0 0 10px;
   width: 10px;
