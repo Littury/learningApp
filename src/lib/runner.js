@@ -142,7 +142,7 @@ function runInFrame(program, html, host, onMessage, timeout) {
   const dark = document.documentElement.dataset.theme === 'dark'
   frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>
 :root{color-scheme:${dark ? 'dark' : 'light'}}
-body{font:15px/1.4 -apple-system,system-ui,sans-serif;margin:12px;color:${dark ? '#f5f5f7' : '#0c0c0d'}}
+body{font:15px/1.4 -apple-system,system-ui,sans-serif;margin:12px;color:${dark ? '#eef1f8' : '#111a2e'}}
 </style></head><body>${html}<script>
 const __post = (m) => parent.postMessage(Object.assign({ __run: ${JSON.stringify(id)} }, m), '*')
 try { new Function('__post', ${payload})(__post) }
