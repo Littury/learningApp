@@ -129,6 +129,12 @@ export function CodeTask({ exKey, exercise, initiallySolved = false, draftKey = 
         </p>
       )}
 
+      {graded && solved && !run && (
+        <p className="feedback is-right" role="status">
+          ✓ Задача решена. В редакторе — твой последний вариант кода.
+        </p>
+      )}
+
       {graded && !passed && checks >= 1 && exercise.hint && (
         <p className="hint">
           <strong>Подсказка.</strong> <Inline>{exercise.hint}</Inline>

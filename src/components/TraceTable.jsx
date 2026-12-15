@@ -10,8 +10,8 @@ import { Inline } from './Md.jsx'
 
 const cellValue = (c) => (typeof c === 'string' ? c : c.v)
 const isGiven = (c) => typeof c === 'object' && c.given
-// Пробелы не важны, кавычки любые: 'a', "a", «a» — одно и то же.
-const norm = (s) => s.replace(/\s+/g, '').replace(/[“”«»'‘’`]/g, '"')
+// Пробелы и кавычки не важны: string, 'string', «string» — один ответ.
+const norm = (s) => s.replace(/\s+/g, '').replace(/[“”«»'‘’`"]/g, '')
 
 export function TraceTable({ exKey, exercise, initiallySolved }) {
   const { recordFirstTry, markSolved } = useProgress()

@@ -12,10 +12,28 @@ function run(code, tests = [], setup = '', wait = 50) {
   return new Promise((resolve) => {
     const logs = []
     let finished = false
-    const finish = (r) => { if (!finished) { finished = true; clearTimeout(timer); resolve(r) } }
+    const finish = (r) => {
+      if (finished) return
+      finished = true
+      clearTimeout(timer)
+      for (const [id, clear] of timers) clear(id)
+      resolve(r)
+    }
     const post = (m) => (m.type === 'done' ? finish({ ...m, logs }) : logs.push(m.text ?? m.args?.join(' ') ?? JSON.stringify(m)))
+    // Таймеры программы учитываем, чтобы после прогона остановить «вечные» setInterval.
+    const timers = new Set()
+    const track = (fn, clear) => (...args) => { const id = fn(...args); timers.add([id, clear]); return id }
     const timer = setTimeout(() => finish({ error: { kind: 'timeout' }, logs, results: [] }), 4000)
-    const context = vm.createContext({ __hostPost: post, setTimeout, clearTimeout, setInterval, clearInterval, queueMicrotask, structuredClone, URL })
+    const context = vm.createContext({
+      __hostPost: post,
+      setTimeout: track(setTimeout, clearTimeout),
+      setInterval: track(setInterval, clearInterval),
+      clearTimeout,
+      clearInterval,
+      queueMicrotask,
+      structuredClone,
+      URL,
+    })
     try {
       // Синхронная часть программы выполняется внутри runInContext, поэтому вечный цикл обрывает timeout.
       vm.runInContext(`(function (__post) {${buildProgram(code, tests, wait, setup ?? '')}\n})(__hostPost)`, context, { timeout: 2000 })
@@ -27,6 +45,49 @@ function run(code, tests = [], setup = '', wait = 50) {
 
 let errs = 0
 let checked = 0
+
+// Структура шагов: id, обязательные поля, размеры таблиц трассировки и номера строк в ревью.
+const STAGES = new Set(['predict', 'run', 'investigate', 'modify', 'make', 'challenge'])
+const REQUIRED = {
+  text: ['md'],
+  playground: ['id', 'code'],
+  concept: ['id', 'q', 'options'],
+  parsons: ['id', 'q', 'lines'],
+  code: ['id', 'task', 'starter', 'tests', 'solution'],
+  bugfix: ['id', 'task', 'symptom', 'starter', 'tests', 'solution'],
+  trace: ['id', 'q', 'code', 'columns', 'rows'],
+  review: ['id', 'q', 'code', 'issues'],
+}
+function problem(where, text) {
+  errs++
+  console.log('✗', where, text)
+}
+for (const lesson of allLessons) {
+  const ids = new Set()
+  for (const step of lesson.steps ?? []) {
+    const where = `${lesson.id}:${step.id ?? step.type}`
+    if (!STAGES.has(step.stage)) problem(where, `неизвестный этап ${step.stage}`)
+    const need = REQUIRED[step.type]
+    if (!need) problem(where, `неизвестный тип ${step.type}`)
+    for (const f of need ?? []) if (step[f] == null) problem(where, `нет поля ${f}`)
+    if (step.id) {
+      if (ids.has(step.id)) problem(where, 'повторяется id')
+      ids.add(step.id)
+    }
+    if (step.type === 'concept' && step.options.filter((o) => o.ok).length !== 1) problem(where, 'верных вариантов должно быть ровно 1')
+    if (step.type === 'trace') {
+      for (const r of step.rows) if (r.cells.length !== step.columns.length) problem(where, `в строке «${r.label}» ${r.cells.length} ячеек вместо ${step.columns.length}`)
+    }
+    if (step.type === 'review') {
+      const count = step.code.split('\n').length
+      const bad = [...step.issues.flatMap((i) => i.lines), ...Object.keys(step.fine ?? {}).map(Number)].filter((n) => n < 1 || n > count || !step.code.split('\n')[n - 1].trim())
+      if (bad.length) problem(where, `строки ${bad} вне кода или пустые`)
+      const issueLines = new Set(step.issues.flatMap((i) => i.lines))
+      for (const n of Object.keys(step.fine ?? {})) if (issueLines.has(Number(n))) problem(where, `строка ${n} одновременно и проблема, и «нормально»`)
+    }
+  }
+}
+
 for (const lesson of allLessons) {
   for (const step of lesson.steps ?? []) {
     const where = `${lesson.id}:${step.id ?? step.type}`

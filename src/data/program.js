@@ -41,9 +41,12 @@ import pwa from './courses/pwa.js'
 import ts from './courses/ts.js'
 import career from './courses/career.js'
 import jsSteps1 from './courses/js.steps-1.js'
+import jsSteps2 from './courses/js.steps-2.js'
+import jsSteps3 from './courses/js.steps-3.js'
+import jsSteps4 from './courses/js.steps-4.js'
 
 // Шаги уроков по PRIMM лежат в отдельных файлах (они большие) и подмешиваются по id урока.
-const steps = { ...jsSteps1 }
+const steps = { ...jsSteps1, ...jsSteps2, ...jsSteps3, ...jsSteps4 }
 
 function withSteps(course) {
   return {
