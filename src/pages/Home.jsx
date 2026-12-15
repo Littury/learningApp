@@ -1,12 +1,13 @@
 import { modules, allLessons } from '../data/modules.js'
 import { useProgress } from '../hooks/useProgress.jsx'
-import { countDone, findNextLesson } from '../lib/progress.js'
+import { countDone, findMistakes, findNextLesson } from '../lib/progress.js'
 import { ProgressBar } from '../components/ProgressBar.jsx'
 
 export function Home() {
   const { state } = useProgress()
   const done = countDone(allLessons, state)
   const next = findNextLesson(allLessons, state)
+  const mistakes = findMistakes(state).length
   const nextModule = next && modules.find((m) => m.id === next.moduleId)
 
   return (
@@ -48,6 +49,13 @@ export function Home() {
           ))}
         </ul>
       </section>
+
+      {mistakes > 0 && (
+        <a className="card review-link" href="#/review">
+          <span className="eyebrow">Работа над ошибками</span>
+          <strong>Не вышло с первой попытки: {mistakes}</strong>
+        </a>
+      )}
 
       <footer className="footer">
         <a href="#/data">Мои данные и резервная копия</a>

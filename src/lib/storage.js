@@ -3,18 +3,24 @@
 
 const KEY = 'learn-frontend:v1'
 
-export const emptyState = { done: {}, answers: {} }
+// answers — письменные ответы из первой версии. В интерфейсе их больше нет,
+// но мы их не выбрасываем: они остаются в резервной копии.
+export const emptyState = { done: {}, practice: {}, answers: {} }
+
+export function normalize(data) {
+  return {
+    done: data?.done ?? {},
+    practice: data?.practice ?? {},
+    answers: data?.answers ?? {},
+  }
+}
 
 export function loadState() {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return emptyState
-    const parsed = JSON.parse(raw)
-    // Если формат неожиданный, не падаем, а начинаем с чистого листа.
-    return {
-      done: parsed.done ?? {},
-      answers: parsed.answers ?? {},
-    }
+    // Если формат неожиданный, не падаем, а берём то, что узнали.
+    return normalize(JSON.parse(raw))
   } catch {
     return emptyState
   }
