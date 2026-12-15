@@ -372,11 +372,6 @@ a.card:active,
   color: var(--muted);
 }
 
-.review-link {
-  outline: 2px solid var(--pink);
-  outline-offset: -2px;
-}
-
 .grid,
 .list {
   list-style: none;

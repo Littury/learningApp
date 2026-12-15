@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { allLessons, courses, findCourse, lessonExercises, totalExercises } from '../data/program.js'
 import { COURSES, LESSONS, TASKS, plural } from '../lib/plural.js'
 import { useProgress } from '../hooks/useProgress.jsx'
-import { countDone, countSolved, findMistakes, findNextLesson, isDone } from '../lib/progress.js'
+import { countDone, countSolved, findNextLesson, isDone } from '../lib/progress.js'
 import { CourseArt } from '../components/CourseArt.jsx'
 import { ProgressBar } from '../components/ProgressBar.jsx'
 import { TopBar } from '../components/TopBar.jsx'
@@ -14,7 +14,6 @@ export function CoursesPage({ id }) {
   const next = findNextLesson(allLessons, state)
   const course = findCourse(id) ?? findCourse(next?.courseId) ?? courses[0]
   const done = countDone(allLessons, state)
-  const mistakes = findMistakes(state).length
 
   return (
     <main className="page">
@@ -42,18 +41,6 @@ export function CoursesPage({ id }) {
           <p className="hero-caption">Программа пройдена. Время оформлять кейс и идти на собеседования.</p>
         )}
       </section>
-
-      {mistakes > 0 && (
-        <a className="card row-card review-link" href="#/review">
-          <span className="row-body">
-            <span className="tag tag-pink">Работа над ошибками</span>
-            <strong className="row-title">Не вышло с первой попытки: {mistakes}</strong>
-          </span>
-          <span className="row-arrow" aria-hidden="true">
-            →
-          </span>
-        </a>
-      )}
 
       <CourseTabs current={course.id} />
       <CoursePanel course={course} />
