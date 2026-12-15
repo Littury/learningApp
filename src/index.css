@@ -417,10 +417,15 @@ a.card:active,
   background: var(--bg);
 }
 
-.tag-dark,
 .hero-card .tag {
   background: var(--hero-tag);
   color: var(--hero-ink);
+}
+
+/* Контрастная плашка на обычной карточке: инверсия темы. */
+.tag.tag-dark {
+  background: var(--ink);
+  color: var(--surface);
 }
 
 .tag.tag-pink {
@@ -1693,3 +1698,549 @@ li.parsons-line {
 .art .wire { fill: none; stroke: var(--acc); stroke-width: 0.22; stroke-linecap: round; stroke-dasharray: 0.01 0.45; }
 .art .ring-line { fill: none; stroke: #fff; stroke-width: 0.12; }
 .art .arrow { fill: none; stroke: #fff; stroke-width: 0.16; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ——— Урок по PRIMM: этапы и теория ——— */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.stage-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.stage-num {
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage-challenge .stage-num {
+  background: var(--pink);
+  color: #fff;
+}
+
+.stage-title {
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.stage-hint {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* Теория: читаемая колонка текста. */
+.md {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.md h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 6px 0 -4px;
+}
+
+.md ul,
+.md ol {
+  margin: 0;
+  padding-left: 1.3em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.md code {
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 1px 5px;
+}
+
+.md .code {
+  margin: 2px 0;
+}
+
+.md a {
+  color: var(--accent);
+}
+
+/* Врезка: важное, частая ошибка, что делает Claude. */
+.note {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-m) var(--radius-m) 0;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+
+.note code {
+  background: var(--surface);
+}
+
+.theory {
+  padding: 22px var(--pad);
+}
+
+/* ——— Редактор кода ——— */
+
+.editor {
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--hero-bg);
+}
+
+.editor-keys {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 8px;
+  background: #1c1c20;
+  border-bottom: 1px solid #2c2c31;
+}
+
+.editor-keys::-webkit-scrollbar {
+  display: none;
+}
+
+.editor-keys button {
+  flex: 0 0 auto;
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 10px;
+  background: #2c2c31;
+  color: #f5f5f7;
+  font: 600 0.95rem ui-monospace, 'SF Mono', Menlo, monospace;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.editor-keys button:active {
+  background: var(--accent);
+}
+
+.editor-fallback,
+.editor .cm-editor {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  /* 16px: меньший шрифт заставляет iPhone приближать страницу при фокусе. */
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.editor-fallback {
+  margin: 0;
+  padding: 12px 16px;
+  color: #e8e8ea;
+  white-space: pre-wrap;
+}
+
+.editor .cm-editor {
+  background: transparent;
+  color: #e8e8ea;
+  max-height: 60vh;
+}
+
+.editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+.editor .cm-scroller {
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+.editor .cm-content {
+  padding: 10px 0;
+  caret-color: #fff;
+}
+
+.editor .cm-gutters {
+  /* Непрозрачный фон: при горизонтальной прокрутке код уезжает под номера строк. */
+  background: var(--hero-bg);
+  border: none;
+  color: #5d5d66;
+}
+
+.editor .cm-lineNumbers .cm-gutterElement {
+  padding: 0 8px 0 10px;
+  min-width: 28px;
+}
+
+.editor .cm-activeLine,
+.editor .cm-activeLineGutter {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.editor .cm-cursor {
+  border-left-color: #fff;
+}
+
+.editor .cm-selectionBackground,
+.editor .cm-focused .cm-selectionBackground {
+  background: rgba(61, 130, 255, 0.35) !important;
+}
+
+.editor .cm-matchingBracket {
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+/* Подсветка синтаксиса (классы @lezer/highlight). */
+.tok-keyword { color: #ff7ab2; }
+.tok-string, .tok-string2 { color: #8fd694; }
+.tok-number, .tok-bool, .tok-atom { color: #ffb86b; }
+.tok-comment { color: #6c6c75; font-style: italic; }
+.tok-variableName.tok-definition, .tok-propertyName.tok-definition { color: #7cc4ff; }
+.tok-propertyName { color: #c7d2ff; }
+.tok-typeName, .tok-className { color: #5ce1e6; }
+.tok-operator, .tok-punctuation { color: #b9b9c2; }
+
+/* ——— Запуск: консоль и тесты ——— */
+
+.console {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-2);
+  border-radius: var(--radius-m);
+  padding: 12px 14px;
+  font-size: 0.9rem;
+}
+
+.console-logs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.console-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-left: 14px;
+  position: relative;
+}
+
+.console-line::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--muted);
+}
+
+.console-line.is-warn {
+  color: #b7791f;
+}
+
+.console-line.is-error,
+.console-error {
+  color: var(--pink);
+}
+
+.console-error {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.console-muted {
+  color: var(--muted);
+}
+
+.test-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.test-results li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.test-mark {
+  flex: 0 0 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  color: #fff;
+  margin-top: 1px;
+}
+
+.is-pass .test-mark {
+  background: var(--green);
+}
+
+.is-fail .test-mark {
+  background: var(--pink);
+}
+
+.test-name {
+  display: block;
+  font-weight: 500;
+}
+
+.test-message {
+  display: block;
+  white-space: pre-wrap;
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.8rem;
+  color: var(--pink);
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.tests-spec {
+  font-size: 0.9rem;
+}
+
+.tests-spec summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.tests-spec ul {
+  margin: 8px 0 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.symptom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.solution {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.solution .code {
+  width: 100%;
+}
+
+.sandbox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sandbox-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sandbox-host:empty {
+  display: none;
+}
+
+.sandbox-frame {
+  display: block;
+  width: 100%;
+  height: 180px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.run-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.run-block .console {
+  width: 100%;
+}
+
+/* ——— Трассировка ——— */
+
+.trace-wrap {
+  overflow-x: auto;
+  margin: 0 -4px;
+}
+
+.trace {
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 0.9rem;
+  min-width: 100%;
+}
+
+.trace th {
+  font-weight: 500;
+  color: var(--muted);
+  text-align: left;
+  white-space: nowrap;
+  padding: 2px 4px;
+}
+
+/* Подписи моментов переносятся, чтобы на телефоне влезали 4 колонки значений. */
+.trace tbody th {
+  white-space: normal;
+  width: 72px;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.trace thead th code {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.trace-input,
+.trace-given {
+  display: block;
+  width: 100%;
+  min-width: 52px;
+  height: 40px;
+  border-radius: 10px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 16px ui-monospace, 'SF Mono', Menlo, monospace;
+  padding: 0 6px;
+}
+
+.trace-given {
+  display: flex;
+  align-items: center;
+  background: var(--surface-2);
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.trace-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.trace-input.is-right {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.trace-input.is-wrong {
+  border-color: var(--pink);
+  background: var(--pink-soft);
+}
+
+/* ——— Ревью кода ——— */
+
+.review-hint {
+  font-size: 0.9rem;
+}
+
+.review-code {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+  background: var(--hero-bg);
+  border-radius: var(--radius-m);
+  overflow-x: auto;
+}
+
+.review-line {
+  display: flex;
+  width: 100%;
+  min-height: 30px;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 3px 12px 3px 0;
+  border: none;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: #e8e8ea;
+  font: 0.82rem/1.55 ui-monospace, 'SF Mono', Menlo, monospace;
+  text-align: left;
+  cursor: pointer;
+}
+
+.review-num {
+  flex: 0 0 34px;
+  text-align: right;
+  color: #5d5d66;
+}
+
+.review-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-line.is-marked {
+  background: rgba(249, 17, 85, 0.22);
+  border-left-color: var(--pink);
+}
+
+.review-line.is-issue {
+  background: rgba(47, 210, 122, 0.18);
+  border-left-color: var(--green);
+}
+
+.review-line.is-issue.is-marked {
+  background: rgba(47, 210, 122, 0.28);
+}
+
+.review-line.is-extra {
+  background: rgba(255, 255, 255, 0.08);
+  border-left-color: #8e8e96;
+  text-decoration: line-through;
+}
+
+.review-issues {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.review-issues .is-missed strong {
+  color: var(--pink);
+}

@@ -8,7 +8,8 @@
 //   learn     — ссылки на материалы: { title, url }
 //   task      — практическое задание
 //   inApp     — где это видно в коде самого приложения (необязательно)
-//   practice  — упражнения с автопроверкой (форматы описаны ниже)
+//   steps     — урок по PRIMM (необязательно): теория и задачи вперемешку, см. ниже
+//   practice  — упражнения на закрепление (форматы описаны ниже)
 //
 // Форматы практики:
 //   concept — концептуальный вопрос (Peer Instruction, Eric Mazur, Гарвард;
@@ -17,6 +18,18 @@
 //   parsons — задача Парсонса (Parsons & Haden, 2006; Faded Parsons — Berkeley;
 //     B. Ericson, University of Michigan).
 //     { type: 'parsons', q, lines: [...верный порядок], traps?: [...лишние], code?: false, why? }
+//
+// Шаги урока (steps) — методика PRIMM (S. Sentance): Predict → Run → Investigate → Modify → Make.
+// У каждого шага stage: predict | run | investigate | modify | make | challenge — по нему
+// урок делится на этапы. У задач обязателен id (ключ прогресса).
+//   text       — теория: { md } (мини-разметка, см. components/Md.jsx)
+//   concept    — с run: true это «Предскажи»: после ответа код можно запустить и сверить
+//   playground — песочница без оценки: { code, env?, html? }
+//   code       — напиши по тестам: { task, starter, tests: [{ name, code }], solution, hint? }
+//   bugfix     — почини баг: то же + symptom
+//   trace      — трассировка: { q, code, columns, rows: [{ label, cells }] }
+//   review     — ревью кода от Claude: { q, code, issues: [{ lines, title, why }], fine? }
+//   env: 'js' (по умолчанию, Web Worker) или 'dom' (iframe с html). hard: true — «Сложная».
 
 import web from './courses/web.js'
 import git from './courses/git.js'
@@ -27,9 +40,23 @@ import react from './courses/react.js'
 import pwa from './courses/pwa.js'
 import ts from './courses/ts.js'
 import career from './courses/career.js'
+import jsSteps1 from './courses/js.steps-1.js'
+
+// Шаги уроков по PRIMM лежат в отдельных файлах (они большие) и подмешиваются по id урока.
+const steps = { ...jsSteps1 }
+
+function withSteps(course) {
+  return {
+    ...course,
+    sections: course.sections.map((s) => ({
+      ...s,
+      lessons: s.lessons.map((l) => (steps[l.id] ? { ...l, steps: steps[l.id] } : l)),
+    })),
+  }
+}
 
 // Порядок курсов = рекомендуемый порядок прохождения.
-export const courses = [web, git, html, css, js, react, pwa, ts, career].map((c, i) => ({
+export const courses = [web, git, html, css, js, react, pwa, ts, career].map(withSteps).map((c, i) => ({
   ...c,
   num: i + 1,
   lessons: c.sections.flatMap((s) => s.lessons),
@@ -54,16 +81,26 @@ export function courseForModule(moduleId) {
   return lesson ? lesson.courseId : null
 }
 
-export function exercisesFor(lessonId) {
-  return byId.get(lessonId)?.practice ?? []
+// Упражнения урока с ключами для прогресса:
+//   шаги урока (steps) — `${lessonId}:${step.id}`: id задаётся в данных и не меняется;
+//   закрепление (practice) — `${lessonId}:${номер}`: поэтому порядок practice не меняют.
+const GRADED = new Set(['concept', 'parsons', 'code', 'bugfix', 'trace', 'review'])
+
+export function lessonExercises(lesson) {
+  const steps = (lesson.steps ?? [])
+    .filter((s) => GRADED.has(s.type))
+    .map((s) => ({ key: `${lesson.id}:${s.id}`, exercise: s }))
+  const practice = lesson.practice.map((exercise, i) => ({ key: `${lesson.id}:${i}`, exercise }))
+  return [...steps, ...practice]
 }
+
+const exerciseByKey = new Map(
+  allLessons.flatMap((l) => lessonExercises(l).map(({ key, exercise }) => [key, { lessonId: l.id, exercise }])),
+)
 
 // 'm4-vars:1' → { lessonId: 'm4-vars', exercise }
 export function findExercise(key) {
-  const i = key.lastIndexOf(':')
-  const lessonId = key.slice(0, i)
-  const exercise = exercisesFor(lessonId)[Number(key.slice(i + 1))]
-  return exercise ? { lessonId, exercise } : null
+  return exerciseByKey.get(key) ?? null
 }
 
-export const totalExercises = allLessons.reduce((sum, l) => sum + l.practice.length, 0)
+export const totalExercises = exerciseByKey.size

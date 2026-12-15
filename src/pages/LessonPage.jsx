@@ -1,7 +1,8 @@
-import { allLessons, exercisesFor, findCourse, findLesson } from '../data/program.js'
+import { allLessons, findCourse, findLesson, lessonExercises } from '../data/program.js'
 import { useProgress } from '../hooks/useProgress.jsx'
-import { countSolved, exerciseKey, isDone } from '../lib/progress.js'
+import { countSolved, isDone } from '../lib/progress.js'
 import { Exercise } from '../components/Exercise.jsx'
+import { LessonSteps } from '../components/LessonSteps.jsx'
 import { TopBar } from '../components/TopBar.jsx'
 import { NotFound } from './NotFound.jsx'
 
@@ -19,9 +20,28 @@ export function LessonPage({ id }) {
   const next = allLessons[index + 1]
   const inCourse = course.lessons.findIndex((l) => l.id === id) + 1
   const done = isDone(state, id)
-  const exercises = exercisesFor(id)
-  const keys = exercises.map((_, i) => exerciseKey(id, i))
+  const exercises = lessonExercises(lesson)
+  const keys = exercises.map((e) => e.key)
   const solved = countSolved(keys, state)
+  const practiceKeys = keys.slice(keys.length - lesson.practice.length)
+  const hasSteps = Boolean(lesson.steps?.length)
+  const links = lesson.learn.length > 0 && (
+    <section className="card stack-sm">
+      <span className="tag">{hasSteps ? 'Почитать подробнее' : 'Что изучить'}</span>
+      <ul className="link-list">
+        {lesson.learn.map((link) => (
+          <li key={link.url}>
+            <a href={link.url} target="_blank" rel="noreferrer">
+              <span>{link.title}</span>
+              <span className="link-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
 
   return (
     <main className="page">
@@ -53,26 +73,26 @@ export function LessonPage({ id }) {
           <p className="hero-text">{lesson.why}</p>
         </section>
 
-        {lesson.learn.length > 0 && (
-          <section className="card stack-sm">
-            <span className="tag">Что изучить</span>
-            <ul className="link-list">
-              {lesson.learn.map((link) => (
-                <li key={link.url}>
-                  <a href={link.url} target="_blank" rel="noreferrer">
-                    <span>{link.title}</span>
-                    <span className="link-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+        {!hasSteps && links}
+
+        {hasSteps && <LessonSteps lesson={lesson} />}
+
+        {lesson.practice.length > 0 && (
+          <section className="stack" aria-labelledby="practice-title">
+            <div className="section-head">
+              <h2 id="practice-title" className="section-title">
+                {hasSteps ? 'Закрепление' : 'Практика'}
+              </h2>
+              <p className="muted">Сначала ответь сам, потом смотри разбор</p>
+            </div>
+            {lesson.practice.map((ex, i) => (
+              <Exercise key={practiceKeys[i]} exKey={practiceKeys[i]} exercise={ex} number={i + 1} />
+            ))}
           </section>
         )}
 
         <section className="card stack-sm">
-          <span className="tag">Задание</span>
+          <span className="tag">{hasSteps ? 'Задание в проекте' : 'Задание'}</span>
           <p>{lesson.task}</p>
           {lesson.inApp && (
             <p className="in-app">
@@ -81,19 +101,7 @@ export function LessonPage({ id }) {
           )}
         </section>
 
-        {exercises.length > 0 && (
-          <section className="stack" aria-labelledby="practice-title">
-            <div className="section-head">
-              <h2 id="practice-title" className="section-title">
-                Практика
-              </h2>
-              <p className="muted">Сначала ответь сам, потом смотри разбор</p>
-            </div>
-            {exercises.map((ex, i) => (
-              <Exercise key={keys[i]} exKey={keys[i]} exercise={ex} number={i + 1} />
-            ))}
-          </section>
-        )}
+        {hasSteps && links}
 
         <button
           type="button"
