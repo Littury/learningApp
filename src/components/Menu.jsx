@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { allLessons, courses, findCourse, totalExercises } from '../data/program.js'
 import { COURSES, LESSONS, TASKS, plural } from '../lib/plural.js'
 import { ProgressBar } from './ProgressBar.jsx'
-import { FireWord } from './FireWord.jsx'
 import { useAccount } from '../hooks/useAccount.jsx'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { countDone, findMistakes, findNextLesson } from '../lib/progress.js'
@@ -127,7 +126,7 @@ function ProgramCard() {
         <span className="tag">{plural(totalExercises, TASKS)}</span>
       </div>
       <h2 className="program-title">
-        Фронтенд до <FireWord>junior</FireWord>
+        Фронтенд до <span className="slant">junior</span>
       </h2>
       <p className="program-text">
         В эру ИИ и вайбкодинга код пишется быстро. Цель — понимать, что в нём происходит, и уметь на это влиять.
