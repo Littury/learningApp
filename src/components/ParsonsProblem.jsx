@@ -88,7 +88,7 @@ export function ParsonsProblem({ exKey, exercise, initiallySolved }) {
           {revealed ? 'Решение показано. Задача осталась в «Работе над ошибками».' : tries === 1 ? 'Собрано с первой попытки.' : 'Собрано.'}
         </p>
         {exercise.why && <p className="option-why">{exercise.why}</p>}
-        <button type="button" className="btn btn-secondary btn-small" onClick={restart}>
+        <button type="button" className="btn btn-ghost btn-small" onClick={restart}>
           Собрать заново
         </button>
       </div>

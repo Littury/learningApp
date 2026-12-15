@@ -6,6 +6,8 @@ import { Exercise } from '../components/Exercise.jsx'
 import { TopBar } from '../components/TopBar.jsx'
 import { NotFound } from './NotFound.jsx'
 
+// Иерархия экрана: заголовок → зачем (тёмная карточка, главный тезис) →
+// материалы и задание (компактно) → практика (основная работа) → отметка.
 export function LessonPage({ id }) {
   const { state, toggleDone } = useProgress()
   const lesson = findLesson(id)
@@ -15,6 +17,7 @@ export function LessonPage({ id }) {
   const index = allLessons.findIndex((l) => l.id === id)
   const prev = allLessons[index - 1]
   const next = allLessons[index + 1]
+  const inModule = module.lessons.findIndex((l) => l.id === id) + 1
   const done = isDone(state, id)
   const exercises = exercisesFor(id)
   const keys = exercises.map((_, i) => exerciseKey(id, i))
@@ -22,27 +25,42 @@ export function LessonPage({ id }) {
 
   return (
     <main className="page">
-      <TopBar backHref={`#/module/${module.id}`} backLabel={`Модуль ${module.num}`} />
+      <TopBar backHref={`#/module/${module.id}`} backLabel={`Модуль ${module.num}`}>
+        <span className="topbar-meta">
+          Урок {inModule} из {module.lessons.length}
+        </span>
+      </TopBar>
 
-      <article>
-        <header className="hero">
+      <article className="stack">
+        <header className="page-head">
           <p className="eyebrow">{module.title}</p>
           <h1>{lesson.title}</h1>
+          <span className="tags">
+            {exercises.length > 0 && (
+              <span className={`tag${solved === exercises.length ? ' tag-green' : ''}`}>
+                Практика {solved}/{exercises.length}
+              </span>
+            )}
+            {done && <span className="tag tag-green">Пройден</span>}
+          </span>
         </header>
 
-        <section className="why">
-          <h2>Зачем, если есть Claude</h2>
-          <p>{lesson.why}</p>
+        <section className="hero-card hero-card-compact">
+          <span className="tag tag-dark">Зачем, если есть Claude</span>
+          <p className="hero-text">{lesson.why}</p>
         </section>
 
         {lesson.learn.length > 0 && (
-          <section className="card">
-            <h2>Что изучить</h2>
-            <ul className="links">
+          <section className="card stack-sm">
+            <span className="tag">Что изучить</span>
+            <ul className="link-list">
               {lesson.learn.map((link) => (
                 <li key={link.url}>
                   <a href={link.url} target="_blank" rel="noreferrer">
-                    {link.title} <span aria-hidden="true">↗</span>
+                    <span>{link.title}</span>
+                    <span className="link-arrow" aria-hidden="true">
+                      ↗
+                    </span>
                   </a>
                 </li>
               ))}
@@ -50,40 +68,57 @@ export function LessonPage({ id }) {
           </section>
         )}
 
-        <section className="card">
-          <h2>Задание</h2>
+        <section className="card stack-sm">
+          <span className="tag">Задание</span>
           <p>{lesson.task}</p>
+          {lesson.inApp && (
+            <p className="in-app">
+              <span className="muted">В коде приложения:</span> <code>{lesson.inApp}</code>
+            </p>
+          )}
         </section>
 
-        {lesson.inApp && (
-          <section className="card in-app">
-            <h2>Посмотри в коде этого приложения</h2>
-            <p>
-              <code>{lesson.inApp}</code>
-            </p>
-          </section>
-        )}
-
         {exercises.length > 0 && (
-          <section className="practice">
-            <h2>Практика</h2>
-            <p className="hint">
-              Решено {solved} из {exercises.length}. Сначала ответь сам, потом смотри разбор.
-            </p>
+          <section className="stack" aria-labelledby="practice-title">
+            <div className="section-head">
+              <h2 id="practice-title" className="section-title">
+                Практика
+              </h2>
+              <p className="muted">Сначала ответь сам, потом смотри разбор</p>
+            </div>
             {exercises.map((ex, i) => (
               <Exercise key={keys[i]} exKey={keys[i]} exercise={ex} number={i + 1} />
             ))}
           </section>
         )}
 
-        <button type="button" className={`btn${done ? ' btn-done' : ''}`} onClick={() => toggleDone(id)} aria-pressed={done}>
-          {done ? '✓ Пройдено' : 'Отметить пройденным'}
+        <button
+          type="button"
+          className={`btn btn-block${done ? ' btn-done' : ''}`}
+          onClick={() => toggleDone(id)}
+          aria-pressed={done}
+        >
+          {done ? '✓ Урок пройден' : 'Отметить пройденным'}
         </button>
       </article>
 
       <nav className="pager" aria-label="Соседние уроки">
-        {prev ? <a href={`#/lesson/${prev.id}`}>‹ {prev.title}</a> : <span />}
-        {next ? <a href={`#/lesson/${next.id}`}>{next.title} ›</a> : <span />}
+        {prev ? (
+          <a className="card pager-link" href={`#/lesson/${prev.id}`}>
+            <span className="muted">‹ Назад</span>
+            <span>{prev.title}</span>
+          </a>
+        ) : (
+          <span />
+        )}
+        {next ? (
+          <a className="card pager-link pager-next" href={`#/lesson/${next.id}`}>
+            <span className="muted">Дальше ›</span>
+            <span>{next.title}</span>
+          </a>
+        ) : (
+          <span />
+        )}
       </nav>
     </main>
   )

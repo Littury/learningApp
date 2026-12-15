@@ -47,34 +47,55 @@ export function DataPage() {
   return (
     <main className="page">
       <TopBar backHref="#/" backLabel="Модули" />
-      <header className="hero">
+      <header className="page-head">
         <h1>Мои данные</h1>
-        <p>
-          Пройдено уроков: {countDone(allLessons, state)} из {allLessons.length}.
-        </p>
-        <p>
-          Упражнений начато: {stats.tried} из {totalExercises}, с первой попытки: {stats.firstTry}.
-          {stats.sureWrong > 0 && ` Уверенных ошибок: ${stats.sureWrong}.`}
-        </p>
-        {oldAnswers > 0 && <p className="hint">Письменные ответы из прошлой версии ({oldAnswers}) остаются в резервной копии.</p>}
       </header>
 
-      <section className="card">
-        <h2>Резервная копия</h2>
+      {/* Плитки с крупными цифрами: главное видно с первого взгляда. */}
+      <ul className="stats">
+        <li className="card stat">
+          <strong>
+            {countDone(allLessons, state)}
+            <small>/{allLessons.length}</small>
+          </strong>
+          <span>уроков пройдено</span>
+        </li>
+        <li className="card stat">
+          <strong>
+            {stats.tried}
+            <small>/{totalExercises}</small>
+          </strong>
+          <span>упражнений начато</span>
+        </li>
+        <li className="card stat">
+          <strong>{stats.firstTry}</strong>
+          <span>с первой попытки</span>
+        </li>
+        <li className="card stat">
+          <strong className={stats.sureWrong > 0 ? 'is-pink' : ''}>{stats.sureWrong}</strong>
+          <span>уверенных ошибок</span>
+        </li>
+      </ul>
+      {oldAnswers > 0 && (
+        <p className="muted">Письменные ответы из прошлой версии ({oldAnswers}) остаются в резервной копии.</p>
+      )}
+
+      <section className="card stack-sm">
+        <span className="tag">Резервная копия</span>
         <p>Всё хранится только на этом устройстве. Делай копию раз в пару недель.</p>
         <div className="actions">
           <button type="button" className="btn" onClick={exportJson}>
-            Скачать копию (JSON)
+            Скачать копию
           </button>
-          <label className="btn btn-secondary">
-            Загрузить из файла
+          <label className="btn btn-dark">
+            Загрузить копию
             <input type="file" accept="application/json,.json" onChange={importJson} hidden />
           </label>
         </div>
       </section>
 
-      <section className="card">
-        <h2>Начать заново</h2>
+      <section className="card stack-sm">
+        <span className="tag">Начать заново</span>
         <button type="button" className="btn btn-danger" onClick={onReset}>
           Очистить всё
         </button>

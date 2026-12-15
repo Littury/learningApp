@@ -17,9 +17,12 @@ export function ReviewPage() {
   return (
     <main className="page">
       <TopBar backHref="#/" backLabel="Модули" />
-      <header className="hero">
+      <header className="page-head">
+        <span className="tags">
+          <span className="tag tag-pink">Повторение</span>
+        </span>
         <h1>Работа над ошибками</h1>
-        <p>
+        <p className="lead">
           {keys.length === 0
             ? 'Пока пусто: всё, что ты решал, получилось с первой попытки.'
             : `Осталось ${left} из ${keys.length}. Сначала уверенные ошибки: это заблуждения, их важнее разобрать.`}
@@ -31,8 +34,8 @@ export function ReviewPage() {
         const lesson = findLesson(lessonId)
         return (
           <div key={key} className="review-item">
-            <a className="hint" href={`#/lesson/${lessonId}`}>
-              {lesson.title} ›
+            <a className="review-source" href={`#/lesson/${lessonId}`}>
+              {lesson.title} →
             </a>
             <Exercise exKey={key} exercise={exercise} fresh />
           </div>
