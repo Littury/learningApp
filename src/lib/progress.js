@@ -25,7 +25,6 @@ export function exerciseKey(lessonId, index) {
 
 // Результат последней попытки:
 //   ok     — верно ли с первого раза
-//   sure   — был ли уверен (только у концептуальных вопросов)
 //   solved — дошёл ли в итоге до правильного ответа
 export function getResult(state, key) {
   return state.practice[key]
@@ -36,11 +35,9 @@ export function countSolved(keys, state) {
 }
 
 // «Работа над ошибками»: всё, что не вышло с первой попытки.
-// Сначала уверенные ошибки: это заблуждения, а не пробелы, и они опаснее.
 export function findMistakes(state) {
   return Object.entries(state.practice)
     .filter(([, r]) => r.ok === false)
-    .sort(([, a], [, b]) => Number(Boolean(b.sure)) - Number(Boolean(a.sure)))
     .map(([key]) => key)
 }
 

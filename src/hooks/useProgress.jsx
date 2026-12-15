@@ -23,10 +23,10 @@ export function ProgressProvider({ children }) {
   }
 
   // Первая проверка в попытке: фиксируем, верно ли с первого раза.
-  function recordFirstTry(key, ok, sure = null) {
+  function recordFirstTry(key, ok) {
     setState((s) => ({
       ...s,
-      practice: { ...s.practice, [key]: { ok, sure, solved: ok, at: new Date().toISOString() } },
+      practice: { ...s.practice, [key]: { ok, solved: ok, at: new Date().toISOString() } },
     }))
   }
 
