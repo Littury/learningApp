@@ -4,7 +4,7 @@
 // Поля урока:
 //   id        — уникальная строка, по ней хранится прогресс (не меняй после старта!)
 //   title     — название
-//   why       — «зачем знать, если можно спросить Claude»
+//   why       — «зачем знать, если можно спросить ИИ»
 //   learn     — ссылки на материалы: { title, url }
 //   task      — практическое задание
 //   inApp     — где это видно в коде самого приложения (необязательно)
@@ -28,7 +28,7 @@
 //   code       — напиши по тестам: { task, starter, tests: [{ name, code }], solution, hint? }
 //   bugfix     — почини баг: то же + symptom
 //   trace      — трассировка: { q, code, columns, rows: [{ label, cells }] }
-//   review     — ревью кода от Claude: { q, code, issues: [{ lines, title, why }], fine? }
+//   review     — ревью кода от ИИ: { q, code, issues: [{ lines, title, why }], fine? }
 //   env: 'js' (по умолчанию, Web Worker) или 'dom' (iframe с html). hard: true — «Сложная».
 
 import web from './courses/web.js'

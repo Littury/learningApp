@@ -8,7 +8,7 @@ export default {
   color: '#0F8F87',
   scene: 'ts',
   tagline: 'Как ловить ошибки до запуска и доказывать, что код работает.',
-  why: 'TS ловит ошибки Claude до запуска. Тесты доказывают, что код работает, и дают смело менять то, что Claude написал.',
+  why: 'TS ловит ошибки ИИ до запуска. Тесты доказывают, что код работает, и дают смело менять то, что ИИ написал.',
   appStep: 'Типы для данных уроков и тесты на логику прогресса',
   sections: [
     {
@@ -59,7 +59,7 @@ export default {
         {
           id: 'ts-objects',
           title: 'Типы объектов: type и interface',
-          why: 'Главная польза TS для тебя — описать форму данных один раз. Тогда опечатка lesson.titel от Claude подсветится красным сразу, а не всплывёт в интерфейсе как undefined.',
+          why: 'Главная польза TS для тебя — описать форму данных один раз. Тогда опечатка lesson.titel от ИИ подсветится красным сразу, а не всплывёт в интерфейсе как undefined.',
           learn: [
             { title: 'TS Handbook: Object Types (англ.)', url: 'https://www.typescriptlang.org/docs/handbook/2/objects.html' },
             { title: 'TS Handbook: Everyday Types (англ.)', url: 'https://www.typescriptlang.org/docs/handbook/2/everyday-types.html' },
@@ -136,7 +136,7 @@ export default {
         {
           id: 'ts-functions',
           title: 'Типизация функций',
-          why: 'Функция принимает число, а Claude передаёт строку из поля ввода — и "3" + 1 = "31". Типы параметров и результата ловят это на месте вызова.',
+          why: 'Функция принимает число, а ИИ передаёт строку из поля ввода — и "3" + 1 = "31". Типы параметров и результата ловят это на месте вызова.',
           learn: [
             { title: 'TS Handbook: More on Functions (англ.)', url: 'https://www.typescriptlang.org/docs/handbook/2/functions.html' },
           ],
@@ -156,7 +156,7 @@ export default {
             },
             {
               type: 'concept',
-              q: 'Claude написал функцию с параметром data: any. Что не так?',
+              q: 'ИИ написал функцию с параметром data: any. Что не так?',
               options: [
                 { t: 'any выключает проверку: внутри можно сделать что угодно, и TS промолчит', ok: true, why: 'Если тип неизвестен, лучше unknown: он заставит проверить значение перед использованием.' },
                 { t: 'Ничего, any — нормальный тип для данных', why: 'any — дыра в проверке, через неё ошибки проходят молча.' },
@@ -201,7 +201,7 @@ export default {
         {
           id: 'ts-react',
           title: 'TypeScript в React',
-          why: 'Типизированные props — это документация компонента, которая не устаревает. Claude, получив тип, сам перестанет передавать лишнее, а ты увидишь ошибку в месте использования.',
+          why: 'Типизированные props — это документация компонента, которая не устаревает. ИИ, получив тип, сам перестанет передавать лишнее, а ты увидишь ошибку в месте использования.',
           learn: [
             { title: 'React: Using TypeScript (англ.)', url: 'https://react.dev/learn/typescript' },
             { title: 'React TypeScript Cheatsheet (англ.)', url: 'https://react-typescript-cheatsheet.netlify.app/' },
@@ -245,7 +245,7 @@ export default {
         {
           id: 'test-what',
           title: 'Что и зачем тестировать',
-          why: 'Claude может написать 50 тестов, которые проверяют, что React рисует div. Пользы ноль. Ценные тесты проверяют правила, которые дорого сломать: подсчёт прогресса, слияние данных, валидацию.',
+          why: 'ИИ может написать 50 тестов, которые проверяют, что React рисует div. Пользы ноль. Ценные тесты проверяют правила, которые дорого сломать: подсчёт прогресса, слияние данных, валидацию.',
           learn: [
             { title: 'Kent C. Dodds: The Testing Trophy (англ.)', url: 'https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications' },
             { title: 'Vitest: Getting Started (англ.)', url: 'https://vitest.dev/guide/' },
@@ -278,7 +278,7 @@ export default {
         {
           id: 'm9-tests',
           title: 'Тесты на Vitest',
-          why: 'Тест — доказательство, что код Claude делает то, что нужно, и не сломается при следующей правке.',
+          why: 'Тест — доказательство, что код ИИ делает то, что нужно, и не сломается при следующей правке.',
           learn: [
             { title: 'Vitest: Getting Started', url: 'https://vitest.dev/guide/' },
           ],
@@ -362,7 +362,7 @@ export default {
         {
           id: 'test-mocks',
           title: 'Подмены: моки, заглушки, фейковое время',
-          why: 'Код ходит в сеть, читает время и localStorage — в тестах это надо подменить. Claude охотно мокает всё подряд, и тесты начинают проверять сами моки. Мокать надо только границы.',
+          why: 'Код ходит в сеть, читает время и localStorage — в тестах это надо подменить. ИИ охотно мокает всё подряд, и тесты начинают проверять сами моки. Мокать надо только границы.',
           learn: [
             { title: 'Vitest: Mocking (англ.)', url: 'https://vitest.dev/guide/mocking.html' },
           ],
@@ -394,7 +394,7 @@ export default {
         {
           id: 'test-components',
           title: 'Тесты компонентов: как пользователь',
-          why: 'Хороший тест компонента нажимает кнопки и ищет текст, как человек. Тогда переименование класса или рефакторинг от Claude не ломает тесты, а настоящий баг — ломает.',
+          why: 'Хороший тест компонента нажимает кнопки и ищет текст, как человек. Тогда переименование класса или рефакторинг от ИИ не ломает тесты, а настоящий баг — ломает.',
           learn: [
             { title: 'Testing Library: Guiding Principles (англ.)', url: 'https://testing-library.com/docs/guiding-principles' },
             { title: 'Testing Library: Which query should I use? (англ.)', url: 'https://testing-library.com/docs/queries/about#priority' },

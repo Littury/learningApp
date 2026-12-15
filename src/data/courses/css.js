@@ -8,7 +8,7 @@ export default {
   color: '#7C4DFF',
   scene: 'css',
   tagline: 'Внешний вид: каскад, раскладка, адаптив и движение.',
-  why: 'Вёрстка ломается чаще всего, и Claude правит её методом тыка. Ты должен понимать поток, блочную модель и Flexbox/Grid, чтобы видеть причину.',
+  why: 'Вёрстка ломается чаще всего, и ИИ правит её методом тыка. Ты должен понимать поток, блочную модель и Flexbox/Grid, чтобы видеть причину.',
   appStep: 'Вёрстка под iPhone, тёмная тема',
   sections: [
     {
@@ -17,7 +17,7 @@ export default {
         {
           id: 'css-selectors',
           title: 'Селекторы и псевдоклассы',
-          why: 'Claude пишет селекторы вида .card > div:nth-child(2) span — они ломаются от любой правки разметки. Понимая селекторы, ты выберешь простой и устойчивый вариант.',
+          why: 'ИИ пишет селекторы вида .card > div:nth-child(2) span — они ломаются от любой правки разметки. Понимая селекторы, ты выберешь простой и устойчивый вариант.',
           learn: [
             { title: 'MDN: Селекторы CSS', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Styling_basics/Basic_selectors' },
             { title: 'MDN: Псевдоклассы', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/Pseudo-classes' },
@@ -124,7 +124,7 @@ export default {
         {
           id: 'css-type',
           title: 'Типографика и цвет',
-          why: 'Claude подберёт «красивый» серый текст на сером фоне — а прочитать его невозможно. Контраст, размер и межстрочный интервал проверяешь ты, глазами и инструментами.',
+          why: 'ИИ подберёт «красивый» серый текст на сером фоне — а прочитать его невозможно. Контраст, размер и межстрочный интервал проверяешь ты, глазами и инструментами.',
           learn: [
             { title: 'MDN: Основы стилизации текста', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Text_styling/Fundamentals' },
             { title: 'web.dev: Типографика (англ.)', url: 'https://web.dev/learn/design/typography' },
@@ -204,7 +204,7 @@ export default {
         {
           id: 'css-sizing',
           title: 'Размеры: min, max, aspect-ratio, object-fit',
-          why: 'Картинки сплющиваются, карточки разной высоты, текст вылезает за край — это размеры. Claude чинит такое через жёсткие width: 300px, которые ломаются на другом экране.',
+          why: 'Картинки сплющиваются, карточки разной высоты, текст вылезает за край — это размеры. ИИ чинит такое через жёсткие width: 300px, которые ломаются на другом экране.',
           learn: [
             { title: 'MDN: Размеры элементов', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Styling_basics/Sizing' },
             { title: 'MDN: object-fit', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/object-fit' },
@@ -238,7 +238,7 @@ export default {
         {
           id: 'css-position',
           title: 'Позиционирование и слои',
-          why: 'z-index: 9999 от Claude — признак, что никто не понял, почему элемент не поверх. Позиционирование и контекст наложения объясняют, почему иногда не помогает даже 9999.',
+          why: 'z-index: 9999 от ИИ — признак, что никто не понял, почему элемент не поверх. Позиционирование и контекст наложения объясняют, почему иногда не помогает даже 9999.',
           learn: [
             { title: 'MDN: Позиционирование', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/CSS_layout/Positioning' },
             { title: 'Дока: position', url: 'https://doka.guide/css/position/' },
@@ -283,7 +283,7 @@ export default {
         {
           id: 'm3-flex',
           title: 'Flexbox',
-          why: 'Flexbox есть в каждом проекте. Claude напишет его, но когда элемент сжимается или вылезает, нужно знать flex-shrink и min-width.',
+          why: 'Flexbox есть в каждом проекте. ИИ напишет его, но когда элемент сжимается или вылезает, нужно знать flex-shrink и min-width.',
           learn: [
             { title: 'MDN: Основы Flexbox', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox' },
             { title: 'Flexbox Froggy (игра)', url: 'https://flexboxfroggy.com/#ru' },
@@ -417,7 +417,7 @@ export default {
         {
           id: 'css-modern',
           title: 'Современный CSS: clamp, :has, container queries',
-          why: 'Claude обучен на старом коде и часто пишет JS там, где CSS уже справляется сам. Знать новые возможности — значит выбирать короткое и надёжное решение.',
+          why: 'ИИ обучен на старом коде и часто пишет JS там, где CSS уже справляется сам. Знать новые возможности — значит выбирать короткое и надёжное решение.',
           learn: [
             { title: 'MDN: clamp()', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/clamp' },
             { title: 'MDN: :has()', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/:has' },
@@ -455,7 +455,7 @@ export default {
         {
           id: 'm3-vars',
           title: 'CSS-переменные и тёмная тема',
-          why: 'Цвета, разбросанные по 40 местам, не поменяешь. Переменные — это порядок, который нужен и тебе, и Claude.',
+          why: 'Цвета, разбросанные по 40 местам, не поменяешь. Переменные — это порядок, который нужен и тебе, и ИИ.',
           learn: [
             { title: 'MDN: CSS-переменные', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/Using_CSS_custom_properties' },
             { title: 'MDN: prefers-color-scheme', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/@media/prefers-color-scheme' },
@@ -499,7 +499,7 @@ export default {
         {
           id: 'css-motion',
           title: 'Переходы и анимации',
-          why: 'Плавность делает интерфейс понятным: видно, что откуда появилось. Но анимация width и top дёргается на телефоне, а у части людей от движения кружится голова. Claude об этом обычно не думает.',
+          why: 'Плавность делает интерфейс понятным: видно, что откуда появилось. Но анимация width и top дёргается на телефоне, а у части людей от движения кружится голова. ИИ об этом обычно не думает.',
           learn: [
             { title: 'MDN: CSS transitions', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/CSS_transitions/Using_CSS_transitions' },
             { title: 'MDN: CSS animations', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/CSS_animations/Using_CSS_animations' },
@@ -540,7 +540,7 @@ export default {
         {
           id: 'css-org',
           title: 'Порядок в стилях: имена, компоненты, слои',
-          why: 'Через месяц стили превращаются в свалку, где каждое новое правило ломает старое. Claude не видит всего файла и добавляет ещё. Договорённости об именах держат CSS в порядке.',
+          why: 'Через месяц стили превращаются в свалку, где каждое новое правило ломает старое. ИИ не видит всего файла и добавляет ещё. Договорённости об именах держат CSS в порядке.',
           learn: [
             { title: 'MDN: Организация CSS', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Styling_basics/Organizing' },
             { title: 'БЭМ: Быстрый старт', url: 'https://ru.bem.info/methodology/quick-start/' },
@@ -560,7 +560,7 @@ export default {
             },
             {
               type: 'concept',
-              q: 'Claude предлагает добавить !important, чтобы стиль «наконец применился». Что лучше сделать?',
+              q: 'ИИ предлагает добавить !important, чтобы стиль «наконец применился». Что лучше сделать?',
               options: [
                 { t: 'Найти в DevTools правило, которое побеждает, и понять, почему', ok: true, why: '!important ломает каскад: следующий раз переопределить можно будет только ещё одним !important.' },
                 { t: 'Добавить !important: это быстро', why: 'Быстро сейчас, дорого потом. Так начинается «гонка важности».' },

@@ -273,19 +273,6 @@ a.card:active,
   align-items: flex-start;
 }
 
-.hero-title {
-  font-size: 1.85rem;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.04em;
-  text-align: center;
-  padding: 24px 0 8px;
-}
-
-.hero-title-left {
-  text-align: left;
-  padding: 4px 0 0;
-}
 
 .hero-text {
   font-size: 1.05rem;
@@ -314,23 +301,6 @@ a.card:active,
   color: var(--hero-muted);
 }
 
-/* Приёмы выделения слов: повёрнутая плашка и обводка-«таблетка». */
-.mark-tilt {
-  display: inline-block;
-  background: var(--accent);
-  color: #fff;
-  padding: 0 0.22em 0.04em;
-  border-radius: 0.18em;
-  transform: rotate(-4deg) translateY(-0.08em);
-}
-
-.mark-outline {
-  display: inline-block;
-  border: 2px solid currentColor;
-  border-radius: 999px;
-  padding: 0 0.32em 0.04em;
-  line-height: 1.05;
-}
 
 /* Строка-карточка: текст слева, индикатор справа. */
 .row-card {
@@ -1426,10 +1396,6 @@ li.parsons-line {
     font-size: 2.6rem;
   }
 
-  .hero-title {
-    font-size: 3rem;
-    padding: 48px 0 16px;
-  }
 
   .section-title {
     font-size: 2rem;
@@ -1448,9 +1414,18 @@ li.parsons-line {
   gap: 16px;
 }
 
-.hero-home .hero-title {
-  font-size: 1.6rem;
-  padding-top: 8px;
+.hero-home-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.hero-home-text {
+  color: var(--hero-muted);
+  font-size: 0.98rem;
+  line-height: 1.4;
+  margin-top: -8px;
 }
 
 /* Кнопка с подписью второй строкой: «Продолжить» + куда именно. */
@@ -1865,7 +1840,7 @@ li.parsons-line {
   color: var(--accent);
 }
 
-/* Врезка: важное, частая ошибка, что делает Claude. */
+/* Врезка: важное, частая ошибка, что делает ИИ. */
 .note {
   border-left: 3px solid var(--accent);
   background: var(--accent-soft);

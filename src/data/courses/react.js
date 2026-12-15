@@ -8,7 +8,7 @@ export default {
   color: '#00A8CC',
   scene: 'react',
   tagline: 'Интерфейс из компонентов: состояние, эффекты, данные.',
-  why: 'Основной стек вакансий junior frontend. Claude пишет React бойко, но с типичными ошибками: лишний useEffect, неверные ключи, состояние не там.',
+  why: 'Основной стек вакансий junior frontend. ИИ пишет React бойко, но с типичными ошибками: лишний useEffect, неверные ключи, состояние не там.',
   appStep: 'Переписать приложение на React',
   sections: [
     {
@@ -145,7 +145,7 @@ export default {
         {
           id: 'react-conditional',
           title: 'Условный рендер',
-          why: 'Классический баг от Claude: {count && <Badge />} рисует на экране «0». Ещё — вложенные тернарники в три этажа, которые никто не может прочитать. Условия в JSX надо писать осознанно.',
+          why: 'Классический баг от ИИ: {count && <Badge />} рисует на экране «0». Ещё — вложенные тернарники в три этажа, которые никто не может прочитать. Условия в JSX надо писать осознанно.',
           learn: [
             { title: 'React: Conditional Rendering (англ.)', url: 'https://react.dev/learn/conditional-rendering' },
           ],
@@ -183,7 +183,7 @@ export default {
         {
           id: 'm7-lists',
           title: 'Списки и ключи',
-          why: 'Неправильный key даёт баги, которые проявляются только при удалении или сортировке. Claude часто ставит index.',
+          why: 'Неправильный key даёт баги, которые проявляются только при удалении или сортировке. ИИ часто ставит index.',
           learn: [
             { title: 'Rendering Lists', url: 'https://react.dev/learn/rendering-lists' },
           ],
@@ -229,7 +229,7 @@ export default {
         {
           id: 'react-state-shape',
           title: 'Как устроить состояние',
-          why: 'Claude охотно заводит лишние useState: список, отфильтрованный список, количество — и они рассинхронизируются. Главное правило: храни минимум, остальное вычисляй при рендере.',
+          why: 'ИИ охотно заводит лишние useState: список, отфильтрованный список, количество — и они рассинхронизируются. Главное правило: храни минимум, остальное вычисляй при рендере.',
           learn: [
             { title: 'React: Choosing the State Structure (англ.)', url: 'https://react.dev/learn/choosing-the-state-structure' },
             { title: 'React: Thinking in React (англ.)', url: 'https://react.dev/learn/thinking-in-react' },
@@ -400,7 +400,7 @@ export default {
         {
           id: 'm7-effects',
           title: 'useEffect: когда нужен, а когда нет',
-          why: 'Лишний useEffect — самая частая ошибка в коде от Claude. Это лишние рендеры и гонки данных.',
+          why: 'Лишний useEffect — самая частая ошибка в коде от ИИ. Это лишние рендеры и гонки данных.',
           learn: [
             { title: 'You Might Not Need an Effect', url: 'https://react.dev/learn/you-might-not-need-an-effect' },
             { title: 'Synchronizing with Effects', url: 'https://react.dev/learn/synchronizing-with-effects' },
@@ -445,7 +445,7 @@ export default {
         {
           id: 'react-refs',
           title: 'useRef: доступ к DOM и память без перерисовки',
-          why: 'Фокус в поле, открытие <dialog>, прокрутка к элементу — для этого нужен ref. А Claude иногда кладёт в ref то, что должно быть в состоянии, и экран перестаёт обновляться.',
+          why: 'Фокус в поле, открытие <dialog>, прокрутка к элементу — для этого нужен ref. А ИИ иногда кладёт в ref то, что должно быть в состоянии, и экран перестаёт обновляться.',
           learn: [
             { title: 'React: Referencing Values with Refs (англ.)', url: 'https://react.dev/learn/referencing-values-with-refs' },
             { title: 'React: Manipulating the DOM with Refs (англ.)', url: 'https://react.dev/learn/manipulating-the-dom-with-refs' },
@@ -487,7 +487,7 @@ export default {
         {
           id: 'react-data',
           title: 'Загрузка данных: состояния, ошибки, гонки',
-          why: 'Claude пишет fetch в useEffect, но забывает про ошибку, про «загрузку» и про гонку: пользователь быстро переключил вкладку, и старый ответ перезаписал новый. Эти три пропуска видны только тому, кто знает, где искать.',
+          why: 'ИИ пишет fetch в useEffect, но забывает про ошибку, про «загрузку» и про гонку: пользователь быстро переключил вкладку, и старый ответ перезаписал новый. Эти три пропуска видны только тому, кто знает, где искать.',
           learn: [
             { title: 'React: Fetching data with Effects (англ.)', url: 'https://react.dev/learn/synchronizing-with-effects#fetching-data' },
             { title: 'React: You Might Not Need an Effect (англ.)', url: 'https://react.dev/learn/you-might-not-need-an-effect' },
@@ -627,7 +627,7 @@ export default {
         {
           id: 'react-perf',
           title: 'Производительность: memo, useMemo и когда они не нужны',
-          why: 'Claude оборачивает всё подряд в useMemo и useCallback «для производительности». Это усложняет код и почти никогда не ускоряет. Сначала измерь, потом оптимизируй.',
+          why: 'ИИ оборачивает всё подряд в useMemo и useCallback «для производительности». Это усложняет код и почти никогда не ускоряет. Сначала измерь, потом оптимизируй.',
           learn: [
             { title: 'React: useMemo (англ.)', url: 'https://react.dev/reference/react/useMemo' },
             { title: 'React: memo (англ.)', url: 'https://react.dev/reference/react/memo' },
@@ -637,7 +637,7 @@ export default {
           practice: [
             {
               type: 'concept',
-              q: 'Claude обернул в useMemo подсчёт пройденных уроков из 120 элементов. Это нужно?',
+              q: 'ИИ обернул в useMemo подсчёт пройденных уроков из 120 элементов. Это нужно?',
               code: 'const done = useMemo(() => lessons.filter((l) => state.done[l.id]).length, [lessons, state])',
               options: [
                 { t: 'Скорее нет: фильтр 120 элементов занимает доли миллисекунды, а код стал сложнее', ok: true, why: 'useMemo оправдан для заметно тяжёлых вычислений, подтверждённых Profiler-ом.' },

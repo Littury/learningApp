@@ -69,7 +69,7 @@ export function LessonPage({ id }) {
         </header>
 
         <section className="hero-card hero-card-compact">
-          <span className="tag tag-dark">Зачем, если есть Claude</span>
+          <span className="tag tag-dark">Зачем, если есть ИИ</span>
           <p className="hero-text">{lesson.why}</p>
         </section>
 

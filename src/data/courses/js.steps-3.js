@@ -88,7 +88,7 @@ console.log(card.children.length)
 
 Если селектор ничего не нашёл, querySelector вернёт null, и следующая строка упадёт: «Cannot set properties of null». Проверь селектор: точка для класса, решётка для id, тег без символов.
 
-> Claude часто собирает разметку через \`innerHTML += '<li>' + title + '</li>'\`. Это пересоздаёт весь список при каждом добавлении и вставляет чужой текст как HTML. Проси createElement и textContent.`,
+> ИИ часто собирает разметку через \`innerHTML += '<li>' + title + '</li>'\`. Это пересоздаёт весь список при каждом добавлении и вставляет чужой текст как HTML. Проси createElement и textContent.`,
     },
     {
       stage: 'modify',
@@ -186,7 +186,7 @@ document.querySelector('#subtitle').textContent = lesson.subtitle`,
       type: 'review',
       id: 'r-dom',
       hard: true,
-      q: 'Claude написал показ комментариев. Найди строки с ошибками.',
+      q: 'ИИ написал показ комментариев. Найди строки с ошибками.',
       code: `const list = document.querySelector('#comments')
 const counter = document.querySelector('#count')
 
@@ -386,7 +386,7 @@ btn.addEventListener('click', showSaved)`,
       stage: 'challenge',
       type: 'review',
       id: 'r-events',
-      q: 'Claude написал поиск по урокам. Найди строки, из-за которых поиск работает неправильно.',
+      q: 'ИИ написал поиск по урокам. Найди строки, из-за которых поиск работает неправильно.',
       code: `const form = document.querySelector('#search-form')
 const input = document.querySelector('#search')
 
@@ -492,7 +492,7 @@ target — самый глубокий элемент: иконка, \`<b>\`, т
 
 \`<li data-id="m5-dom">\` → \`li.dataset.id\`. Так элемент разметки связывают с данными: по id находим урок в массиве.
 
-> React делегирует события за тебя: обработчики onClick на самом деле висят на корне приложения. Но на чистом JS Claude часто вешает обработчик в цикле — это первый кандидат на ревью.`,
+> React делегирует события за тебя: обработчики onClick на самом деле висят на корне приложения. Но на чистом JS ИИ часто вешает обработчик в цикле — это первый кандидат на ревью.`,
     },
     {
       stage: 'modify',
@@ -557,7 +557,7 @@ list.addEventListener('click', (e) => {
       type: 'review',
       id: 'r-delegation',
       hard: true,
-      q: 'Claude переписал список уроков на делегирование. Найди строки с багами.',
+      q: 'ИИ переписал список уроков на делегирование. Найди строки с багами.',
       code: `const list = document.querySelector('#lessons')
 
 function onLessonClick(e) {
@@ -825,13 +825,13 @@ import Card, { LIMIT, formatTime } from './utils.js'
 
 \`'./utils.js'\` — свой файл, путь относительно текущего. \`'react'\` — пакет из node_modules. Сборщик (Vite) разрешает оба варианта.
 
-> Когда Claude присылает код несколькими файлами, сначала сверь импорты с экспортами: каждое имя в фигурных скобках должно быть экспортировано именно так.`,
+> Когда ИИ присылает код несколькими файлами, сначала сверь импорты с экспортами: каждое имя в фигурных скобках должно быть экспортировано именно так.`,
     },
     {
       stage: 'challenge',
       type: 'review',
       id: 'r-imports',
-      q: 'Claude разнёс код по файлам. Найди импорты, которые не сработают или вернут не то.',
+      q: 'ИИ разнёс код по файлам. Найди импорты, которые не сработают или вернут не то.',
       code: `// utils.js
 export default function formatTime(min) {
   return Math.floor(min / 60) + ' ч ' + (min % 60) + ' мин'

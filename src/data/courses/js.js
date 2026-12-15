@@ -8,7 +8,7 @@ export default {
   color: '#F5B700',
   scene: 'js',
   tagline: 'Логика: от переменных до асинхронности и работы со страницей.',
-  why: 'JS — это логика. Здесь ошибки Claude самые дорогие: код работает, но не так. Без основ ты не прочитаешь ни один ответ, а без DOM и асинхронности React будет магией.',
+  why: 'JS — это логика. Здесь ошибки ИИ самые дорогие: код работает, но не так. Без основ ты не прочитаешь ни один ответ, а без DOM и асинхронности React будет магией.',
   appStep: 'Данные уроков как массив объектов, рабочее приложение на чистом JS',
   sections: [
     {
@@ -22,7 +22,7 @@ export default {
             { title: 'Переменные', url: 'https://learn.javascript.ru/variables' },
             { title: 'Типы данных', url: 'https://learn.javascript.ru/types' },
           ],
-          task: 'Реши задачи в конце обеих глав на learn.javascript.ru без Claude.',
+          task: 'Реши задачи в конце обеих глав на learn.javascript.ru без ИИ.',
           practice: [
             {
               type: 'concept',
@@ -61,7 +61,7 @@ export default {
         {
           id: 'js-strings',
           title: 'Строки и шаблонные литералы',
-          why: 'Почти любой интерфейс — это сборка строк: «Урок 3 из 12», адрес запроса, сообщение об ошибке. Claude склеит их как угодно, а ты должен видеть, где получится «undefined из 12».',
+          why: 'Почти любой интерфейс — это сборка строк: «Урок 3 из 12», адрес запроса, сообщение об ошибке. ИИ склеит их как угодно, а ты должен видеть, где получится «undefined из 12».',
           learn: [
             { title: 'learn.javascript.ru: Строки', url: 'https://learn.javascript.ru/string' },
             { title: 'MDN: Шаблонные строки', url: 'https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Template_literals' },
@@ -94,7 +94,7 @@ export default {
         {
           id: 'm4-compare',
           title: 'Сравнение и приведение типов',
-          why: 'Нестрогое сравнение даёт результаты, которые невозможно угадать. Claude может написать == по привычке, а ты должен это заметить.',
+          why: 'Нестрогое сравнение даёт результаты, которые невозможно угадать. ИИ может написать == по привычке, а ты должен это заметить.',
           learn: [
             { title: 'Операторы сравнения', url: 'https://learn.javascript.ru/comparison' },
             { title: 'Логические операторы', url: 'https://learn.javascript.ru/logical-operators' },
@@ -138,7 +138,7 @@ export default {
         {
           id: 'js-conditions',
           title: 'Условия: if, тернарный оператор, && и ??',
-          why: 'В React условия везде: показать кнопку, если есть следующий урок; показать 0 или «нет данных». Ошибка с || вместо ?? превращает честный ноль в «нет данных» — и Claude делает её регулярно.',
+          why: 'В React условия везде: показать кнопку, если есть следующий урок; показать 0 или «нет данных». Ошибка с || вместо ?? превращает честный ноль в «нет данных» — и ИИ делает её регулярно.',
           learn: [
             { title: 'learn.javascript.ru: Условное ветвление', url: 'https://learn.javascript.ru/ifelse' },
             { title: 'learn.javascript.ru: Логические операторы', url: 'https://learn.javascript.ru/logical-operators' },
@@ -188,7 +188,7 @@ export default {
         {
           id: 'js-loops',
           title: 'Циклы: for, for...of, while',
-          why: 'Методы массивов заменяют большинство циклов, но не все: досрочный выход, обход до условия, работа с индексами. И Claude иногда пишет цикл с ошибкой на единицу, которую ты должен поймать.',
+          why: 'Методы массивов заменяют большинство циклов, но не все: досрочный выход, обход до условия, работа с индексами. И ИИ иногда пишет цикл с ошибкой на единицу, которую ты должен поймать.',
           learn: [
             { title: 'learn.javascript.ru: Циклы while и for', url: 'https://learn.javascript.ru/while-for' },
             { title: 'MDN: for...of', url: 'https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/for...of' },
@@ -228,7 +228,7 @@ export default {
         {
           id: 'm4-functions',
           title: 'Функции',
-          why: 'Функция — главный инструмент разделения кода. Понимаешь функции — понимаешь, как устроен любой код от Claude.',
+          why: 'Функция — главный инструмент разделения кода. Понимаешь функции — понимаешь, как устроен любой код от ИИ.',
           learn: [
             { title: 'Функции', url: 'https://learn.javascript.ru/function-basics' },
             { title: 'Стрелочные функции', url: 'https://learn.javascript.ru/arrow-functions-basics' },
@@ -327,7 +327,7 @@ export default {
         {
           id: 'js-destructuring',
           title: 'Деструктуризация, spread и rest',
-          why: 'Весь React построен на этом синтаксисе: function Card({ title }), const [state, setState], { ...state, done }. Если он для тебя шум, ты не прочитаешь ни один компонент от Claude.',
+          why: 'Весь React построен на этом синтаксисе: function Card({ title }), const [state, setState], { ...state, done }. Если он для тебя шум, ты не прочитаешь ни один компонент от ИИ.',
           learn: [
             { title: 'learn.javascript.ru: Деструктурирующее присваивание', url: 'https://learn.javascript.ru/destructuring-assignment' },
             { title: 'learn.javascript.ru: Остаточные параметры и spread', url: 'https://learn.javascript.ru/rest-parameters-spread' },
@@ -362,7 +362,7 @@ export default {
         {
           id: 'js-references',
           title: 'Ссылки и копии: почему «изменилось само»',
-          why: 'Самый частый баг в React-коде от Claude: массив изменили через push, а экран не обновился. Причина — объекты передаются по ссылке. Это фундамент, без которого useState непонятен.',
+          why: 'Самый частый баг в React-коде от ИИ: массив изменили через push, а экран не обновился. Причина — объекты передаются по ссылке. Это фундамент, без которого useState непонятен.',
           learn: [
             { title: 'learn.javascript.ru: Копирование объектов, ссылки', url: 'https://learn.javascript.ru/object-copy' },
             { title: 'MDN: structuredClone', url: 'https://developer.mozilla.org/ru/docs/Web/API/Window/structuredClone' },
@@ -396,7 +396,7 @@ export default {
         {
           id: 'm4-array-methods',
           title: 'Методы массивов',
-          why: 'map, filter, find, reduce есть в каждом React-компоненте. Claude ими пользуется постоянно, и читать их нужно бегло.',
+          why: 'map, filter, find, reduce есть в каждом React-компоненте. ИИ ими пользуется постоянно, и читать их нужно бегло.',
           learn: [
             { title: 'Методы массивов', url: 'https://learn.javascript.ru/array-methods' },
           ],
@@ -537,7 +537,7 @@ export default {
         {
           id: 'm4-debug',
           title: 'Ошибки и отладка',
-          why: 'Текст ошибки — это половина ответа. Кто читает ошибку, тот задаёт Claude точный вопрос и получает точный ответ.',
+          why: 'Текст ошибки — это половина ответа. Кто читает ошибку, тот задаёт ИИ точный вопрос и получает точный ответ.',
           learn: [
             { title: 'Отладка в браузере', url: 'https://learn.javascript.ru/debugging-chrome' },
             { title: 'try...catch', url: 'https://learn.javascript.ru/try-catch' },
@@ -556,10 +556,10 @@ export default {
             },
             {
               type: 'concept',
-              q: 'Какой вопрос Claude про баг даст ответ быстрее всего?',
+              q: 'Какой вопрос ИИ про баг даст ответ быстрее всего?',
               options: [
-                { t: 'Текст ошибки + кусок кода + что ожидал и что получил + что уже пробовал', ok: true, why: 'Claude не видит твой экран. Чем точнее симптом, тем меньше гаданий.' },
-                { t: '«Не работает, почини»', why: 'Claude будет гадать, что значит «не работает».' },
+                { t: 'Текст ошибки + кусок кода + что ожидал и что получил + что уже пробовал', ok: true, why: 'ИИ не видит твой экран. Чем точнее симптом, тем меньше гаданий.' },
+                { t: '«Не работает, почини»', why: 'ИИ будет гадать, что значит «не работает».' },
                 { t: 'Весь проект целиком без описания', why: 'Много текста без вопроса: нет фокуса, что искать.' },
                 { t: '«Почему React глючит?»', why: 'Слишком общий вопрос, ответ будет таким же общим.' },
               ],
@@ -675,7 +675,7 @@ export default {
         {
           id: 'js-delegation',
           title: 'Всплытие и делегирование событий',
-          why: 'Список из 200 уроков с 200 обработчиками — так часто пишет Claude на чистом JS. Один обработчик на родителе проще, быстрее и работает для элементов, которые добавятся потом.',
+          why: 'Список из 200 уроков с 200 обработчиками — так часто пишет ИИ на чистом JS. Один обработчик на родителе проще, быстрее и работает для элементов, которые добавятся потом.',
           learn: [
             { title: 'learn.javascript.ru: Всплытие и погружение', url: 'https://learn.javascript.ru/bubbling-and-capturing' },
             { title: 'learn.javascript.ru: Делегирование событий', url: 'https://learn.javascript.ru/event-delegation' },
@@ -763,7 +763,7 @@ export default {
         {
           id: 'm5-modules',
           title: 'Модули: import и export',
-          why: 'Код от Claude приходит частями по файлам. Нужно понимать, что откуда импортируется и почему.',
+          why: 'Код от ИИ приходит частями по файлам. Нужно понимать, что откуда импортируется и почему.',
           learn: [
             { title: 'Модули', url: 'https://learn.javascript.ru/modules-intro' },
           ],
@@ -794,7 +794,7 @@ export default {
               type: 'concept',
               q: 'Зачем делить код на файлы, если он и так работает?',
               options: [
-                { t: 'Каждый файл про одно: проще найти, проверить и дать Claude нужный контекст', ok: true, why: 'Работающий код ещё надо читать и менять. Разделение — для людей.' },
+                { t: 'Каждый файл про одно: проще найти, проверить и дать ИИ нужный контекст', ok: true, why: 'Работающий код ещё надо читать и менять. Разделение — для людей.' },
                 { t: 'Браузер быстрее грузит много мелких файлов', why: 'Сборщик всё равно склеит их в несколько файлов.' },
                 { t: 'Без этого не работает import', why: 'import нужен как раз потому, что файлов несколько, а не наоборот.' },
                 { t: 'GitHub ограничивает размер файла', why: 'Лимит есть, но он огромный. Причина в читаемости.' },
@@ -843,7 +843,7 @@ export default {
         {
           id: 'm5-async',
           title: 'Асинхронность: промисы и async/await',
-          why: 'Асинхронность — главный источник «ничего не пришло». Claude напишет async, а ты должен видеть, где забыт await.',
+          why: 'Асинхронность — главный источник «ничего не пришло». ИИ напишет async, а ты должен видеть, где забыт await.',
           learn: [
             { title: 'Промисы', url: 'https://learn.javascript.ru/promise-basics' },
             { title: 'async/await', url: 'https://learn.javascript.ru/async-await' },
