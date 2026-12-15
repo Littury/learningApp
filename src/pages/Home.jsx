@@ -14,11 +14,7 @@ export function Home() {
 
   return (
     <main className="page">
-      <TopBar>
-        <a className="topbar-link" href="#/data">
-          Данные
-        </a>
-      </TopBar>
+      <TopBar />
 
       {/* Главный блок: одна мысль и одно действие. */}
       <section className="hero-card">
@@ -88,7 +84,8 @@ export function Home() {
         <p className="footer-title">Ещё</p>
         <a href="#/review">Работа над ошибками</a>
         <a href="#/data">Мои данные и резервная копия</a>
-        <p className="footer-note">Данные хранятся только на этом устройстве.</p>
+        <a href="#/account">Аккаунт и синхронизация</a>
+        <p className="footer-note">Без входа прогресс хранится только на этом устройстве.</p>
       </footer>
     </main>
   )

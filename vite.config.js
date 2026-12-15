@@ -14,6 +14,16 @@ export default defineConfig({
       // Шрифт кэшируем только с кириллицей и латиницей: остальные наборы не нужны.
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png}', '**/inter-tight-{cyrillic,latin}-wght-normal-*.woff2'],
+        // Firebase (~200 КБ gzip) нужен только для входа: не качаем его заранее,
+        // а кэшируем при первом использовании.
+        globIgnores: ['**/index.esm-*.js'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/assets\/index\.esm-.*\.js$/,
+            handler: 'CacheFirst',
+            options: { cacheName: 'firebase-sdk' },
+          },
+        ],
       },
       manifest: {
         name: 'До junior frontend',

@@ -17,9 +17,19 @@ function findFirstError(placed, lines) {
   return -1
 }
 
+// Понятный текст ошибки: что не так и что уже верно.
+function errorMessage(error, placedCount) {
+  const n = error.index + 1
+  if (error.trap) return `Строка ${n} лишняя: в решении её нет. Убери её.`
+  if (error.index >= placedCount) return 'Всё, что собрано, стоит верно. Но собрано не до конца: не хватает строк.'
+  if (error.index === 0) return 'Уже первая строка не на своём месте. С чего всё начинается?'
+  return `Строка ${n} не на своём месте. Всё, что выше неё, — верно.`
+}
+
 export function ParsonsProblem({ exKey, exercise, initiallySolved }) {
   const { recordFirstTry, markSolved } = useProgress()
   const isCode = exercise.code !== false
+  const trapCount = exercise.traps?.length ?? 0
 
   // Пул: правильные строки и ловушки вперемешку. id — позиция в пуле,
   // потому что одинаковый текст (например, «}») может встречаться дважды.
@@ -102,21 +112,36 @@ export function ParsonsProblem({ exKey, exercise, initiallySolved }) {
       <p className="parsons-label">Твой порядок · нажми строку, чтобы убрать</p>
       <ol className="parsons-answer">
         {placedItems.length === 0 && <li className="parsons-empty">Пусто. Выбирай строки снизу.</li>}
-        {placedItems.map((item, i) => (
-          <li key={item.id}>
-            <button
-              type="button"
-              className={`${lineClass}${error && i >= error.index ? ' is-wrong' : ''}${error && i < error.index ? ' is-right' : ''}`}
-              onClick={() => remove(item.id)}
-            >
-              {item.text}
-            </button>
-          </li>
-        ))}
+        {placedItems.map((item, i) => {
+          // Подсвечиваем только то, что знаем точно: верные строки до ошибки и саму ошибку.
+          const state = !error ? '' : i < error.index ? ' is-right' : i === error.index ? ' is-wrong' : ''
+          return (
+            <li key={item.id} className="parsons-slot">
+              <button type="button" className={`${lineClass}${state}`} onClick={() => remove(item.id)}>
+                {item.text}
+              </button>
+              {error && i === error.index && (
+                <span className="parsons-flag">{error.trap ? 'Лишняя строка' : 'Не на своём месте'}</span>
+              )}
+            </li>
+          )
+        })}
       </ol>
 
+      {error && (
+        <p className="feedback is-wrong" role="status">
+          {errorMessage(error, placedItems.length)}
+        </p>
+      )}
+
       <p className="parsons-label">Строки · нажми, чтобы добавить</p>
+      {trapCount > 0 && (
+        <p className="parsons-note">
+          {trapCount === 1 ? 'Одна строка здесь лишняя: в решение она не входит.' : `Лишних строк: ${trapCount}. В решение они не входят.`}
+        </p>
+      )}
       <ul className="parsons-pool">
+        {left.length === 0 && <li className="parsons-empty">Все строки использованы.</li>}
         {left.map((item) => (
           <li key={item.id}>
             <button type="button" className={lineClass} onClick={() => add(item.id)}>
@@ -125,16 +150,6 @@ export function ParsonsProblem({ exKey, exercise, initiallySolved }) {
           </li>
         ))}
       </ul>
-
-      {error && (
-        <p className="feedback is-wrong" role="status">
-          {error.trap
-            ? `Строка ${error.index + 1} лишняя: в решении её нет.`
-            : error.index >= placedItems.length
-              ? `Первые ${error.index} на месте, но собрано не всё.`
-              : `Первые ${error.index} на месте, ошибка в строке ${error.index + 1}.`}
-        </p>
-      )}
 
       <div className="actions">
         <button type="button" className="btn btn-small" disabled={placed.length === 0} onClick={check}>
