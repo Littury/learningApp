@@ -19,13 +19,13 @@
   --accent: #005bff;
   --accent-press: #0047cc;
   --accent-soft: #e5eeff;
-  /* Красный для ошибок: яркий и тёплый, в пару к синему акценту. Текст — тёмнее, ради контраста. */
+  /* Красный для ошибок: яркий и тёплый, в пару к синему акценту. Один оттенок для всего. */
   --pink: #ff453a;
   --pink-soft: #ffecea;
   --green: #10b25a;
   --green-soft: #e3f7ec;
   --green-ink: #067a3c;
-  --pink-ink: #d1291f;
+  --pink-ink: #ff453a;
   --blue-soft-ink: #0047cc;
 
   /* Плашка для главного: голубая, текст тёмно-синий. */
@@ -78,7 +78,7 @@
   --green: #2fd27a;
   --green-soft: #0d2e1c;
   --green-ink: #4ee08f;
-  --pink-ink: #ff8f88;
+  --pink-ink: #ff6961;
   --blue-soft-ink: #8fb5ff;
 
   --hero-bg: #1b2f66;
