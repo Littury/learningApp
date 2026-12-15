@@ -9,6 +9,9 @@ import { seededShuffle } from '../lib/shuffle.js'
 //
 // Перед проверкой отмечаешь уверенность. Уверенная ошибка — сигнал заблуждения,
 // такие вопросы первыми попадают в «Работу над ошибками».
+// Вариант без кириллицы — это код или значение: показываем моноширинным.
+const isCode = (text) => !/[а-яё]/i.test(text)
+
 export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
   const { recordFirstTry, markSolved } = useProgress()
   // Варианты перемешаны, но одинаково при каждом открытии.
@@ -55,7 +58,7 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
                 {o.ok ? '✓' : '·'}
               </span>
               <span>
-                <span className="option-text">{o.t}</span>
+                <span className={`option-text${isCode(o.t) ? ' is-code' : ''}`}>{o.t}</span>
                 <span className="option-why">{o.why}</span>
               </span>
             </li>
@@ -66,7 +69,7 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
             {eliminated.length === 0 ? 'Верно с первой попытки.' : 'Верно. Ниже разбор всех вариантов.'}
           </p>
         )}
-        <button type="button" className="btn btn-secondary btn-small" onClick={restart}>
+        <button type="button" className="btn btn-ghost btn-small" onClick={restart}>
           Решить заново
         </button>
       </fieldset>
@@ -91,7 +94,7 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
                 onChange={() => setSelected(i)}
               />
               <span>
-                <span className="option-text">{o.t}</span>
+                <span className={`option-text${isCode(o.t) ? ' is-code' : ''}`}>{o.t}</span>
                 {out && <span className="option-why">{o.why}</span>}
               </span>
             </label>
@@ -107,18 +110,21 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
           </button>
         </div>
       ) : (
-        <div className="actions">
-          <button type="button" className="btn btn-small" disabled={selected === null} onClick={() => check(true)}>
-            Проверить · уверен
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary btn-small"
-            disabled={selected === null}
-            onClick={() => check(false)}
-          >
-            Проверить · сомневаюсь
-          </button>
+        <div className="confidence">
+          <p className="confidence-label">Насколько уверен в ответе?</p>
+          <div className="actions">
+            <button type="button" className="btn btn-small" disabled={selected === null} onClick={() => check(true)}>
+              Уверен
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-small"
+              disabled={selected === null}
+              onClick={() => check(false)}
+            >
+              Сомневаюсь
+            </button>
+          </div>
         </div>
       )}
     </fieldset>

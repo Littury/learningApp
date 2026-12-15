@@ -11,6 +11,10 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      // Шрифт кэшируем только с кириллицей и латиницей: остальные наборы не нужны.
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png}', '**/inter-tight-{cyrillic,latin}-wght-normal-*.woff2'],
+      },
       manifest: {
         name: 'До junior frontend',
         short_name: 'До junior',
@@ -19,8 +23,8 @@ export default defineConfig({
         start_url: '.',
         scope: '.',
         display: 'standalone',
-        background_color: '#f6f5f2',
-        theme_color: '#3b5bdb',
+        background_color: '#f4f4f5',
+        theme_color: '#005bff',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
