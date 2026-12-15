@@ -1420,22 +1420,24 @@ li.parsons-line {
 
 /* ——— Курсы: вкладки, карточка курса, уроки ——— */
 
-.hero-home {
-  gap: 16px;
+/* Карточка программы в меню: цель, объём, общий прогресс, следующий урок. */
+.program-card {
+  padding: 22px 18px 18px;
+  gap: 14px;
 }
 
-.hero-home-title {
-  font-size: 1.75rem;
+.program-title {
+  font-size: 1.45rem;
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.035em;
 }
 
-.hero-home-text {
+.program-text {
   color: var(--hero-muted);
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   line-height: 1.4;
-  margin-top: -8px;
+  margin-top: -6px;
 }
 
 /* Кнопка с подписью второй строкой: «Продолжить» + куда именно. */
@@ -1450,7 +1452,7 @@ li.parsons-line {
   white-space: nowrap;
 }
 
-.hero-home .btn {
+.program-btn {
   flex-direction: column;
   min-height: 60px;
   padding-top: 8px;
@@ -1460,14 +1462,15 @@ li.parsons-line {
 /* Чипы прокручиваются по горизонтали и прилипают к верху при прокрутке. */
 .course-tabs {
   position: sticky;
-  top: 0;
+  /* Прилипают ниже «чёлки»: саму зону статус-бара закрывает body::before. */
+  top: env(safe-area-inset-top);
   z-index: 5;
   display: flex;
   gap: 8px;
   overflow-x: auto;
   scrollbar-width: none;
   margin: 8px calc(-1 * var(--gap)) 0;
-  padding: calc(env(safe-area-inset-top) + 8px) var(--gap) 8px;
+  padding: 8px var(--gap);
   background: var(--bg);
   scroll-padding-inline: var(--gap);
 }
