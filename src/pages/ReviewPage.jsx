@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { findExercise } from '../data/practice.js'
-import { findLesson } from '../data/modules.js'
+import { findExercise, findLesson } from '../data/program.js'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { findMistakes } from '../lib/progress.js'
 import { Exercise } from '../components/Exercise.jsx'
@@ -16,7 +15,7 @@ export function ReviewPage() {
 
   return (
     <main className="page">
-      <TopBar backHref="#/" backLabel="Модули" />
+      <TopBar backHref="#/" backLabel="Курсы" />
       <header className="page-head">
         <span className="tags">
           <span className="tag tag-pink">Повторение</span>

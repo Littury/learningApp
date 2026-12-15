@@ -6,6 +6,9 @@ import { VitePWA } from 'vite-plugin-pwa'
 // под любым именем репозитория (username.github.io/<repo>/).
 export default defineConfig({
   base: './',
+  // Основной бандл ~170 КБ gzip, из них больше половины — тексты 121 урока.
+  // Их всё равно нужно скачать целиком для офлайна, поэтому порог предупреждения выше.
+  build: { chunkSizeWarningLimit: 700 },
   plugins: [
     react(),
     VitePWA({

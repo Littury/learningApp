@@ -1,6 +1,6 @@
 import { useHashRoute } from './hooks/useHashRoute.js'
-import { Home } from './pages/Home.jsx'
-import { ModulePage } from './pages/ModulePage.jsx'
+import { CoursesPage } from './pages/CoursesPage.jsx'
+import { courseForModule } from './data/program.js'
 import { LessonPage } from './pages/LessonPage.jsx'
 import { DataPage } from './pages/DataPage.jsx'
 import { ReviewPage } from './pages/ReviewPage.jsx'
@@ -12,9 +12,11 @@ export default function App() {
 
   switch (page) {
     case 'home':
-      return <Home />
+    case 'course':
+      return <CoursesPage id={id} />
     case 'module':
-      return <ModulePage key={id} id={id} />
+      // Старые ссылки на модули (до разделения на курсы).
+      return <CoursesPage id={courseForModule(id)} />
     case 'lesson':
       return <LessonPage key={id} id={id} />
     case 'review':
