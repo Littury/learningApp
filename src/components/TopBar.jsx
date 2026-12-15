@@ -1,4 +1,6 @@
-// Шапка: слева логотип или «назад», справа необязательное действие.
+import { MenuButton } from './Menu.jsx'
+
+// Шапка: слева логотип или «назад», справа необязательная подпись и бургер-меню.
 export function TopBar({ backHref, backLabel, children }) {
   return (
     <header className="topbar">
@@ -14,7 +16,10 @@ export function TopBar({ backHref, backLabel, children }) {
           до junior
         </a>
       )}
-      {children}
+      <span className="topbar-right">
+        {children}
+        <MenuButton />
+      </span>
     </header>
   )
 }

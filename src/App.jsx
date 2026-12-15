@@ -4,6 +4,7 @@ import { ModulePage } from './pages/ModulePage.jsx'
 import { LessonPage } from './pages/LessonPage.jsx'
 import { DataPage } from './pages/DataPage.jsx'
 import { ReviewPage } from './pages/ReviewPage.jsx'
+import { AccountPage } from './pages/AccountPage.jsx'
 import { NotFound } from './pages/NotFound.jsx'
 
 export default function App() {
@@ -18,6 +19,8 @@ export default function App() {
       return <LessonPage key={id} id={id} />
     case 'review':
       return <ReviewPage />
+    case 'account':
+      return <AccountPage />
     case 'data':
       return <DataPage />
     default:

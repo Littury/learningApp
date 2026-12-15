@@ -28,6 +28,21 @@ npm run lint
 Деплой на GitHub Pages: `.github/workflows/deploy.yml`, при каждом push в `main`.
 В настройках репозитория: Settings → Pages → Source: **GitHub Actions**.
 
+## Вход и облако (Firebase)
+
+Без настройки приложение работает как раньше: прогресс только на устройстве.
+Чтобы включить вход по почте и хранение прогресса в облаке:
+
+1. [Firebase Console](https://console.firebase.google.com) → создать проект.
+2. **Authentication** → Sign-in method → включить **Email/Password**.
+3. **Firestore Database** → создать базу → вкладка Rules → вставить `firestore.rules` из репозитория → Publish.
+4. **Authentication** → Settings → Authorized domains → добавить `<твой-логин>.github.io`.
+5. Project settings → Your apps → **Web** → скопировать объект `firebaseConfig` в `src/firebase-config.js`.
+
+Конфиг не секретный: данные защищают правила Firestore (каждый видит только свой документ `users/{uid}`).
+Вход сделан по почте и паролю, а не через Google: в PWA с экрана «Домой» iOS открывает окно
+входа в Safari с отдельным хранилищем, и вход не возвращается в приложение.
+
 ## Как устроено
 
 | Где | Что |
@@ -37,6 +52,8 @@ npm run lint
 | `src/components/ConceptQuestion.jsx`, `ParsonsProblem.jsx` | Два типа упражнений |
 | `src/lib/progress.js` | Чистые функции прогресса (удобно тестировать) |
 | `src/lib/storage.js` | Чтение/запись `localStorage` с защитой от битого JSON |
+| `src/lib/firebase.js`, `src/lib/sync.js` | Ленивая загрузка Firebase и слияние прогресса устройства с облаком |
+| `src/hooks/useAccount.jsx` | Вход, выход и синхронизация прогресса |
 | `src/hooks/useProgress.jsx` | Контекст и хук прогресса: его видят и список, и урок |
 | `src/hooks/useHashRoute.js` | Мини-роутер на `#/…`, чтобы GitHub Pages не отдавал 404 |
 | `src/pages/` | Экраны: главная, модуль, урок, данные |
@@ -47,7 +64,7 @@ npm run lint
 
 ## Почему так
 
-- **Без сервера и аккаунтов.** Это учебный проект на одного человека, бэкенд добавил бы сложности без пользы.
+- **Без своего сервера.** Аккаунты и облако — через Firebase, по желанию. Источник правды — `localStorage`, облако догоняет его.
 - **Свой роутер вместо React Router.** 20 строк, и видно, как работает навигация.
 - **Хэш-адреса.** GitHub Pages не умеет SPA-фолбэк, а хэш не уходит на сервер.
 - **`base: './'`.** Сборка не зависит от имени репозитория.
