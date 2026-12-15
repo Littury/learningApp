@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { seededShuffle } from '../lib/shuffle.js'
+import { RunBlock } from './RunBlock.jsx'
+import { Inline } from './Md.jsx'
 
 // Концептуальный вопрос в духе Peer Instruction (Mazur, Гарвард).
 // Неверные варианты — не случайные, а типичные заблуждения. Поэтому у каждого
@@ -59,11 +61,12 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
               </span>
               <span>
                 <span className={`option-text${isCode(o.t) ? ' is-code' : ''}`}>{o.t}</span>
-                <span className="option-why">{o.why}</span>
+                <span className="option-why"><Inline>{o.why}</Inline></span>
               </span>
             </li>
           ))}
         </ul>
+        {exercise.run && <RunBlock code={exercise.code} env={exercise.env} html={exercise.html} wait={exercise.wait} setup={exercise.setup} />}
         {correct && (
           <p className="feedback is-right" role="status">
             {eliminated.length === 0 ? 'Верно с первой попытки.' : 'Верно. Ниже разбор всех вариантов.'}
@@ -95,7 +98,7 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
               />
               <span>
                 <span className={`option-text${isCode(o.t) ? ' is-code' : ''}`}>{o.t}</span>
-                {out && <span className="option-why">{o.why}</span>}
+                {out && <span className="option-why"><Inline>{o.why}</Inline></span>}
               </span>
             </label>
           )

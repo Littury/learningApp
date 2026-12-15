@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { allLessons, courses, findCourse } from '../data/program.js'
+import { allLessons, courses, findCourse, lessonExercises } from '../data/program.js'
 import { useProgress } from '../hooks/useProgress.jsx'
-import { countDone, countSolved, exerciseKey, findMistakes, findNextLesson, isDone } from '../lib/progress.js'
+import { countDone, countSolved, findMistakes, findNextLesson, isDone } from '../lib/progress.js'
 import { CourseArt } from '../components/CourseArt.jsx'
 import { ProgressBar } from '../components/ProgressBar.jsx'
 import { TopBar } from '../components/TopBar.jsx'
@@ -103,7 +103,7 @@ function CoursePanel({ course }) {
   const { state } = useProgress()
   const done = countDone(course.lessons, state)
   const next = findNextLesson(course.lessons, state)
-  const exercises = course.lessons.reduce((n, l) => n + l.practice.length, 0)
+  const exercises = course.lessons.reduce((n, l) => n + lessonExercises(l).length, 0)
   // Сквозная нумерация уроков через все разделы курса.
   const starts = course.sections.map((_, i) => course.sections.slice(0, i).reduce((n, s) => n + s.lessons.length, 0))
 
@@ -150,7 +150,7 @@ function CoursePanel({ course }) {
               const number = starts[si] + li + 1
               const lessonDone = isDone(state, l.id)
               const isNext = next?.id === l.id
-              const keys = l.practice.map((_, i) => exerciseKey(l.id, i))
+              const keys = lessonExercises(l).map((e) => e.key)
               const solved = countSolved(keys, state)
               return (
                 <li key={l.id}>

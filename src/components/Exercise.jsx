@@ -2,10 +2,23 @@ import { useProgress } from '../hooks/useProgress.jsx'
 import { getResult } from '../lib/progress.js'
 import { ConceptQuestion } from './ConceptQuestion.jsx'
 import { ParsonsProblem } from './ParsonsProblem.jsx'
+import { CodeTask } from './CodeTask.jsx'
+import { TraceTable } from './TraceTable.jsx'
+import { CodeReview } from './CodeReview.jsx'
 
 const KINDS = {
   concept: { label: 'Вопрос', Component: ConceptQuestion },
   parsons: { label: 'Собери код', Component: ParsonsProblem },
+  code: { label: 'Напиши код', Component: CodeTask },
+  bugfix: { label: 'Почини баг', Component: CodeTask },
+  trace: { label: 'Трассировка', Component: TraceTable },
+  review: { label: 'Ревью кода от Claude', Component: CodeReview },
+}
+
+function labelFor(exercise, kind) {
+  if (exercise.type === 'parsons' && exercise.code === false) return 'Порядок шагов'
+  if (exercise.type === 'concept' && exercise.run) return 'Предскажи'
+  return kind.label
 }
 
 // Обёртка: выбирает компонент по типу и показывает метку и результат.
@@ -26,8 +39,9 @@ export function Exercise({ exKey, exercise, number, fresh = false }) {
       <div className="exercise-head">
         <span className="tag">
           {number != null && `${number} · `}
-          {exercise.type === 'parsons' && exercise.code === false ? 'Порядок шагов' : kind.label}
+          {labelFor(exercise, kind)}
         </span>
+        {exercise.hard && <span className="tag tag-dark">Сложная</span>}
         {badge}
       </div>
       <Component exKey={exKey} exercise={exercise} initiallySolved={!fresh && Boolean(result?.solved)} />
