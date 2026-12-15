@@ -4,6 +4,7 @@
 // DOM-задачи (env: 'dom') здесь пропускаются: их проверяет браузер.
 import vm from 'node:vm'
 import { allLessons } from '../src/data/program.js'
+import { glossary } from '../src/data/glossary.js'
 import { buildProgram } from '../src/lib/runner.js'
 
 const show = process.argv.includes('--show')
@@ -57,6 +58,7 @@ const REQUIRED = {
   bugfix: ['id', 'task', 'symptom', 'starter', 'tests', 'solution'],
   trace: ['id', 'q', 'code', 'columns', 'rows'],
   review: ['id', 'q', 'code', 'issues'],
+  walk: ['code', 'steps'],
 }
 function problem(where, text) {
   errs++
@@ -78,6 +80,13 @@ for (const lesson of allLessons) {
     if (step.type === 'trace') {
       for (const r of step.rows) if (r.cells.length !== step.columns.length) problem(where, `в строке «${r.label}» ${r.cells.length} ячеек вместо ${step.columns.length}`)
     }
+    if (step.type === 'walk') {
+      const lines = step.code.split('\n')
+      for (const [n, st] of step.steps.entries()) {
+        if (!st.note) problem(where, `шаг ${n + 1} без пояснения`)
+        if (st.line < 1 || st.line > lines.length || !lines[st.line - 1].trim()) problem(where, `шаг ${n + 1}: строки ${st.line} нет в коде`)
+      }
+    }
     if (step.type === 'review') {
       const count = step.code.split('\n').length
       const bad = [...step.issues.flatMap((i) => i.lines), ...Object.keys(step.fine ?? {}).map(Number)].filter((n) => n < 1 || n > count || !step.code.split('\n')[n - 1].trim())
@@ -88,9 +97,30 @@ for (const lesson of allLessons) {
   }
 }
 
+// Словарь: у аналогии обязательно «где не работает», ссылки [[текст|id]] ведут на существующие термины.
+for (const [id, t] of Object.entries(glossary)) {
+  if (!t.term || !t.def) problem(`словарь:${id}`, 'нет term или def')
+  if (t.analogy && (!t.analogy.text || !t.analogy.breaks)) problem(`словарь:${id}`, 'у аналогии нет text или breaks')
+  if (t.lesson && !allLessons.some((l) => l.id === t.lesson)) problem(`словарь:${id}`, `нет урока ${t.lesson}`)
+}
+const termRefs = JSON.stringify([allLessons, glossary]).matchAll(/\[\[[^\]|]+\|([^\]]+)\]\]/g)
+for (const [, id] of termRefs) if (!glossary[id]) problem('словарь', `ссылка на несуществующий термин ${id}`)
+for (const lesson of allLessons) {
+  const t = lesson.theory
+  if (t && (!t.short || (t.term && !glossary[t.term]?.analogy))) problem(`${lesson.id}:theory`, 'нет short или у термина нет аналогии')
+}
+
 for (const lesson of allLessons) {
   for (const step of lesson.steps ?? []) {
     const where = `${lesson.id}:${step.id ?? step.type}`
+    // Пошаговый разбор: вывод в консоль по шагам должен совпасть с настоящим.
+    if (step.type === 'walk') {
+      checked++
+      const real = await run(step.code)
+      const expected = step.steps.map((s) => s.out).filter((o) => o !== undefined)
+      if (real.error) problem(where, `код падает: ${real.error.message ?? real.error.kind}`)
+      else if (JSON.stringify(real.logs) !== JSON.stringify(expected)) problem(where, `вывод ${JSON.stringify(real.logs)}, а в шагах ${JSON.stringify(expected)}`)
+    }
     if ((step.type === 'code' || step.type === 'bugfix') && step.env !== 'dom') {
       checked++
       const good = await run(step.solution, step.tests, step.setup, step.wait)

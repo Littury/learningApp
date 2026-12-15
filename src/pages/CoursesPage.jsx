@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { allLessons, courses, findCourse, lessonExercises } from '../data/program.js'
+import { allLessons, courses, findCourse, lessonExercises, totalExercises } from '../data/program.js'
+import { COURSES, LESSONS, TASKS, plural } from '../lib/plural.js'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { countDone, countSolved, findMistakes, findNextLesson, isDone } from '../lib/progress.js'
 import { CourseArt } from '../components/CourseArt.jsx'
@@ -20,13 +21,19 @@ export function CoursesPage({ id }) {
       <TopBar />
 
       <section className="hero-card hero-home">
-        <h1 className="hero-title hero-title-left">
-          Учусь <span className="mark-tilt">думать</span>, а&nbsp;не <span className="mark-outline">копировать</span>
-        </h1>
+        <div className="tags">
+          <span className="tag">{plural(courses.length, COURSES)}</span>
+          <span className="tag">{plural(allLessons.length, LESSONS)}</span>
+          <span className="tag">{plural(totalExercises, TASKS)}</span>
+        </div>
+        <h1 className="hero-home-title">Фронтенд до junior</h1>
+        <p className="hero-home-text">
+          В эру ИИ и вайбкодинга код пишется быстро. Цель — понимать, что в нём происходит, и уметь на это влиять.
+        </p>
         <ProgressBar done={done} total={allLessons.length} label="Общий прогресс" />
         {next ? (
           <a className="btn btn-block" href={`#/lesson/${next.id}`}>
-            <span>Продолжить</span>
+            <span>{done === 0 ? 'Начать' : 'Продолжить'}</span>
             <span className="btn-sub">
               {findCourse(next.courseId).short} · {next.title}
             </span>
@@ -114,8 +121,8 @@ function CoursePanel({ course }) {
         <div className="course-card-body">
           <span className="tags">
             <span className="tag">Курс {course.num}</span>
-            <span className="tag">{course.lessons.length} уроков</span>
-            <span className="tag">{exercises} заданий</span>
+            <span className="tag">{plural(course.lessons.length, LESSONS)}</span>
+            <span className="tag">{plural(exercises, TASKS)}</span>
           </span>
           <h2 className="course-title">{course.title}</h2>
           <p className="course-tagline">{course.tagline}</p>
@@ -130,7 +137,7 @@ function CoursePanel({ course }) {
 
       <section className="duo">
         <div className="card stack-sm">
-          <span className="tag">Зачем, если есть Claude</span>
+          <span className="tag">Зачем</span>
           <p>{course.why}</p>
         </div>
         <div className="card stack-sm">

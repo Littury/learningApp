@@ -1,6 +1,7 @@
 import { CodeTask } from './CodeTask.jsx'
 import { Exercise } from './Exercise.jsx'
 import { Md } from './Md.jsx'
+import { Walkthrough } from './Walkthrough.jsx'
 
 // Этапы PRIMM (Sue Sentance, King's College London): сначала читаешь и предсказываешь
 // чужой код, потом меняешь его и только потом пишешь свой. Плюс задачи на понимание.
@@ -10,7 +11,7 @@ export const STAGES = {
   investigate: { title: 'Разберись', hint: 'Почему код работает именно так' },
   modify: { title: 'Измени', hint: 'Поменяй готовый код под новую задачу' },
   make: { title: 'Напиши сам', hint: 'С нуля, по условию и тестам' },
-  challenge: { title: 'Задачи на понимание', hint: 'Баги, ревью и трассировка: как в работе с Claude' },
+  challenge: { title: 'Задачи на понимание', hint: 'Баги, ревью и трассировка' },
 }
 
 // Подряд идущие шаги одного этапа — одна группа с заголовком.
@@ -28,7 +29,7 @@ export function LessonSteps({ lesson }) {
   const groups = groupByStage(lesson.steps)
   // Сквозная нумерация задач (теория и песочницы не нумеруются).
   const numbers = new Map()
-  for (const s of lesson.steps) if (s.id && s.type !== 'playground' && s.type !== 'text') numbers.set(s, numbers.size + 1)
+  for (const s of lesson.steps) if (s.id && !['playground', 'text', 'walk'].includes(s.type)) numbers.set(s, numbers.size + 1)
 
   return (
     <div className="steps">
@@ -47,6 +48,7 @@ export function LessonSteps({ lesson }) {
             </header>
             {g.steps.map((step, si) => {
               if (step.type === 'text') return <Md key={si} className="card theory">{step.md}</Md>
+              if (step.type === 'walk') return <Walkthrough key={si} code={step.code} steps={step.steps} />
               if (step.type === 'playground') {
                 return (
                   <section key={si} className="card exercise-card">

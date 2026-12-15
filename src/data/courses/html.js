@@ -8,7 +8,7 @@ export default {
   color: '#F91155',
   scene: 'html',
   tagline: 'Скелет страницы: смысл, структура, формы и доступность.',
-  why: 'Claude часто выдаёт «див-суп». Семантика — это доступность, SEO и понятный код. Проверить это можешь только ты.',
+  why: 'ИИ часто выдаёт «див-суп». Семантика — это доступность, SEO и понятный код. Проверить это можешь только ты.',
   appStep: 'Статичные экраны: список уроков, урок',
   sections: [
     {
@@ -17,7 +17,7 @@ export default {
         {
           id: 'm2-structure',
           title: 'Структура документа',
-          why: 'Без одной строки meta viewport сайт на iPhone выглядит как уменьшенная десктопная версия. Такие мелочи Claude иногда пропускает, а заметить их можешь только ты.',
+          why: 'Без одной строки meta viewport сайт на iPhone выглядит как уменьшенная десктопная версия. Такие мелочи ИИ иногда пропускает, а заметить их можешь только ты.',
           learn: [
             { title: 'MDN: Что такое head', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata' },
           ],
@@ -68,7 +68,7 @@ export default {
         {
           id: 'html-text',
           title: 'Текст: заголовки, абзацы, списки',
-          why: 'Claude часто выбирает h3 «потому что шрифт подходит». Но заголовки — это оглавление страницы для скринридера и поисковика. Размер делается в CSS, уровень — по смыслу.',
+          why: 'ИИ часто выбирает h3 «потому что шрифт подходит». Но заголовки — это оглавление страницы для скринридера и поисковика. Размер делается в CSS, уровень — по смыслу.',
           learn: [
             { title: 'MDN: Основы текста в HTML', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Headings_and_paragraphs' },
             { title: 'Дока: Заголовки h1–h6', url: 'https://doka.guide/html/h1-h6/' },
@@ -103,7 +103,7 @@ export default {
         {
           id: 'html-links',
           title: 'Ссылки и пути к файлам',
-          why: 'Сайт работает локально, а на GitHub Pages картинки пропали — классика. Причина почти всегда в пути: абсолютный против относительного. Claude не знает, где будет лежать твой сайт.',
+          why: 'Сайт работает локально, а на GitHub Pages картинки пропали — классика. Причина почти всегда в пути: абсолютный против относительного. ИИ не знает, где будет лежать твой сайт.',
           learn: [
             { title: 'MDN: Создание гиперссылок', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Creating_links' },
             { title: 'Дока: Тег a', url: 'https://doka.guide/html/a/' },
@@ -135,7 +135,7 @@ export default {
         {
           id: 'html-media',
           title: 'Картинки: alt, размеры, форматы',
-          why: 'Claude ставит alt="image" или забывает размеры — страница прыгает при загрузке, а незрячий пользователь слышит «image». Хороший alt может написать только тот, кто знает, зачем картинка на странице.',
+          why: 'ИИ ставит alt="image" или забывает размеры — страница прыгает при загрузке, а незрячий пользователь слышит «image». Хороший alt может написать только тот, кто знает, зачем картинка на странице.',
           learn: [
             { title: 'MDN: Изображения в HTML', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/HTML_images' },
             { title: 'Дока: Тег img', url: 'https://doka.guide/html/img/' },
@@ -168,7 +168,7 @@ export default {
         {
           id: 'html-meta',
           title: 'Голова документа: meta, title, превью ссылок',
-          why: 'Без meta viewport сайт на iPhone выглядит как уменьшенная копия десктопа. Без title и превью ссылка в мессенджере выглядит как спам. Claude это часто пропускает в примерах.',
+          why: 'Без meta viewport сайт на iPhone выглядит как уменьшенная копия десктопа. Без title и превью ссылка в мессенджере выглядит как спам. ИИ это часто пропускает в примерах.',
           learn: [
             { title: 'MDN: Что такое head', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata' },
             { title: 'Дока: meta', url: 'https://doka.guide/html/meta/' },
@@ -259,7 +259,7 @@ export default {
         {
           id: 'html-tables',
           title: 'Таблицы: когда нужны и как сделать правильно',
-          why: 'Claude либо делает табличные данные дивами (скринридер теряет связь «строка-столбец»), либо верстает таблицами раскладку. Таблица — только для табличных данных.',
+          why: 'ИИ либо делает табличные данные дивами (скринридер теряет связь «строка-столбец»), либо верстает таблицами раскладку. Таблица — только для табличных данных.',
           learn: [
             { title: 'MDN: Основы таблиц', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics' },
             { title: 'Дока: Тег table', url: 'https://doka.guide/html/table/' },
@@ -300,7 +300,7 @@ export default {
         {
           id: 'html-native',
           title: 'Готовые элементы: details, dialog',
-          why: 'Claude часто пишет аккордеон и модалку на JS с нуля: 80 строк, забытый Esc и ловушка фокуса. Браузер уже умеет это делать. Бургер-меню этого приложения — нативный <dialog>.',
+          why: 'ИИ часто пишет аккордеон и модалку на JS с нуля: 80 строк, забытый Esc и ловушка фокуса. Браузер уже умеет это делать. Бургер-меню этого приложения — нативный <dialog>.',
           learn: [
             { title: 'MDN: details', url: 'https://developer.mozilla.org/ru/docs/Web/HTML/Element/details' },
             { title: 'MDN: dialog', url: 'https://developer.mozilla.org/ru/docs/Web/HTML/Element/dialog' },
@@ -384,7 +384,7 @@ export default {
         {
           id: 'html-inputs',
           title: 'Поля формы: типы и подписи',
-          why: 'type="email" и правильный inputmode дают на iPhone нужную клавиатуру, autocomplete — подстановку пароля. Claude часто ставит везде type="text" и placeholder вместо label.',
+          why: 'type="email" и правильный inputmode дают на iPhone нужную клавиатуру, autocomplete — подстановку пароля. ИИ часто ставит везде type="text" и placeholder вместо label.',
           learn: [
             { title: 'MDN: Виджеты форм', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Extensions/Forms/Basic_native_form_controls' },
             { title: 'Дока: input', url: 'https://doka.guide/html/input/' },
@@ -423,7 +423,7 @@ export default {
         {
           id: 'html-validation',
           title: 'Проверка формы без JavaScript',
-          why: 'Браузер сам умеет проверять обязательные поля, длину и формат. Claude может написать 40 строк валидации на JS там, где хватает required и minlength. Но доверять только фронтенду нельзя.',
+          why: 'Браузер сам умеет проверять обязательные поля, длину и формат. ИИ может написать 40 строк валидации на JS там, где хватает required и minlength. Но доверять только фронтенду нельзя.',
           learn: [
             { title: 'MDN: Валидация форм', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Extensions/Forms/Form_validation' },
           ],
@@ -459,7 +459,7 @@ export default {
         {
           id: 'm2-a11y',
           title: 'Доступность',
-          why: 'Доступность проверяют на собеседованиях и в ревью. Claude пишет alt и aria по шаблону, но правильно ли — решаешь ты.',
+          why: 'Доступность проверяют на собеседованиях и в ревью. ИИ пишет alt и aria по шаблону, но правильно ли — решаешь ты.',
           learn: [
             { title: 'MDN: Доступность', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Accessibility' },
           ],
@@ -500,7 +500,7 @@ export default {
         {
           id: 'html-aria',
           title: 'ARIA: когда помогает, а когда вредит',
-          why: 'Claude любит обвешивать разметку role и aria-*. Первое правило ARIA: не используй ARIA, если есть подходящий HTML-элемент. Лишняя ARIA часто ломает доступность сильнее, чем её отсутствие.',
+          why: 'ИИ любит обвешивать разметку role и aria-*. Первое правило ARIA: не используй ARIA, если есть подходящий HTML-элемент. Лишняя ARIA часто ломает доступность сильнее, чем её отсутствие.',
           learn: [
             { title: 'MDN: ARIA', url: 'https://developer.mozilla.org/ru/docs/Web/Accessibility/ARIA' },
             { title: 'W3C: Первое правило ARIA (англ.)', url: 'https://www.w3.org/TR/using-aria/#rule1' },

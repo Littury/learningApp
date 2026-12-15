@@ -17,7 +17,7 @@ export default {
         {
           id: 'pwa-what',
           title: 'Что такое PWA и чем оно не является',
-          why: 'Claude может пообещать пуш-уведомления, фоновую синхронизацию и доступ к Bluetooth «как в нативном приложении». На iPhone многое из этого не работает или работает с оговорками. Надо знать границы до того, как обещать фичу.',
+          why: 'ИИ может пообещать пуш-уведомления, фоновую синхронизацию и доступ к Bluetooth «как в нативном приложении». На iPhone многое из этого не работает или работает с оговорками. Надо знать границы до того, как обещать фичу.',
           learn: [
             { title: 'MDN: Прогрессивные веб-приложения', url: 'https://developer.mozilla.org/ru/docs/Web/Progressive_web_apps' },
             { title: 'web.dev: Learn PWA (англ.)', url: 'https://web.dev/learn/pwa' },
@@ -93,7 +93,7 @@ export default {
         {
           id: 'pwa-audit',
           title: 'Проверка: Lighthouse и вкладка Application',
-          why: '«Не устанавливается» и «не работает офлайн» без инструментов отлаживаются вслепую. Вкладка Application показывает манифест, service worker и кэш — ровно то, что нужно приложить к вопросу Claude.',
+          why: '«Не устанавливается» и «не работает офлайн» без инструментов отлаживаются вслепую. Вкладка Application показывает манифест, service worker и кэш — ровно то, что нужно приложить к вопросу ИИ.',
           learn: [
             { title: 'Chrome DevTools: Application (англ.)', url: 'https://developer.chrome.com/docs/devtools/progressive-web-apps' },
             { title: 'Lighthouse (англ.)', url: 'https://developer.chrome.com/docs/lighthouse/overview' },
@@ -176,7 +176,7 @@ export default {
         {
           id: 'pwa-lifecycle',
           title: 'Жизненный цикл service worker',
-          why: 'Самая частая жалоба на PWA: «выложил исправление, а у пользователей старое». Причина в жизненном цикле воркера: установка, ожидание, активация. Claude даст код, а понять, почему обновление не приехало, должен ты.',
+          why: 'Самая частая жалоба на PWA: «выложил исправление, а у пользователей старое». Причина в жизненном цикле воркера: установка, ожидание, активация. ИИ даст код, а понять, почему обновление не приехало, должен ты.',
           learn: [
             { title: 'web.dev: The service worker lifecycle (англ.)', url: 'https://web.dev/articles/service-worker-lifecycle' },
             { title: 'MDN: Использование Service Workers', url: 'https://developer.mozilla.org/ru/docs/Web/API/Service_Worker_API/Using_Service_Workers' },
@@ -212,7 +212,7 @@ export default {
         {
           id: 'pwa-strategies',
           title: 'Стратегии кэширования',
-          why: 'Claude предложит «кэшировать всё». Но API с прогрессом нельзя отдавать из кэша, а шрифт нет смысла каждый раз качать из сети. Стратегия выбирается под каждый тип запроса.',
+          why: 'ИИ предложит «кэшировать всё». Но API с прогрессом нельзя отдавать из кэша, а шрифт нет смысла каждый раз качать из сети. Стратегия выбирается под каждый тип запроса.',
           learn: [
             { title: 'Workbox: Caching strategies (англ.)', url: 'https://developer.chrome.com/docs/workbox/caching-strategies-overview' },
             { title: 'web.dev: Offline cookbook (англ.)', url: 'https://web.dev/articles/offline-cookbook' },
@@ -245,7 +245,7 @@ export default {
         {
           id: 'pwa-offline-ux',
           title: 'Интерфейс без сети',
-          why: 'Офлайн — это не только кэш, но и честный интерфейс: что доступно, что нет, сохранится ли изменение. Claude обычно делает «счастливый путь» с сетью, а пользователь в метро видит вечный спиннер.',
+          why: 'Офлайн — это не только кэш, но и честный интерфейс: что доступно, что нет, сохранится ли изменение. ИИ обычно делает «счастливый путь» с сетью, а пользователь в метро видит вечный спиннер.',
           learn: [
             { title: 'MDN: navigator.onLine', url: 'https://developer.mozilla.org/ru/docs/Web/API/Navigator/onLine' },
             { title: 'web.dev: Offline UX (англ.)', url: 'https://web.dev/articles/offline-ux-design-guidelines' },
@@ -293,7 +293,7 @@ export default {
         {
           id: 'pwa-storage',
           title: 'Где хранить данные: localStorage, IndexedDB, облако',
-          why: 'Safari может очистить данные сайта, который давно не открывали. Claude не предупредит об этом, если не спросить. Выбор хранилища — это решение о том, что пользователь может потерять.',
+          why: 'Safari может очистить данные сайта, который давно не открывали. ИИ не предупредит об этом, если не спросить. Выбор хранилища — это решение о том, что пользователь может потерять.',
           learn: [
             { title: 'web.dev: Storage for the web (англ.)', url: 'https://web.dev/articles/storage-for-the-web' },
             { title: 'MDN: IndexedDB', url: 'https://developer.mozilla.org/ru/docs/Web/API/IndexedDB_API' },
@@ -369,7 +369,7 @@ export default {
         {
           id: 'pwa-sync',
           title: 'Синхронизация: офлайн-первый подход',
-          why: 'Данные изменились на двух устройствах, пока одно было без сети. Какое изменение победит? Claude напишет «просто перезапиши», и пользователь потеряет прогресс. Правило слияния выбираешь ты.',
+          why: 'Данные изменились на двух устройствах, пока одно было без сети. Какое изменение победит? ИИ напишет «просто перезапиши», и пользователь потеряет прогресс. Правило слияния выбираешь ты.',
           learn: [
             { title: 'Firebase: Offline data в Firestore (англ.)', url: 'https://firebase.google.com/docs/firestore/manage-data/enable-offline' },
             { title: 'Ink & Switch: Local-first software (англ.)', url: 'https://www.inkandswitch.com/local-first/' },

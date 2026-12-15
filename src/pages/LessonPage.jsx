@@ -4,7 +4,45 @@ import { countSolved, isDone } from '../lib/progress.js'
 import { Exercise } from '../components/Exercise.jsx'
 import { LessonSteps } from '../components/LessonSteps.jsx'
 import { TopBar } from '../components/TopBar.jsx'
+import { Inline } from '../components/Md.jsx'
+import { Footnote } from '../components/Term.jsx'
+import { findTerm } from '../data/glossary.js'
 import { NotFound } from './NotFound.jsx'
+
+// Вводная урока нового формата (как в Доке и The Odin Project):
+// определение темы → зачем → сноска-аналогия с границами → цели урока.
+function LessonIntro({ lesson }) {
+  const { short, term, goals } = lesson.theory
+  const analogy = term && findTerm(term)?.analogy
+  return (
+    <>
+      <section className="hero-card hero-card-compact">
+        <span className="tag tag-dark">Кратко</span>
+        <p className="hero-text">
+          <Inline>{short}</Inline>
+        </p>
+        <p className="hero-sub">{lesson.why}</p>
+      </section>
+      {analogy && (
+        <section className="card">
+          <Footnote analogy={analogy} title={`Сноска · ${findTerm(term).term.toLowerCase()}`} />
+        </section>
+      )}
+      {goals?.length > 0 && (
+        <section className="card stack-sm">
+          <span className="tag">После урока ты сможешь</span>
+          <ul className="goals">
+            {goals.map((g) => (
+              <li key={g}>
+                <Inline>{g}</Inline>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  )
+}
 
 // Иерархия экрана: заголовок → зачем (тёмная карточка, главный тезис) →
 // материалы и задание (компактно) → практика (основная работа) → отметка.
@@ -68,10 +106,14 @@ export function LessonPage({ id }) {
           </span>
         </header>
 
-        <section className="hero-card hero-card-compact">
-          <span className="tag tag-dark">Зачем, если есть Claude</span>
-          <p className="hero-text">{lesson.why}</p>
-        </section>
+        {lesson.theory ? (
+          <LessonIntro lesson={lesson} />
+        ) : (
+          <section className="hero-card hero-card-compact">
+            <span className="tag tag-dark">Зачем</span>
+            <p className="hero-text">{lesson.why}</p>
+          </section>
+        )}
 
         {!hasSteps && links}
 

@@ -19,7 +19,7 @@ function apply(pref) {
   const theme = pref === 'system' ? (media.matches ? 'dark' : 'light') : pref
   document.documentElement.dataset.theme = theme
   // Цвет полосы браузера и статус-бара под тему.
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#f4f4f5')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b1020' : '#f2f5fb')
 }
 
 export function setThemePref(pref) {

@@ -4,7 +4,8 @@
 // Поля урока:
 //   id        — уникальная строка, по ней хранится прогресс (не меняй после старта!)
 //   title     — название
-//   why       — «зачем знать, если можно спросить Claude»
+//   why       — зачем тема нужна: одна фраза про реальную задачу
+//   theory    — вводная (необязательно): { short, term, goals }, см. courses/js.theory-1.js
 //   learn     — ссылки на материалы: { title, url }
 //   task      — практическое задание
 //   inApp     — где это видно в коде самого приложения (необязательно)
@@ -28,7 +29,8 @@
 //   code       — напиши по тестам: { task, starter, tests: [{ name, code }], solution, hint? }
 //   bugfix     — почини баг: то же + symptom
 //   trace      — трассировка: { q, code, columns, rows: [{ label, cells }] }
-//   review     — ревью кода от Claude: { q, code, issues: [{ lines, title, why }], fine? }
+//   walk       — пошаговый разбор без оценки: { code, steps: [{ line, note, state, out? }] }
+//   review     — ревью кода: { q, code, issues: [{ lines, title, why }], fine? }
 //   env: 'js' (по умолчанию, Web Worker) или 'dom' (iframe с html). hard: true — «Сложная».
 
 import web from './courses/web.js'
@@ -44,22 +46,29 @@ import jsSteps1 from './courses/js.steps-1.js'
 import jsSteps2 from './courses/js.steps-2.js'
 import jsSteps3 from './courses/js.steps-3.js'
 import jsSteps4 from './courses/js.steps-4.js'
+import jsTheory1 from './courses/js.theory-1.js'
 
 // Шаги уроков по PRIMM лежат в отдельных файлах (они большие) и подмешиваются по id урока.
 const steps = { ...jsSteps1, ...jsSteps2, ...jsSteps3, ...jsSteps4 }
+// Вводная часть уроков нового формата: определение, сноска-аналогия, цели.
+const theory = { ...jsTheory1 }
 
 function withSteps(course) {
   return {
     ...course,
     sections: course.sections.map((s) => ({
       ...s,
-      lessons: s.lessons.map((l) => (steps[l.id] ? { ...l, steps: steps[l.id] } : l)),
+      lessons: s.lessons.map((l) => ({
+        ...l,
+        ...(steps[l.id] && { steps: steps[l.id] }),
+        ...(theory[l.id] && { theory: theory[l.id] }),
+      })),
     })),
   }
 }
 
 // Порядок курсов = рекомендуемый порядок прохождения.
-export const courses = [web, git, html, css, js, react, pwa, ts, career].map(withSteps).map((c, i) => ({
+export const courses = [web, html, css, git, js, react, pwa, ts, career].map(withSteps).map((c, i) => ({
   ...c,
   num: i + 1,
   lessons: c.sections.flatMap((s) => s.lessons),

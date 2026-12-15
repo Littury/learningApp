@@ -5,7 +5,7 @@
     <!-- viewport-fit=cover даёт рисовать под «чёлкой», отступы задаём через safe-area -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Программа обучения до junior frontend: зачем знать, практика с автопроверкой, прогресс." />
-    <meta name="theme-color" content="#f4f4f5" />
+    <meta name="theme-color" content="#f2f5fb" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -19,7 +19,7 @@
         var pref = localStorage.getItem('learn-frontend:theme')
         var dark = pref ? pref === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
         document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#000000' : '#f4f4f5')
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#0b1020' : '#f2f5fb')
       } catch (e) {}
     </script>
   </head>
