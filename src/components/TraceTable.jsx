@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { Inline } from './Md.jsx'
+import { Feedback } from './Feedback.jsx'
 
 // Трассировка: пройти код «как компьютер» и записать значения переменных на каждом шаге.
 // По исследованиям R. Lister и коллег, умение читать и трассировать код идёт раньше
@@ -104,9 +105,9 @@ export function TraceTable({ exKey, exercise, initiallySolved }) {
 
       {solved ? (
         <>
-          <p className="feedback is-right" role="status">
-            {exercise.why ? <Inline>{exercise.why}</Inline> : 'Верно: ты прошёл код так же, как его выполняет компьютер.'}
-          </p>
+          <Feedback tone="right" title="Верно">
+            {exercise.why ? <Inline>{exercise.why}</Inline> : 'Ты прошёл код так же, как его выполняет компьютер.'}
+          </Feedback>
           <button type="button" className="btn btn-ghost btn-small" onClick={restart}>
             Решить заново
           </button>
@@ -114,9 +115,9 @@ export function TraceTable({ exKey, exercise, initiallySolved }) {
       ) : (
         <>
           {marks && (
-            <p className="feedback is-wrong" role="status">
-              Красные ячейки неверны. Вернись к строке кода, где значение меняется, и пройди её ещё раз.
-            </p>
+            <Feedback tone="wrong" title="Есть неверные значения">
+              Они отмечены в таблице. Вернись к строке кода, где значение меняется, и пройди её ещё раз.
+            </Feedback>
           )}
           <div className="actions">
             <button type="button" className="btn btn-small" disabled={!filled} onClick={check}>

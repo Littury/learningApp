@@ -5,6 +5,7 @@ import { loadDraft, saveDraft } from '../lib/drafts.js'
 import { CodeEditor } from './CodeEditor.jsx'
 import { Console } from './Console.jsx'
 import { Md, Inline } from './Md.jsx'
+import { Feedback } from './Feedback.jsx'
 
 // Задача с кодом. Три режима:
 //   code       — написать по условию, проверка тестами
@@ -45,7 +46,7 @@ export function CodeTask({ exKey, exercise, initiallySolved = false, draftKey = 
       },
       (logs) => setRun((r) => ({ ...r, logs })),
     )
-    setRun({ ...out, running: false })
+    setRun({ ...out, running: false, tested: withTests })
     return out
   }
 
@@ -70,6 +71,13 @@ export function CodeTask({ exKey, exercise, initiallySolved = false, draftKey = 
   }
 
   const passed = run && !run.running && run.results.length > 0 && run.results.every((r) => r.ok) && !run.error
+  // Неудачная проверка: показываем итог и подсказку. Простой запуск без тестов — не проверка.
+  const failed = run && !run.running && !passed && checks >= 1 && run.tested
+  const failTitle = run?.error
+    ? run.error.kind === 'timeout'
+      ? 'Код не успел завершиться'
+      : 'Код упал с ошибкой'
+    : `Прошло ${run?.results.filter((r) => r.ok).length ?? 0} из ${exercise.tests?.length ?? 0} тестов`
 
   return (
     <div className="exercise code-task">
@@ -123,22 +131,27 @@ export function CodeTask({ exKey, exercise, initiallySolved = false, draftKey = 
       <Console run={run} />
 
       {graded && passed && (
-        <p className="feedback is-right" role="status">
-          {checks === 0 ? 'Все тесты прошли с первой попытки.' : 'Все тесты прошли.'}
-          {exercise.why && <> <Inline>{exercise.why}</Inline></>}
-        </p>
+        <Feedback tone="right" title={checks === 0 ? 'Все тесты прошли с первой попытки' : 'Все тесты прошли'}>
+          {exercise.why && <Inline>{exercise.why}</Inline>}
+        </Feedback>
       )}
 
       {graded && solved && !run && (
-        <p className="feedback is-right" role="status">
-          ✓ Задача решена. В редакторе — твой последний вариант кода.
-        </p>
+        <Feedback tone="right" title="Задача решена">
+          В редакторе — твой последний вариант кода.
+        </Feedback>
       )}
 
-      {graded && !passed && checks >= 1 && exercise.hint && (
-        <p className="hint">
-          <strong>Подсказка.</strong> <Inline>{exercise.hint}</Inline>
-        </p>
+      {graded && failed && (
+        <Feedback tone="wrong" title={failTitle}>
+          {exercise.hint ? (
+            <>
+              <strong>Подсказка.</strong> <Inline>{exercise.hint}</Inline>
+            </>
+          ) : (
+            'Посмотри, какие тесты не прошли, и сравни «ожидалось» с «получено».'
+          )}
+        </Feedback>
       )}
 
       {graded && (checks >= 2 || solved) && exercise.solution && (

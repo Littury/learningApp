@@ -15,7 +15,7 @@ export function ReviewPage() {
 
   return (
     <main className="page">
-      <TopBar backHref="#/" backLabel="Курсы" />
+      <TopBar backHref="#/" backLabel="Главная" />
       <header className="page-head">
         <span className="tags">
           <span className="tag tag-pink">Повторение</span>

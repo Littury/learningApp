@@ -23,6 +23,9 @@
   --pink-soft: #ffe7ee;
   --green: #10b25a;
   --green-soft: #e3f7ec;
+  --green-ink: #067a3c;
+  --pink-ink: #c4003c;
+  --blue-soft-ink: #0047cc;
 
   --hero-bg: #000000; /* чёрные карточки */
   --hero-ink: #ffffff;
@@ -35,7 +38,7 @@
   --gap: 12px;
   --pad: 20px;
 
-  color-scheme: light dark;
+  color-scheme: light;
   font-family: 'Inter Tight Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.45;
@@ -45,26 +48,28 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #141416;
-    --surface-2: #1f1f22;
-    --ink: #f5f5f7;
-    --muted: #8e8e96;
-    --line: #2a2a2e;
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #000000;
+  --surface: #141416;
+  --surface-2: #1f1f22;
+  --ink: #f5f5f7;
+  --muted: #8e8e96;
+  --line: #2a2a2e;
 
-    --accent: #3d82ff;
-    --accent-press: #2a6cf0;
-    --accent-soft: #10224a;
-    --pink: #ff3d72;
-    --pink-soft: #3d0f1d;
-    --green: #2fd27a;
-    --green-soft: #0d2e1c;
+  --accent: #3d82ff;
+  --accent-press: #2a6cf0;
+  --accent-soft: #10224a;
+  --pink: #ff3d72;
+  --pink-soft: #3d0f1d;
+  --green: #2fd27a;
+  --green-soft: #0d2e1c;
+  --green-ink: #4ee08f;
+  --pink-ink: #ff7099;
+  --blue-soft-ink: #8fb5ff;
 
-    --hero-bg: #1c1c1f; /* на чёрном фоне чёрная карточка пропала бы */
-    --hero-tag: #2c2c30;
-  }
+  --hero-bg: #1c1c1f; /* на чёрном фоне чёрная карточка пропала бы */
+  --hero-tag: #2c2c30;
 }
 
 *,
@@ -214,14 +219,21 @@ code {
 .section-head {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  text-align: center;
-  margin-bottom: 4px;
+  gap: 2px;
+  padding: 0 4px;
+  margin-top: 12px;
+}
+
+.section-head .section-title {
+  font-size: 1.3rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-align: left;
+  margin: 0;
 }
 
 .section-head .muted {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 
 /* ——— Карточки ——— */
@@ -401,14 +413,14 @@ a.card:active,
 .tag {
   display: inline-flex;
   align-items: center;
-  min-height: 26px;
-  padding: 2px 10px;
+  min-height: 22px;
+  padding: 1px 8px;
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -623,8 +635,14 @@ a.card:active,
 }
 
 .btn:disabled {
-  opacity: 0.35;
+  background: var(--surface-2);
+  color: var(--muted);
+  opacity: 1;
   cursor: default;
+}
+
+.card .btn:disabled {
+  background: var(--bg);
 }
 
 .btn:disabled:active {
@@ -640,6 +658,7 @@ a.card:active,
 
 .actions .btn {
   flex: 1 1 140px;
+  white-space: nowrap;
 }
 
 /* ——— Пагинация ——— */
@@ -749,10 +768,14 @@ a.card:active,
 
 .exercise-head {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
+}
+
+/* Вид задания слева, статусы («Сложная», «На повторение») прижаты вправо. */
+.exercise-head > .tag:first-child {
+  margin-right: auto;
 }
 
 .exercise {
@@ -784,7 +807,9 @@ a.card:active,
   border-radius: var(--radius-m);
   padding: 14px 16px;
   margin: 0 0 4px;
-  overflow-x: auto;
+  /* На телефоне горизонтальная прокрутка незаметна: длинные строки переносим. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .options {
@@ -844,23 +869,16 @@ a.card:active,
   background: var(--accent-soft);
 }
 
-.option.is-wrong {
-  border-color: transparent;
-  background: var(--pink-soft);
+.option:has(input:disabled) {
   cursor: default;
 }
 
-.option.is-wrong input {
+/* Неверный выбор: рамка и иконка ✕ вместо кружка. Текст не зачёркиваем — его надо прочитать. */
+.option.is-wrong,
+.option.is-wrong.is-selected {
   border-color: var(--pink);
-}
-
-.option.is-wrong input:checked::after {
-  background: var(--pink);
-}
-
-.option.is-wrong .option-text {
-  text-decoration: line-through;
-  text-decoration-color: var(--pink);
+  background: var(--surface-2);
+  cursor: default;
 }
 
 .option.is-right {
@@ -868,15 +886,97 @@ a.card:active,
   background: var(--green-soft);
 }
 
-.option.is-faded {
-  opacity: 0.65;
+/* В разборе варианты не нажимаются: без курсора-руки. */
+.option.is-static {
+  cursor: default;
 }
 
-.option-mark {
+.option-icon {
   flex: 0 0 22px;
-  text-align: center;
-  font-weight: 700;
-  color: var(--green);
+  margin-top: 1px;
+}
+
+/* Круглая иконка статуса: ✓, ✕ или «i». */
+.status-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.status-icon.is-right {
+  background: var(--green);
+}
+
+.status-icon.is-wrong {
+  background: var(--pink);
+}
+
+.status-icon.is-info {
+  background: var(--accent);
+}
+
+/* Итог проверки: иконка, заголовок, пояснение, действие. */
+.feedback-panel {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--radius-m);
+  font-size: 0.95rem;
+}
+
+.feedback-panel.is-right {
+  background: var(--green-soft);
+}
+
+.feedback-panel.is-wrong {
+  background: var(--pink-soft);
+}
+
+.feedback-panel.is-info {
+  background: var(--accent-soft);
+}
+
+.feedback-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.feedback-title {
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.feedback-panel.is-right .feedback-title {
+  color: var(--green-ink);
+}
+
+.feedback-panel.is-wrong .feedback-title {
+  color: var(--pink-ink);
+}
+
+.feedback-panel.is-info .feedback-title {
+  color: var(--blue-soft-ink);
+}
+
+.feedback-text {
+  color: var(--ink);
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.feedback-action {
+  margin-top: 8px;
+  display: flex;
 }
 
 .option-text {
@@ -912,26 +1012,6 @@ a.card:active,
   margin-top: 4px;
 }
 
-.feedback {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.feedback.is-right {
-  color: var(--green);
-}
-
-.feedback.is-wrong {
-  color: var(--pink);
-}
-
-.feedback .btn {
-  font-weight: 500;
-}
 
 .parsons-label {
   font-size: 0.72rem;
@@ -1635,27 +1715,25 @@ li.parsons-line {
   --shade: color-mix(in oklab, var(--acc) 30%, transparent);
 }
 
-@media (prefers-color-scheme: dark) {
-  .art {
-    --paper-t: #4a4a52;
-    --paper-l: #36363d;
-    --paper-r: #2a2a30;
-    --ink-t: #2c2c32;
-    --ink-l: #1b1b20;
-    --ink-r: #101013;
-    --acc-t: color-mix(in oklab, var(--acc) 85%, white);
-    --soft-t: color-mix(in oklab, var(--acc) 45%, #2a2a30);
-    --soft-l: color-mix(in oklab, var(--acc) 35%, #2a2a30);
-    --soft-r: color-mix(in oklab, var(--acc) 25%, #2a2a30);
-    --base-t: #2a2a30;
-    --base-l: color-mix(in oklab, var(--acc) 35%, #1b1b20);
-    --base-r: color-mix(in oklab, var(--acc) 22%, #141418);
-  }
+[data-theme='dark'] .art {
+  --paper-t: #4a4a52;
+  --paper-l: #36363d;
+  --paper-r: #2a2a30;
+  --ink-t: #2c2c32;
+  --ink-l: #1b1b20;
+  --ink-r: #101013;
+  --acc-t: color-mix(in oklab, var(--acc) 85%, white);
+  --soft-t: color-mix(in oklab, var(--acc) 45%, #2a2a30);
+  --soft-l: color-mix(in oklab, var(--acc) 35%, #2a2a30);
+  --soft-r: color-mix(in oklab, var(--acc) 25%, #2a2a30);
+  --base-t: #2a2a30;
+  --base-l: color-mix(in oklab, var(--acc) 35%, #1b1b20);
+  --base-r: color-mix(in oklab, var(--acc) 22%, #141418);
+}
 
-  /* Тёмный курс на тёмном фоне: акцент делаем светлее, чтобы сценка читалась. */
-  .course-card {
-    background: color-mix(in oklab, var(--acc) 22%, var(--surface));
-  }
+/* Тёмный курс на тёмном фоне: акцент делаем светлее, чтобы сценка читалась. */
+[data-theme='dark'] .course-card {
+  background: color-mix(in oklab, var(--acc) 22%, var(--surface));
 }
 
 .art polygon {
@@ -2243,4 +2321,60 @@ li.parsons-line {
 
 .review-issues .is-missed strong {
   color: var(--pink);
+}
+
+/* ——— Статус-бар iPhone ———
+   С viewport-fit=cover страница рисуется под часами и батареей. При прокрутке текст
+   залезал под них, поэтому закрываем эту полосу фоном страницы. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top);
+  background: var(--bg);
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ——— Переключатель темы ——— */
+.theme-switch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+
+.segmented button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segmented button.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+[data-theme='dark'] .segmented button.is-active {
+  background: var(--line);
+}
+
+.segmented button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }

@@ -45,7 +45,7 @@ export function DataPage() {
 
   return (
     <main className="page">
-      <TopBar backHref="#/" backLabel="Модули" />
+      <TopBar backHref="#/" backLabel="Главная" />
       <header className="page-head">
         <h1>Мои данные</h1>
       </header>
@@ -84,10 +84,10 @@ export function DataPage() {
         <p>Всё хранится только на этом устройстве. Делай копию раз в пару недель.</p>
         <div className="actions">
           <button type="button" className="btn" onClick={exportJson}>
-            Скачать копию
+            Скачать
           </button>
           <label className="btn btn-dark">
-            Загрузить копию
+            Загрузить
             <input type="file" accept="application/json,.json" onChange={importJson} hidden />
           </label>
         </div>
