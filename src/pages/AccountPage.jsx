@@ -105,7 +105,7 @@ function SignInForm() {
       </button>
       {mode === 'in' && (
         <button type="button" className="link-button" onClick={reset}>
-          Забыли пароль?
+          Забыл пароль?
         </button>
       )}
       {mode === 'up' && (

@@ -138,9 +138,11 @@ function runInFrame(program, html, host, onMessage, timeout) {
   frame.className = 'sandbox-frame'
   // JSON.stringify + замена «<», чтобы код ученика не закрыл тег </script>.
   const payload = JSON.stringify(program).replace(/</g, '\\u003c')
+  // Тема песочницы — как у приложения (а не системная), иначе в светлой теме будет белый текст.
+  const dark = document.documentElement.dataset.theme === 'dark'
   frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>
-body{font:15px/1.4 -apple-system,system-ui,sans-serif;margin:12px;color:#0c0c0d}
-@media (prefers-color-scheme:dark){body{color:#f5f5f7}}
+:root{color-scheme:${dark ? 'dark' : 'light'}}
+body{font:15px/1.4 -apple-system,system-ui,sans-serif;margin:12px;color:${dark ? '#f5f5f7' : '#0c0c0d'}}
 </style></head><body>${html}<script>
 const __post = (m) => parent.postMessage(Object.assign({ __run: ${JSON.stringify(id)} }, m), '*')
 try { new Function('__post', ${payload})(__post) }

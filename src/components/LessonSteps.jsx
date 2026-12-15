@@ -58,7 +58,8 @@ export function LessonSteps({ lesson }) {
                 )
               }
               const key = `${lesson.id}:${step.id}`
-              return <Exercise key={key} exKey={key} exercise={step} number={numbers.get(step)} />
+              // Вид задания в «Предскажи», «Измени» и т. п. уже назван в заголовке этапа — не повторяем.
+              return <Exercise key={key} exKey={key} exercise={step} number={numbers.get(step)} showKind={g.stage === 'challenge'} />
             })}
           </section>
         )

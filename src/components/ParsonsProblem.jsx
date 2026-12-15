@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { seededShuffle } from '../lib/shuffle.js'
+import { Feedback } from './Feedback.jsx'
 
 // Задача Парсонса (Parsons & Haden, 2006): правильные строки перемешаны,
 // их нужно собрать в верном порядке. Часть строк — лишние «ловушки» с типичной
@@ -94,10 +95,16 @@ export function ParsonsProblem({ exKey, exercise, initiallySolved }) {
             Лишние строки: {exercise.traps.map((t) => `«${t.trim()}»`).join(', ')}.
           </p>
         )}
-        <p className={`feedback ${revealed ? 'is-wrong' : 'is-right'}`} role="status">
-          {revealed ? 'Решение показано. Задача осталась в «Работе над ошибками».' : tries === 1 ? 'Собрано с первой попытки.' : 'Собрано.'}
-        </p>
-        {exercise.why && <p className="option-why">{exercise.why}</p>}
+        {revealed ? (
+          <Feedback tone="info" title="Решение показано">
+            Задача осталась в «Работе над ошибками»: вернись к ней позже.
+            {exercise.why && <p>{exercise.why}</p>}
+          </Feedback>
+        ) : (
+          <Feedback tone="right" title={tries === 1 ? 'Собрано с первой попытки' : 'Собрано верно'}>
+            {exercise.why}
+          </Feedback>
+        )}
         <button type="button" className="btn btn-ghost btn-small" onClick={restart}>
           Собрать заново
         </button>
@@ -129,9 +136,9 @@ export function ParsonsProblem({ exKey, exercise, initiallySolved }) {
       </ol>
 
       {error && (
-        <p className="feedback is-wrong" role="status">
+        <Feedback tone="wrong" title={error.trap ? 'Лишняя строка' : 'Не на своём месте'}>
           {errorMessage(error, placedItems.length)}
-        </p>
+        </Feedback>
       )}
 
       <p className="parsons-label">Строки · нажми, чтобы добавить</p>

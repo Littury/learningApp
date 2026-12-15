@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { courses } from '../data/program.js'
 import { useAccount } from '../hooks/useAccount.jsx'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { countDone, findMistakes } from '../lib/progress.js'
+import { getThemePref, setThemePref, subscribeTheme } from '../lib/theme.js'
 
 // Бургер-меню: боковая панель на нативном <dialog>.
 // showModal() даёт бесплатно фокус внутри панели, закрытие по Esc и затемнение фона.
@@ -75,6 +76,8 @@ function MenuContent({ onClose }) {
         </li>
       </ul>
 
+      <ThemeSwitch />
+
       <p className="drawer-label">Курсы</p>
       <ul className="drawer-links drawer-links-small">
         {courses.map((c) => (
@@ -90,5 +93,39 @@ function MenuContent({ onClose }) {
         ))}
       </ul>
     </nav>
+  )
+}
+
+const THEMES = [
+  ['system', 'Авто'],
+  ['light', 'Светлая'],
+  ['dark', 'Тёмная'],
+]
+
+// Переключатель темы: сегменты, как в настройках iOS. «Авто» — как в системе.
+function ThemeSwitch() {
+  const [pref, setPref] = useState(getThemePref)
+  useEffect(() => subscribeTheme(setPref), [])
+
+  return (
+    <div className="theme-switch">
+      <p className="drawer-label" id="theme-label">
+        Тема
+      </p>
+      <div className="segmented" role="radiogroup" aria-labelledby="theme-label">
+        {THEMES.map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            role="radio"
+            aria-checked={pref === value}
+            className={pref === value ? 'is-active' : ''}
+            onClick={() => setThemePref(value)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }

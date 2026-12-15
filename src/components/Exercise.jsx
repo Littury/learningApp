@@ -23,7 +23,7 @@ function labelFor(exercise, kind) {
 
 // Обёртка: выбирает компонент по типу и показывает метку и результат.
 // fresh — начать с чистого листа, даже если задача уже решена (для повторения).
-export function Exercise({ exKey, exercise, number, fresh = false }) {
+export function Exercise({ exKey, exercise, number, fresh = false, showKind = true }) {
   const { state } = useProgress()
   const kind = KINDS[exercise.type]
   if (!kind) return null
@@ -36,14 +36,18 @@ export function Exercise({ exKey, exercise, number, fresh = false }) {
 
   return (
     <section className="card exercise-card">
-      <div className="exercise-head">
-        <span className="tag">
-          {number != null && `${number} · `}
-          {labelFor(exercise, kind)}
-        </span>
-        {exercise.hard && <span className="tag tag-dark">Сложная</span>}
-        {badge}
-      </div>
+      {(showKind || exercise.hard || badge) && (
+        <div className="exercise-head">
+          {showKind && (
+            <span className="tag">
+              {number != null && `${number} · `}
+              {labelFor(exercise, kind)}
+            </span>
+          )}
+          {exercise.hard && <span className="tag tag-dark">Сложная</span>}
+          {badge}
+        </div>
+      )}
       <Component exKey={exKey} exercise={exercise} initiallySolved={!fresh && Boolean(result?.solved)} />
     </section>
   )

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { Inline } from './Md.jsx'
+import { Feedback } from './Feedback.jsx'
 
 // Ревью кода от Claude: код выглядит рабочим, но в нём спрятаны проблемы.
 // Отметь строки, где что-то не так. Это главный навык при работе с AI:
@@ -79,10 +80,11 @@ export function CodeReview({ exKey, exercise, initiallySolved }) {
       </ol>
 
       {result && !solved && (
-        <p className="feedback is-wrong" role="status">
-          Найдено {foundCount} из {exercise.issues.length}.
-          {result.extra.length > 0 && ` Лишние отметки: строки ${result.extra.sort((a, b) => a - b).join(', ')} — там всё в порядке.`}
-        </p>
+        <Feedback tone="wrong" title={`Найдено ${foundCount} из ${exercise.issues.length}`}>
+          {result.extra.length > 0
+            ? `Лишние отметки: ${result.extra.length > 1 ? 'строки' : 'строка'} ${[...result.extra].sort((a, b) => a - b).join(', ')} — там всё в порядке.`
+            : 'Перечитай код ещё раз: что будет при пустых данных, при повторном вызове, при ошибке?'}
+        </Feedback>
       )}
 
       {result?.extra.some((n) => exercise.fine?.[n]) && (
@@ -112,9 +114,7 @@ export function CodeReview({ exKey, exercise, initiallySolved }) {
 
       {solved ? (
         <>
-          <p className="feedback is-right" role="status">
-            Все проблемы найдены.
-          </p>
+          <Feedback tone="right" title="Все проблемы найдены" />
           <button type="button" className="btn btn-ghost btn-small" onClick={restart}>
             Решить заново
           </button>

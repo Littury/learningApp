@@ -3,6 +3,7 @@ import { useProgress } from '../hooks/useProgress.jsx'
 import { seededShuffle } from '../lib/shuffle.js'
 import { RunBlock } from './RunBlock.jsx'
 import { Inline } from './Md.jsx'
+import { Feedback, StatusIcon } from './Feedback.jsx'
 
 // Концептуальный вопрос в духе Peer Instruction (Mazur, Гарвард).
 // Неверные варианты — не случайные, а типичные заблуждения. Поэтому у каждого
@@ -47,7 +48,7 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
     setEliminated([])
   }
 
-  // Режим «уже решено»: показываем ответ и разбор всех вариантов.
+  // Режим «уже решено»: верный вариант отмечен, у остальных — разбор, почему не подходят.
   if (solved) {
     return (
       <fieldset className="exercise">
@@ -55,29 +56,31 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
         {exercise.code && <pre className="code">{exercise.code}</pre>}
         <ul className="options">
           {options.map((o, i) => (
-            <li key={i} className={`option ${o.ok ? 'is-right' : 'is-faded'}`}>
-              <span className="option-mark" aria-hidden="true">
-                {o.ok ? '✓' : '·'}
-              </span>
+            <li key={i} className={`option is-static${o.ok ? ' is-right' : ''}`}>
+              {o.ok ? <StatusIcon tone="right" className="option-icon" /> : <span className="option-icon" aria-hidden="true" />}
               <span>
                 <span className={`option-text${isCode(o.t) ? ' is-code' : ''}`}>{o.t}</span>
-                <span className="option-why"><Inline>{o.why}</Inline></span>
+                <span className="option-why">
+                  <Inline>{o.why}</Inline>
+                </span>
               </span>
             </li>
           ))}
         </ul>
-        {exercise.run && <RunBlock code={exercise.code} env={exercise.env} html={exercise.html} wait={exercise.wait} setup={exercise.setup} />}
         {correct && (
-          <p className="feedback is-right" role="status">
-            {eliminated.length === 0 ? 'Верно с первой попытки.' : 'Верно. Ниже разбор всех вариантов.'}
-          </p>
+          <Feedback tone="right" title={eliminated.length === 0 ? 'Верно с первой попытки' : 'Верно'}>
+            Под каждым вариантом — почему он подходит или нет.
+          </Feedback>
         )}
+        {exercise.run && <RunBlock code={exercise.code} env={exercise.env} html={exercise.html} wait={exercise.wait} setup={exercise.setup} />}
         <button type="button" className="btn btn-ghost btn-small" onClick={restart}>
           Решить заново
         </button>
       </fieldset>
     )
   }
+
+  const wrong = checked && !correct
 
   return (
     <fieldset className="exercise">
@@ -86,32 +89,32 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
 
       <div className="options">
         {options.map((o, i) => {
-          const out = eliminated.includes(i)
+          const isWrong = wrong && selected === i
           return (
-            <label key={i} className={`option${selected === i ? ' is-selected' : ''}${out ? ' is-wrong' : ''}`}>
-              <input
-                type="radio"
-                name={name}
-                checked={selected === i}
-                disabled={out || checked}
-                onChange={() => setSelected(i)}
-              />
-              <span>
-                <span className={`option-text${isCode(o.t) ? ' is-code' : ''}`}>{o.t}</span>
-                {out && <span className="option-why"><Inline>{o.why}</Inline></span>}
-              </span>
+            <label key={i} className={`option${selected === i ? ' is-selected' : ''}${isWrong ? ' is-wrong' : ''}`}>
+              {isWrong ? (
+                <StatusIcon tone="wrong" className="option-icon" />
+              ) : (
+                <input type="radio" name={name} checked={selected === i} disabled={checked} onChange={() => setSelected(i)} />
+              )}
+              <span className={`option-text${isCode(o.t) ? ' is-code' : ''}`}>{o.t}</span>
             </label>
           )
         })}
       </div>
 
-      {checked && !correct ? (
-        <div className="feedback is-wrong" role="status">
-          <p>Не то. Разбор твоего варианта выше. Подумай ещё.</p>
-          <button type="button" className="btn btn-small" onClick={retry}>
-            Попробовать ещё
-          </button>
-        </div>
+      {wrong ? (
+        <Feedback
+          tone="wrong"
+          title="Не совсем"
+          action={
+            <button type="button" className="btn btn-small" onClick={retry}>
+              Попробовать ещё
+            </button>
+          }
+        >
+          <Inline>{options[selected].why}</Inline>
+        </Feedback>
       ) : (
         <div className="confidence">
           <p className="confidence-label">Насколько уверен в ответе?</p>
