@@ -2643,3 +2643,71 @@ body::before {
   text-decoration: none;
   font-size: 0.88rem;
 }
+
+/* ——— Слово с огнём («junior») ——— */
+
+.fire-word {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.08em;
+  isolation: isolate;
+}
+
+.fire-word-text {
+  position: relative;
+  display: inline-block;
+  transform: skewX(-12deg);
+  z-index: 1;
+  /* Обводка цветом плашки отделяет буквы от пламени. */
+  -webkit-text-stroke: 0.07em var(--hero-bg);
+  paint-order: stroke fill;
+}
+
+/* Пламя стоит на линии букв и поднимается чуть выше них. */
+.fire-word-flames {
+  position: absolute;
+  left: -0.04em;
+  right: -0.1em;
+  bottom: 0.02em;
+  width: calc(100% + 0.14em);
+  height: 1.25em;
+  z-index: 0;
+  overflow: visible;
+}
+
+.fire-tongue {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation:
+    fire-ignite 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) both,
+    fire-flicker 1.6s ease-in-out infinite alternate;
+  animation-delay:
+    calc(var(--i) * 70ms + 150ms),
+    calc(var(--i) * 70ms + 650ms);
+}
+
+.fire-tongue:nth-child(odd) {
+  animation-duration: 0.45s, 1.25s;
+}
+
+@keyframes fire-ignite {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes fire-flicker {
+  from {
+    transform: scaleY(1) skewX(0deg);
+  }
+  to {
+    transform: scaleY(0.9) skewX(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fire-tongue {
+    animation: none;
+  }
+}
