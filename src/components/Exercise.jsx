@@ -12,7 +12,7 @@ const KINDS = {
   code: { label: 'Напиши код', Component: CodeTask },
   bugfix: { label: 'Почини баг', Component: CodeTask },
   trace: { label: 'Трассировка', Component: TraceTable },
-  review: { label: 'Ревью кода от ИИ', Component: CodeReview },
+  review: { label: 'Ревью кода', Component: CodeReview },
 }
 
 function labelFor(exercise, kind) {

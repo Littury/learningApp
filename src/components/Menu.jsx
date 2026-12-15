@@ -69,6 +69,9 @@ function MenuContent({ onClose }) {
           </a>
         </li>
         <li>
+          <a href="#/glossary">Словарь</a>
+        </li>
+        <li>
           <a href="#/data">Мои данные</a>
         </li>
         <li>

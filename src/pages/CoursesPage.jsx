@@ -137,7 +137,7 @@ function CoursePanel({ course }) {
 
       <section className="duo">
         <div className="card stack-sm">
-          <span className="tag">Зачем, если есть ИИ</span>
+          <span className="tag">Зачем</span>
           <p>{course.why}</p>
         </div>
         <div className="card stack-sm">

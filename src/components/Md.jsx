@@ -3,10 +3,13 @@
 //   - пункт списка                    1. пункт нумерованного списка
 //   > врезка (важное, частая ошибка)  ``` блок кода ```
 //   `код`, **жирный**, [ссылка](https://…) внутри строки
+//   [[текст|id]] — термин из словаря (src/data/glossary.js), открывается сноской
+
+import { Term } from './Term.jsx'
 
 function inline(text, keyBase = '') {
   const parts = []
-  const re = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g
+  const re = /(\[\[[^\]|]+\|[^\]]+\]\]|`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g
   let last = 0
   let m
   let i = 0
@@ -14,8 +17,15 @@ function inline(text, keyBase = '') {
     if (m.index > last) parts.push(text.slice(last, m.index))
     const t = m[0]
     const key = `${keyBase}-${i++}`
-    if (t.startsWith('`')) parts.push(<code key={key}>{t.slice(1, -1)}</code>)
-    else if (t.startsWith('**')) parts.push(<strong key={key}>{t.slice(2, -2)}</strong>)
+    if (t.startsWith('[[')) {
+      const [label, id] = t.slice(2, -2).split('|')
+      parts.push(
+        <Term key={key} id={id}>
+          {label}
+        </Term>,
+      )
+    } else if (t.startsWith('`')) parts.push(<code key={key}>{t.slice(1, -1)}</code>)
+    else if (t.startsWith('**')) parts.push(<strong key={key}>{inline(t.slice(2, -2), key)}</strong>)
     else {
       const [, label, url] = t.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
       parts.push(

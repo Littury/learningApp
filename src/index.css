@@ -2353,3 +2353,289 @@ body::before {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+
+/* ——— Термины и сноски ——— */
+
+/* Термин в тексте: пунктир снизу, тап открывает карточку словаря. */
+.term {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--accent);
+}
+
+.hero-card .term {
+  text-decoration-color: var(--hero-muted);
+}
+
+/* Карточка снизу экрана (bottom sheet) на нативном <dialog>. */
+.sheet {
+  margin: auto auto 0;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85dvh;
+  border: none;
+  padding: 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.sheet::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+.sheet[open] {
+  animation: sheet-in 0.22s ease-out;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.sheet-body {
+  padding: 16px var(--pad) calc(env(safe-area-inset-bottom) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.term-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  line-height: 1.5;
+}
+
+.term-card p code,
+.footnote code,
+.goals code,
+.walk-note code {
+  background: var(--surface-2);
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-size: 0.92em;
+}
+
+.term-card > *,
+.footnote > *,
+.sheet-body > *,
+.walk > p {
+  margin: 0;
+}
+
+.term-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.term-lesson {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* Сноска-аналогия: отделена от основного текста линией слева. */
+.footnote {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-left: 3px solid var(--line);
+  padding-left: 14px;
+  line-height: 1.5;
+}
+
+.footnote-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.footnote-label:not(:first-child) {
+  margin-top: 6px;
+}
+
+.sheet .footnote,
+.glossary .footnote {
+  background: var(--surface);
+  border-left: none;
+  border-radius: var(--radius-m);
+  padding: 14px 16px;
+}
+
+.hero-sub {
+  color: var(--hero-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.hero-card code {
+  background: var(--hero-tag);
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-size: 0.92em;
+}
+
+.goals {
+  margin: 0;
+  padding-left: 1.2em;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.45;
+}
+
+/* ——— Пошаговый разбор ——— */
+
+.walk {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.walk-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.walk-code {
+  padding: 10px 0;
+}
+
+/* Номер строки — отдельная колонка: длинная строка переносится, не залезая под номер. */
+.walk-line {
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  padding: 0 14px 0 0;
+  border-left: 3px solid transparent;
+}
+
+.walk-line.is-current {
+  background: rgb(255 255 255 / 0.1);
+  border-left-color: var(--accent);
+}
+
+.walk-text {
+  min-width: 0;
+}
+
+.walk-num {
+  padding-right: 0.9em;
+  text-align: right;
+  color: #6b6b73;
+  user-select: none;
+}
+
+.walk-note {
+  min-height: 3em;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.walk-state {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--surface-2);
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.82rem;
+}
+
+.walk-state > div {
+  display: contents;
+}
+
+.walk-state dt,
+.walk-state dd {
+  margin: 0;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.walk-state > div:first-child dt,
+.walk-state > div:first-child dd {
+  border-top: none;
+}
+
+.walk-state dt {
+  color: var(--muted);
+}
+
+.walk-state .is-changed dd {
+  background: var(--accent-soft);
+  color: var(--blue-soft-ink);
+  font-weight: 600;
+}
+
+.walk-out {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.82rem;
+}
+
+.walk-out-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.walk-out code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+.walk-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ——— Словарь ——— */
+
+.glossary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.glossary .card {
+  scroll-margin-top: 80px;
+}
+
+.glossary-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.glossary-index a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+}

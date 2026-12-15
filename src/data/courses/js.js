@@ -17,12 +17,12 @@ export default {
         {
           id: 'm4-vars',
           title: 'Переменные и типы',
-          why: 'Половина «странных» багов — это не тот тип: строка вместо числа, undefined вместо объекта.',
+          why: 'Программа всё время хранит данные: счёт, имя, список уроков. Большая часть «странных» ошибок — значение не того типа: строка вместо числа, undefined вместо объекта.',
           learn: [
             { title: 'Переменные', url: 'https://learn.javascript.ru/variables' },
             { title: 'Типы данных', url: 'https://learn.javascript.ru/types' },
           ],
-          task: 'Реши задачи в конце обеих глав на learn.javascript.ru без ИИ.',
+          task: 'Реши задачи в конце глав «Переменные» и «Типы данных» на learn.javascript.ru.',
           practice: [
             {
               type: 'concept',
@@ -61,7 +61,7 @@ export default {
         {
           id: 'js-strings',
           title: 'Строки и шаблонные литералы',
-          why: 'Почти любой интерфейс — это сборка строк: «Урок 3 из 12», адрес запроса, сообщение об ошибке. ИИ склеит их как угодно, а ты должен видеть, где получится «undefined из 12».',
+          why: 'Интерфейс почти целиком состоит из строк: «Урок 3 из 12», адрес запроса, сообщение об ошибке. Ошибка в сборке строки сразу видна пользователю — «Урок 3 из undefined».',
           learn: [
             { title: 'learn.javascript.ru: Строки', url: 'https://learn.javascript.ru/string' },
             { title: 'MDN: Шаблонные строки', url: 'https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Template_literals' },
@@ -94,7 +94,7 @@ export default {
         {
           id: 'm4-compare',
           title: 'Сравнение и приведение типов',
-          why: 'Нестрогое сравнение даёт результаты, которые невозможно угадать. ИИ может написать == по привычке, а ты должен это заметить.',
+          why: 'Данные из полей формы, адресной строки и localStorage приходят строками. Чтобы правильно сравнить их с числом, нужно знать, когда и как JavaScript меняет тип.',
           learn: [
             { title: 'Операторы сравнения', url: 'https://learn.javascript.ru/comparison' },
             { title: 'Логические операторы', url: 'https://learn.javascript.ru/logical-operators' },
@@ -138,7 +138,7 @@ export default {
         {
           id: 'js-conditions',
           title: 'Условия: if, тернарный оператор, && и ??',
-          why: 'В React условия везде: показать кнопку, если есть следующий урок; показать 0 или «нет данных». Ошибка с || вместо ?? превращает честный ноль в «нет данных» — и ИИ делает её регулярно.',
+          why: 'Интерфейс постоянно выбирает: показать кнопку или нет, вывести число или «нет данных». Порядок проверок и выбор между || и ?? решают, увидит ли пользователь честный ноль.',
           learn: [
             { title: 'learn.javascript.ru: Условное ветвление', url: 'https://learn.javascript.ru/ifelse' },
             { title: 'learn.javascript.ru: Логические операторы', url: 'https://learn.javascript.ru/logical-operators' },
@@ -188,7 +188,7 @@ export default {
         {
           id: 'js-loops',
           title: 'Циклы: for, for...of, while',
-          why: 'Методы массивов заменяют большинство циклов, но не все: досрочный выход, обход до условия, работа с индексами. И ИИ иногда пишет цикл с ошибкой на единицу, которую ты должен поймать.',
+          why: 'Списки уроков, товаров и сообщений обрабатываются циклами. Большинство ошибок в циклах — лишний или пропущенный шаг.',
           learn: [
             { title: 'learn.javascript.ru: Циклы while и for', url: 'https://learn.javascript.ru/while-for' },
             { title: 'MDN: for...of', url: 'https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/for...of' },
@@ -228,7 +228,7 @@ export default {
         {
           id: 'm4-functions',
           title: 'Функции',
-          why: 'Функция — главный инструмент разделения кода. Понимаешь функции — понимаешь, как устроен любой код от ИИ.',
+          why: 'Функции делят программу на части, которые можно понять и проверить по отдельности. Почти весь код приложения — функции, которые вызывают друг друга.',
           learn: [
             { title: 'Функции', url: 'https://learn.javascript.ru/function-basics' },
             { title: 'Стрелочные функции', url: 'https://learn.javascript.ru/arrow-functions-basics' },
