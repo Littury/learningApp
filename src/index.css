@@ -1480,6 +1480,11 @@ li.parsons-line {
   scroll-padding-inline: var(--gap);
 }
 
+/* Точка, к которой прокручиваем при смене курса. Высоты нет, отступ flex-колонки гасим. */
+.tabs-anchor {
+  margin-bottom: calc(-1 * var(--gap));
+}
+
 .course-tabs::-webkit-scrollbar {
   display: none;
 }
@@ -1572,21 +1577,7 @@ li.parsons-line {
   color: var(--ink);
 }
 
-.duo {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-.duo p {
-  font-size: 0.95rem;
-}
-
 @media (min-width: 640px) {
-  .duo {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .course-card {
     flex-direction: row;
     align-items: center;
