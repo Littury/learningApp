@@ -126,7 +126,7 @@ function ProgramCard() {
         <span className="tag">{plural(totalExercises, TASKS)}</span>
       </div>
       <h2 className="program-title">
-        Фронтенд до <span className="slant">junior</span>
+        Фронтенд до <span className="slant">Junior</span>
       </h2>
       <p className="program-text">
         В эру ИИ и вайбкодинга код пишется быстро. Цель — понимать, что в нём происходит, и уметь на это влиять.
