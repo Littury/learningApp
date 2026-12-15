@@ -19,12 +19,13 @@
   --accent: #005bff;
   --accent-press: #0047cc;
   --accent-soft: #e5eeff;
-  --pink: #f91155;
-  --pink-soft: #ffe7ee;
+  /* Красный для ошибок: яркий и тёплый, в пару к синему акценту. Один оттенок для всего. */
+  --pink: #ff453a;
+  --pink-soft: #ffecea;
   --green: #10b25a;
   --green-soft: #e3f7ec;
   --green-ink: #067a3c;
-  --pink-ink: #c4003c;
+  --pink-ink: #ff453a;
   --blue-soft-ink: #0047cc;
 
   /* Плашка для главного: голубая, текст тёмно-синий. */
@@ -72,12 +73,12 @@
   --accent: #3d82ff;
   --accent-press: #2a6cf0;
   --accent-soft: #10224a;
-  --pink: #ff3d72;
-  --pink-soft: #3d0f1d;
+  --pink: #ff6961;
+  --pink-soft: #3a1614;
   --green: #2fd27a;
   --green-soft: #0d2e1c;
   --green-ink: #4ee08f;
-  --pink-ink: #ff7099;
+  --pink-ink: #ff6961;
   --blue-soft-ink: #8fb5ff;
 
   --hero-bg: #1b2f66;
@@ -430,7 +431,7 @@ a.card:active,
 
 .tag.tag-pink {
   background: var(--pink-soft);
-  color: var(--pink);
+  color: var(--pink-ink);
 }
 
 .tag.tag-green {
@@ -615,7 +616,7 @@ a.card:active,
 
 .btn-danger {
   background: var(--pink-soft);
-  color: var(--pink);
+  color: var(--pink-ink);
 }
 
 .btn-danger:hover {
@@ -738,7 +739,7 @@ a.card:active,
 }
 
 .is-pink {
-  color: var(--pink);
+  color: var(--pink-ink);
 }
 
 .toast {
@@ -980,19 +981,6 @@ a.card:active,
   overflow-wrap: anywhere;
 }
 
-.confidence {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.confidence-label {
-  font-size: 0.9rem;
-  color: var(--muted);
-  text-align: center;
-}
-
 .option-why {
   display: block;
   font-size: 0.92rem;
@@ -1121,7 +1109,7 @@ li.parsons-line {
   font-weight: 700;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--pink);
+  color: var(--pink-ink);
   padding-left: 4px;
 }
 
@@ -1175,6 +1163,10 @@ li.parsons-line {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
+}
+
+.drawer:focus {
+  outline: none;
 }
 
 .drawer::backdrop {
@@ -1375,7 +1367,7 @@ li.parsons-line {
 }
 
 .form-error {
-  color: var(--pink);
+  color: var(--pink-ink);
   font-weight: 500;
 }
 
@@ -1480,6 +1472,11 @@ li.parsons-line {
   scroll-padding-inline: var(--gap);
 }
 
+/* Точка, к которой прокручиваем при смене курса. Высоты нет, отступ flex-колонки гасим. */
+.tabs-anchor {
+  margin-bottom: calc(-1 * var(--gap));
+}
+
 .course-tabs::-webkit-scrollbar {
   display: none;
 }
@@ -1572,21 +1569,7 @@ li.parsons-line {
   color: var(--ink);
 }
 
-.duo {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-.duo p {
-  font-size: 0.95rem;
-}
-
 @media (min-width: 640px) {
-  .duo {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .course-card {
     flex-direction: row;
     align-items: center;
@@ -2034,7 +2017,7 @@ li.parsons-line {
 
 .console-line.is-error,
 .console-error {
-  color: var(--pink);
+  color: var(--pink-ink);
 }
 
 .console-error {
@@ -2090,7 +2073,7 @@ li.parsons-line {
   white-space: pre-wrap;
   font-family: ui-monospace, 'SF Mono', Menlo, monospace;
   font-size: 0.8rem;
-  color: var(--pink);
+  color: var(--pink-ink);
   margin-top: 2px;
   overflow-wrap: anywhere;
 }
@@ -2284,7 +2267,7 @@ li.parsons-line {
 }
 
 .review-line.is-marked {
-  background: rgba(249, 17, 85, 0.22);
+  background: rgba(255, 69, 58, 0.22);
   border-left-color: var(--pink);
 }
 
@@ -2313,7 +2296,7 @@ li.parsons-line {
 }
 
 .review-issues .is-missed strong {
-  color: var(--pink);
+  color: var(--pink-ink);
 }
 
 /* ——— Статус-бар iPhone ———

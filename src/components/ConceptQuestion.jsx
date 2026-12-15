@@ -10,8 +10,7 @@ import { Feedback, StatusIcon } from './Feedback.jsx'
 // варианта своё объяснение: важно понять не только «что верно», но и «почему
 // мой вариант казался верным».
 //
-// Перед проверкой отмечаешь уверенность. Уверенная ошибка — сигнал заблуждения,
-// такие вопросы первыми попадают в «Работу над ошибками».
+// Ответ — просто выбор варианта: проверка сразу по нажатию.
 // Вариант без кириллицы — это код или значение: показываем моноширинным.
 const isCode = (text) => !/[а-яё]/i.test(text)
 
@@ -27,13 +26,14 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
   const name = `opt-${exKey}`
   const correct = checked && options[selected]?.ok
 
-  function check(sure) {
-    const ok = Boolean(options[selected].ok)
-    if (eliminated.length === 0) recordFirstTry(exKey, ok, sure)
+  function choose(i) {
+    const ok = Boolean(options[i].ok)
+    if (eliminated.length === 0) recordFirstTry(exKey, ok)
     else if (ok) markSolved(exKey)
+    setSelected(i)
     setChecked(true)
     if (ok) setSolved(true)
-    else setEliminated((e) => [...e, selected])
+    else setEliminated((e) => [...e, i])
   }
 
   function retry() {
@@ -95,7 +95,7 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
               {isWrong ? (
                 <StatusIcon tone="wrong" className="option-icon" />
               ) : (
-                <input type="radio" name={name} checked={selected === i} disabled={checked} onChange={() => setSelected(i)} />
+                <input type="radio" name={name} checked={selected === i} disabled={checked} onChange={() => choose(i)} />
               )}
               <span className={`option-text${isCode(o.t) ? ' is-code' : ''}`}>{o.t}</span>
             </label>
@@ -103,7 +103,7 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
         })}
       </div>
 
-      {wrong ? (
+      {wrong && (
         <Feedback
           tone="wrong"
           title="Не совсем"
@@ -115,23 +115,6 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
         >
           <Inline>{options[selected].why}</Inline>
         </Feedback>
-      ) : (
-        <div className="confidence">
-          <p className="confidence-label">Насколько уверен в ответе?</p>
-          <div className="actions">
-            <button type="button" className="btn btn-small" disabled={selected === null} onClick={() => check(true)}>
-              Уверен
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary btn-small"
-              disabled={selected === null}
-              onClick={() => check(false)}
-            >
-              Сомневаюсь
-            </button>
-          </div>
-        </div>
       )}
     </fieldset>
   )

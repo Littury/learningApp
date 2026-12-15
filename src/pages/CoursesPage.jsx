@@ -58,38 +58,60 @@ export function CoursesPage({ id }) {
 
 // Вкладки-чипы. Переход заменяет запись в истории, чтобы «назад»
 // не листал вкладки, а уводил туда, откуда пришёл.
+// После нажатия на чип страница прокручивается так, что чипы стоят вверху,
+// а под ними сразу начинается выбранный курс.
 function CourseTabs({ current }) {
   const { state } = useProgress()
   const active = useRef(null)
+  const anchor = useRef(null)
+  const jump = useRef(false)
+  const nav = useRef(null)
+
+  // Прокрутка к месту, где чипы прилипают к верху: позиция якоря + верхний отступ чипов.
+  function scrollToTabs() {
+    const margin = parseFloat(getComputedStyle(nav.current).marginTop)
+    window.scrollTo({ top: anchor.current.getBoundingClientRect().top + window.scrollY + margin })
+  }
 
   useEffect(() => {
     active.current?.scrollIntoView({ block: 'nearest', inline: 'center' })
+    if (!jump.current) return
+    jump.current = false
+    scrollToTabs()
   }, [current])
 
   return (
-    <nav className="course-tabs" aria-label="Курсы">
-      {courses.map((c) => {
-        const isActive = c.id === current
-        const complete = countDone(c.lessons, state) === c.lessons.length
-        return (
-          <a
-            key={c.id}
-            ref={isActive ? active : null}
-            href={`#/course/${c.id}`}
-            className={`chip${isActive ? ' is-active' : ''}`}
-            style={{ '--acc': c.color }}
-            aria-current={isActive ? 'page' : undefined}
-            onClick={(e) => {
-              e.preventDefault()
-              window.location.replace(`#/course/${c.id}`)
-            }}
-          >
-            <span className={`chip-dot${complete ? ' is-complete' : ''}`} aria-hidden="true" />
-            {c.short}
-          </a>
-        )
-      })}
-    </nav>
+    <>
+      <div ref={anchor} className="tabs-anchor" aria-hidden="true" />
+      <nav ref={nav} className="course-tabs" aria-label="Курсы">
+        {courses.map((c) => {
+          const isActive = c.id === current
+          const complete = countDone(c.lessons, state) === c.lessons.length
+          return (
+            <a
+              key={c.id}
+              ref={isActive ? active : null}
+              href={`#/course/${c.id}`}
+              className={`chip${isActive ? ' is-active' : ''}`}
+              style={{ '--acc': c.color }}
+              aria-current={isActive ? 'page' : undefined}
+              onClick={(e) => {
+                e.preventDefault()
+                if (isActive) {
+                  scrollToTabs()
+                  return
+                }
+                jump.current = true
+                window.location.replace(`#/course/${c.id}`)
+              }}
+            >
+              <span className={`chip-dot${complete ? ' is-complete' : ''}`} aria-hidden="true" />
+              {c.short}
+            </a>
+          )
+        })}
+      </nav>
+    </>
   )
 }
 
@@ -107,7 +129,6 @@ function CoursePanel({ course }) {
         <CourseArt scene={course.scene} color={course.color} className="course-art" />
         <div className="course-card-body">
           <span className="tags">
-            <span className="tag">Курс {course.num}</span>
             <span className="tag">{plural(course.lessons.length, LESSONS)}</span>
             <span className="tag">{plural(exercises, TASKS)}</span>
           </span>
@@ -122,15 +143,9 @@ function CoursePanel({ course }) {
         </div>
       </section>
 
-      <section className="duo">
-        <div className="card stack-sm">
-          <span className="tag">Зачем</span>
-          <p>{course.why}</p>
-        </div>
-        <div className="card stack-sm">
-          <span className="tag">Шаг приложения</span>
-          <p>{course.appStep}</p>
-        </div>
+      <section className="card stack-sm">
+        <span className="tag">Зачем</span>
+        <p>{course.why}</p>
       </section>
 
       {course.sections.map((section, si) => (

@@ -71,8 +71,8 @@ export function DataPage() {
           <span>с первой попытки</span>
         </li>
         <li className="card stat">
-          <strong className={stats.sureWrong > 0 ? 'is-pink' : ''}>{stats.sureWrong}</strong>
-          <span>уверенных ошибок</span>
+          <strong className={stats.wrong > 0 ? 'is-pink' : ''}>{stats.wrong}</strong>
+          <span>с ошибкой</span>
         </li>
       </ul>
       {oldAnswers > 0 && (
