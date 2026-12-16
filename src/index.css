@@ -13,19 +13,22 @@
   --surface: #ffffff;
   --surface-2: #eef2fa; /* заливка внутри карточек: варианты, строки кода */
   --ink: #111a2e;
-  --muted: #66708a;
+  --muted: #5d6680;
   --line: #e1e7f2;
 
   --accent: #005bff;
   --accent-press: #0047cc;
   --accent-soft: #e5eeff;
+  --accent-fill: #005bff; /* заливки под белый текст: контраст от 4.5:1 */
+  --pink-fill: #e0241a;
+  --green-fill: #088140;
   /* Красный для ошибок: яркий и тёплый, в пару к синему акценту. Один оттенок для всего. */
   --pink: #ff453a;
   --pink-soft: #ffecea;
   --green: #10b25a;
   --green-soft: #e3f7ec;
   --green-ink: #067a3c;
-  --pink-ink: #ff453a;
+  --pink-ink: #d70015; /* красный для текста: #ff453a не дотягивает до 4.5:1 */
   --blue-soft-ink: #0047cc;
 
   /* Плашка для главного: голубая, текст тёмно-синий. */
@@ -42,7 +45,7 @@
   /* Код: тёмно-синий вместо чёрного. */
   --code-bg: #1a2442;
   --code-ink: #e3e8f6;
-  --code-muted: #7482a8;
+  --code-muted: #8a97bd;
   --code-hl: rgb(255 255 255 / 0.08);
 
   --radius-xl: 28px;
@@ -71,8 +74,11 @@
   --line: #29324f;
 
   --accent: #3d82ff;
-  --accent-press: #2a6cf0;
+  --accent-press: #2552d9;
   --accent-soft: #10224a;
+  --accent-fill: #2f63f5;
+  --pink-fill: #e0241a;
+  --green-fill: #088140;
   --pink: #ff6961;
   --pink-soft: #3a1614;
   --green: #2fd27a;
@@ -87,12 +93,12 @@
   --hero-tag: #2a4387;
   --hero-track: #2a4387;
 
-  --strong: #3d6bff;
+  --strong: #3462f5;
   --strong-ink: #ffffff;
 
   --code-bg: #0f1630;
   --code-ink: #e3e8f6;
-  --code-muted: #66739a;
+  --code-muted: #7d8ab0;
   --code-hl: rgb(255 255 255 / 0.07);
 }
 
@@ -436,7 +442,7 @@ a.card:active,
 
 .tag.tag-green {
   background: var(--green-soft);
-  color: var(--green);
+  color: var(--green-ink);
 }
 
 /* ——— Прогресс ——— */
@@ -491,7 +497,7 @@ a.card:active,
 }
 
 .ring.is-complete {
-  background: var(--accent);
+  background: var(--accent-fill);
 }
 
 .ring.is-complete .ring-inner {
@@ -511,7 +517,7 @@ a.card:active,
 }
 
 .is-done .check {
-  background: var(--accent);
+  background: var(--accent-fill);
   border-color: var(--accent);
 }
 
@@ -558,7 +564,7 @@ a.card:active,
   padding: 0 24px;
   border-radius: 999px;
   border: none;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
   font: inherit;
   font-weight: 500;
@@ -607,11 +613,11 @@ a.card:active,
 }
 
 .btn-done {
-  background: var(--green);
+  background: var(--green-fill);
 }
 
 .btn-done:hover {
-  background: var(--green);
+  background: var(--green-fill);
 }
 
 .btn-danger {
@@ -682,17 +688,21 @@ a.card:active,
   padding: 24px var(--pad);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
 }
 
 .footer-dark a {
   text-decoration: none;
   font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .footer-title {
   font-size: 1.2rem;
   font-weight: 600;
+  margin-bottom: 4px;
 }
 
 .footer-note {
@@ -897,15 +907,15 @@ a.card:active,
 }
 
 .status-icon.is-right {
-  background: var(--green);
+  background: var(--green-fill);
 }
 
 .status-icon.is-wrong {
-  background: var(--pink);
+  background: var(--pink-fill);
 }
 
 .status-icon.is-info {
-  background: var(--accent);
+  background: var(--accent-fill);
 }
 
 /* Итог проверки: иконка, заголовок, пояснение, действие. */
@@ -1242,7 +1252,7 @@ li.parsons-line {
   flex: 0 0 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
   display: grid;
   place-items: center;
@@ -1300,7 +1310,7 @@ li.parsons-line {
   height: 24px;
   padding: 0 7px;
   border-radius: 999px;
-  background: var(--pink);
+  background: var(--pink-fill);
   color: #fff;
   font-size: 0.78rem;
   font-weight: 700;
@@ -1372,7 +1382,7 @@ li.parsons-line {
 }
 
 .form-info {
-  color: var(--green);
+  color: var(--green-ink);
   font-weight: 500;
 }
 
@@ -1444,7 +1454,7 @@ li.parsons-line {
 .btn-sub {
   display: block;
   font-size: 0.8rem;
-  opacity: 0.75;
+  opacity: 1;
   font-weight: 400;
   max-width: 100%;
   overflow: hidden;
@@ -1706,7 +1716,7 @@ li.parsons-line {
 }
 
 .row-meta .is-solved {
-  color: var(--green);
+  color: var(--green-ink);
 }
 
 .row-meta .next-mark {
@@ -1853,7 +1863,7 @@ li.parsons-line {
 }
 
 .stage-challenge .stage-num {
-  background: var(--pink);
+  background: var(--pink-fill);
   color: #fff;
 }
 
@@ -1989,6 +1999,11 @@ li.parsons-line {
   outline: none;
 }
 
+.editor:has(.cm-editor.cm-focused) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .editor .cm-scroller {
   font-family: inherit;
   line-height: 1.5;
@@ -2122,11 +2137,11 @@ li.parsons-line {
 }
 
 .is-pass .test-mark {
-  background: var(--green);
+  background: var(--green-fill);
 }
 
 .is-fail .test-mark {
-  background: var(--pink);
+  background: var(--pink-fill);
 }
 
 .test-name {
@@ -2712,3 +2727,15 @@ body::before {
   display: inline-block;
   transform: skewX(-12deg);
 }
+
+/* ——— Доступность ——— */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.drawer:focus-visible {
+  outline: none;
+}
+

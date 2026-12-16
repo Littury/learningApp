@@ -28,7 +28,7 @@ export function MenuButton() {
 
   return (
     <>
-      <button type="button" className="burger" aria-label="Открыть меню" onClick={open}>
+      <button type="button" className="burger" aria-label="Открыть меню" aria-haspopup="dialog" onClick={open}>
         <span />
         <span />
       </button>

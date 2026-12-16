@@ -14,7 +14,7 @@ export function Term({ id, children }) {
 
   return (
     <>
-      <button type="button" className="term" onClick={() => ref.current?.showModal()}>
+      <button type="button" className="term" aria-haspopup="dialog" onClick={() => ref.current?.showModal()}>
         {children}
       </button>
       {createPortal(
@@ -48,7 +48,7 @@ export function TermCard({ id, showLesson = true }) {
 
   return (
     <div className="term-card">
-      <h3 className="term-title">{term.term}</h3>
+      <h2 className="term-title">{term.term}</h2>
       <p>
         <Inline>{term.def}</Inline>
       </p>

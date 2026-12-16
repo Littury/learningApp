@@ -17,6 +17,7 @@ export function CoursesPage({ id }) {
   return (
     <main className="page">
       <TopBar />
+      <h1 className="sr-only">Курсы</h1>
 
       <CourseTabs current={course.id} />
       <CoursePanel course={course} />
@@ -178,7 +179,7 @@ function CoursePanel({ course }) {
                     <span className="row-body row-body-tight">
                       <span className="row-title">{l.title}</span>
                       <span className="row-meta">
-                        {isNext && <span className="next-mark">Следующий</span>}
+                        {isNext && <span className="next-mark" aria-hidden="true">Следующий</span>}
                         {keys.length > 0 && (
                           <span className={solved === keys.length ? 'is-solved' : ''}>
                             Практика {solved}/{keys.length}
@@ -186,7 +187,7 @@ function CoursePanel({ course }) {
                         )}
                       </span>
                     </span>
-                    <span className="sr-only">{lessonDone ? ' (пройден)' : ''}</span>
+                    <span className="sr-only">{lessonDone ? ' (пройден)' : isNext ? ' (следующий)' : ''}</span>
                   </a>
                 </li>
               )
