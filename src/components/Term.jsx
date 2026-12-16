@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { findTerm } from '../data/glossary.js'
 import { findLesson } from '../data/program.js'
 import { Inline } from './Md.jsx'
+import { Code } from './Code.jsx'
 
 // Термин в тексте урока: подчёркнут пунктиром, по тапу открывает карточку из словаря.
 // Карточка — нативный <dialog>: фокус, Esc и затемнение фона бесплатно.
@@ -52,7 +53,7 @@ export function TermCard({ id, showLesson = true }) {
       <p>
         <Inline>{term.def}</Inline>
       </p>
-      {term.code && <pre className="code">{term.code}</pre>}
+      {term.code && <Code code={term.code} />}
       {term.analogy && <Footnote analogy={term.analogy} />}
       {lesson && !here && (
         <a className="term-lesson" href={`#/lesson/${lesson.id}`}>

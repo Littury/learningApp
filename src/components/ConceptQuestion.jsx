@@ -4,6 +4,7 @@ import { seededShuffle } from '../lib/shuffle.js'
 import { RunBlock } from './RunBlock.jsx'
 import { Inline } from './Md.jsx'
 import { Feedback, StatusIcon } from './Feedback.jsx'
+import { Code } from './Code.jsx'
 
 // Концептуальный вопрос в духе Peer Instruction (Mazur, Гарвард).
 // Неверные варианты — не случайные, а типичные заблуждения. Поэтому у каждого
@@ -53,7 +54,7 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
     return (
       <fieldset className="exercise">
         <legend>{exercise.q}</legend>
-        {exercise.code && <pre className="code">{exercise.code}</pre>}
+        {exercise.code && <Code code={exercise.code} />}
         <ul className="options">
           {options.map((o, i) => (
             <li key={i} className={`option is-static${o.ok ? ' is-right' : ''}`}>
@@ -85,7 +86,7 @@ export function ConceptQuestion({ exKey, exercise, initiallySolved }) {
   return (
     <fieldset className="exercise">
       <legend>{exercise.q}</legend>
-      {exercise.code && <pre className="code">{exercise.code}</pre>}
+      {exercise.code && <Code code={exercise.code} />}
 
       <div className="options">
         {options.map((o, i) => {

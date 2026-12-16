@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { Inline } from './Md.jsx'
 import { Feedback } from './Feedback.jsx'
+import { Code } from './Code.jsx'
 
 // Трассировка: пройти код «как компьютер» и записать значения переменных на каждом шаге.
 // По исследованиям R. Lister и коллег, умение читать и трассировать код идёт раньше
@@ -58,7 +59,7 @@ export function TraceTable({ exKey, exercise, initiallySolved }) {
   return (
     <div className="exercise">
       <p className="exercise-q">{exercise.q}</p>
-      <pre className="code">{exercise.code}</pre>
+      <Code code={exercise.code} />
       <div className="trace-wrap">
         <table className="trace">
           <thead>

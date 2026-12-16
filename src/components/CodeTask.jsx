@@ -6,6 +6,7 @@ import { CodeEditor } from './CodeEditor.jsx'
 import { Console } from './Console.jsx'
 import { Md, Inline } from './Md.jsx'
 import { Feedback } from './Feedback.jsx'
+import { Code } from './Code.jsx'
 
 // Задача с кодом. Три режима:
 //   code       — написать по условию, проверка тестами
@@ -161,7 +162,7 @@ export function CodeTask({ exKey, exercise, initiallySolved = false, draftKey = 
           </button>
           {showSolution && (
             <>
-              <pre className="code">{exercise.solution}</pre>
+              <Code code={exercise.solution} />
               {!solved && (
                 <button type="button" className="btn btn-secondary btn-small" onClick={pasteSolution}>
                   Вставить в редактор
