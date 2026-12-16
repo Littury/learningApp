@@ -1,0 +1,119 @@
+/* До junior frontend — generated from tokens.json */
+/* Шрифт: пакет @fontsource-variable/inter-tight (в приложении подключён через @import в src/index.css). */
+:root, [data-theme="light"] {
+  --bg: #f2f5fb;
+  --surface: #ffffff;
+  --surface-2: #eef2fa;
+  --ink: #111a2e;
+  --muted: #5d6680;
+  --line: #e1e7f2;
+  --accent: #005bff;
+  --accent-press: #0047cc;
+  --accent-soft: #e5eeff;
+  --accent-fill: #005bff;
+  --pink-fill: #e0241a;
+  --green-fill: #088140;
+  --pink: #ff453a;
+  --pink-soft: #ffecea;
+  --green: #10b25a;
+  --green-soft: #e3f7ec;
+  --green-ink: #067a3c;
+  --pink-ink: #d70015;
+  --blue-soft-ink: #0047cc;
+  --hero-bg: #dfe8ff;
+  --hero-ink: #0d1f4f;
+  --hero-muted: #46588a;
+  --hero-tag: #ffffff;
+  --hero-track: #c3d3fb;
+  --strong: #1c3270;
+  --strong-ink: #ffffff;
+  --code-bg: #1a2442;
+  --code-ink: #e3e8f6;
+  --code-muted: #8a97bd;
+  --code-hl: rgba(255, 255, 255, 0.08);
+  --syntax-keyword: #ff7ab2;
+  --syntax-string: #8fd694;
+  --syntax-number: #ffb86b;
+  --syntax-definition: #7cc4ff;
+  --syntax-property: #c7d2ff;
+  --syntax-type: #5ce1e6;
+  --syntax-punctuation: #b6c0dc;
+  --course-web: #005bff;
+  --course-html: #f91155;
+  --course-css: #7c4dff;
+  --course-git: #f4511e;
+  --course-js: #f5b700;
+  --course-react: #00a8cc;
+  --course-pwa: #12b76a;
+  --course-ts: #0f8f87;
+  --course-career: #b7742e;
+}
+[data-theme="dark"] {
+  --bg: #0b1020;
+  --surface: #151c31;
+  --surface-2: #1e2741;
+  --ink: #eef1f8;
+  --muted: #8f9ab8;
+  --line: #29324f;
+  --accent: #3d82ff;
+  --accent-press: #2552d9;
+  --accent-soft: #10224a;
+  --accent-fill: #2f63f5;
+  --pink: #ff6961;
+  --pink-soft: #3a1614;
+  --green: #2fd27a;
+  --green-soft: #0d2e1c;
+  --green-ink: #4ee08f;
+  --pink-ink: #ff6961;
+  --blue-soft-ink: #8fb5ff;
+  --hero-bg: #1b2f66;
+  --hero-ink: #ffffff;
+  --hero-muted: #a9b8e2;
+  --hero-tag: #2a4387;
+  --hero-track: #2a4387;
+  --strong: #dbe4f7;
+  --strong-ink: #0b1020;
+  --code-bg: #0f1630;
+  --code-muted: #7d8ab0;
+  --code-hl: rgba(255, 255, 255, 0.07);
+}
+:root {
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --gap: 12px;
+  --space-14: 14px;
+  --pad: 20px;
+  --space-28: 28px;
+  --radius-xl: 28px;
+  --radius-l: 20px;
+  --radius-segment: 16px;
+  --radius-m: 14px;
+  --radius-s: 12px;
+  --radius-pill: 999px;
+  --size-button: 52px;
+  --size-button-small: 46px;
+  --size-chip: 44px;
+  --size-segment: 40px;
+  --size-check: 28px;
+  --size-status: 22px;
+  --size-tag: 22px;
+  --size-dot: 10px;
+  --size-track: 6px;
+  --size-row: 64px;
+  --font-sans: 'Inter Tight Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+.course-title { font-family: var(--font-sans); font-size: 30.4px; line-height: 1.05; font-weight: 600; letter-spacing: -0.04em; }
+.page-title { font-family: var(--font-sans); font-size: 28px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; }
+.stage-title { font-family: var(--font-sans); font-size: 25.6px; line-height: 1.1; font-weight: 700; letter-spacing: -0.035em; }
+.section-title { font-family: var(--font-sans); font-size: 20.8px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+.card-title { font-family: var(--font-sans); font-size: 17.6px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; }
+.question { font-family: var(--font-sans); font-size: 16.8px; line-height: 1.3; font-weight: 600; letter-spacing: -0.025em; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 1.45; font-weight: 400; letter-spacing: -0.01em; }
+.body-medium { font-family: var(--font-sans); font-size: 16px; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; }
+.small { font-family: var(--font-sans); font-size: 14.4px; line-height: 1.4; font-weight: 400; letter-spacing: -0.01em; }
+.caption { font-family: var(--font-sans); font-size: 13.6px; line-height: 1.4; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 11.52px; line-height: 1.3; font-weight: 700; letter-spacing: 0.02em; }
+.tag { font-family: var(--font-sans); font-size: 10.24px; line-height: 1.3; font-weight: 700; letter-spacing: 0.04em; }
+.code { font-family: var(--font-mono); font-size: 13.12px; line-height: 1.55; font-weight: 400; }
