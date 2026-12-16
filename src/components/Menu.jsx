@@ -8,26 +8,108 @@ import { getThemePref, setThemePref, subscribeTheme } from '../lib/theme.js'
 
 // Бургер-меню: боковая панель на нативном <dialog>.
 // showModal() даёт бесплатно фокус внутри панели, закрытие по Esc и затемнение фона.
+//
+// Анимация: панель вырастает из кнопки. Стартует ровно кругом бургера (clip-path
+// с теми же координатами, цветом и скруглением) и раскрывается до карточки,
+// затем проявляется содержимое. Закрытие — обратно в кнопку.
+
+const EASE = 'cubic-bezier(0.32, 0.72, 0, 1)'
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+// clip-path, при котором от панели видна только область кнопки.
+function clipToButton(dialog, button) {
+  const d = dialog.getBoundingClientRect()
+  const b = button.getBoundingClientRect()
+  const r = b.height / 2
+  return `inset(${b.top - d.top}px ${d.right - b.right}px ${d.bottom - b.bottom}px ${b.left - d.left}px round ${r}px)`
+}
+
+function animateOpen(dialog, button) {
+  const body = dialog.firstElementChild
+  if (reduceMotion.matches) {
+    dialog.animate({ opacity: [0, 1] }, { duration: 150 })
+    return
+  }
+  const css = getComputedStyle(dialog)
+  dialog.animate(
+    {
+      clipPath: [clipToButton(dialog, button), `inset(0 round ${css.borderTopLeftRadius})`],
+      backgroundColor: [getComputedStyle(button).backgroundColor, css.backgroundColor],
+    },
+    { duration: 460, easing: EASE },
+  )
+  body.animate(
+    { opacity: [0, 1], transform: ['translateY(-8px) scale(0.98)', 'none'] },
+    { duration: 260, delay: 170, easing: 'ease-out', fill: 'backwards' },
+  )
+  dialog.animate({ opacity: [0, 1] }, { duration: 300, pseudoElement: '::backdrop' })
+}
+
+async function animateClose(dialog, button) {
+  if (reduceMotion.matches) {
+    await dialog.animate({ opacity: [1, 0] }, { duration: 120, fill: 'forwards' }).finished
+    return
+  }
+  const body = dialog.firstElementChild
+  const css = getComputedStyle(dialog)
+  body.animate({ opacity: [1, 0] }, { duration: 120, fill: 'forwards' })
+  dialog.animate({ opacity: [1, 0] }, { duration: 320, pseudoElement: '::backdrop', fill: 'forwards' })
+  await dialog.animate(
+    {
+      clipPath: [`inset(0 round ${css.borderTopLeftRadius})`, clipToButton(dialog, button)],
+      backgroundColor: [css.backgroundColor, getComputedStyle(button).backgroundColor],
+    },
+    { duration: 340, easing: EASE, fill: 'forwards' },
+  ).finished
+}
+
 export function MenuButton() {
   const ref = useRef(null)
+  const button = useRef(null)
+  const closing = useRef(false)
+
+  // Мгновенно: при переходе по ссылке экран и так анимирует смену страницы.
+  function closeNow() {
+    const dialog = ref.current
+    if (!dialog?.open) return
+    dialog.getAnimations({ subtree: true }).forEach((a) => a.cancel())
+    dialog.close()
+  }
+
+  // Крестик, тап по затемнению и Esc — панель схлопывается обратно в кнопку.
+  async function closeAnimated() {
+    const dialog = ref.current
+    if (!dialog?.open || closing.current) return
+    closing.current = true
+    try {
+      await animateClose(dialog, button.current)
+    } catch {
+      // анимацию отменили (например, переход по ссылке) — просто закрываем
+    }
+    closing.current = false
+    closeNow()
+    button.current?.focus()
+  }
 
   // Переход по ссылке меняет хэш — закрываем панель.
   useEffect(() => {
-    const close = () => ref.current?.close()
-    window.addEventListener('hashchange', close)
-    return () => window.removeEventListener('hashchange', close)
+    window.addEventListener('hashchange', closeNow)
+    return () => window.removeEventListener('hashchange', closeNow)
   }, [])
 
   // showModal() ставит фокус на первую ссылку (аккаунт), и она выглядит выделенной.
   // Фокусируем саму панель: клавиатурой по-прежнему можно идти по ссылкам с Tab.
   function open() {
-    ref.current?.showModal()
-    ref.current?.focus()
+    const dialog = ref.current
+    if (!dialog) return
+    dialog.showModal()
+    dialog.focus()
+    animateOpen(dialog, button.current)
   }
 
   return (
     <>
-      <button type="button" className="burger" aria-label="Открыть меню" aria-haspopup="dialog" onClick={open}>
+      <button ref={button} type="button" className="burger" aria-label="Открыть меню" aria-haspopup="dialog" onClick={open}>
         <span />
         <span />
       </button>
@@ -38,9 +120,17 @@ export function MenuButton() {
         tabIndex={-1}
         // Закрывают панель клик по затемнению (это сам dialog, а не его содержимое)
         // и клик по ссылке — даже на текущую страницу, когда хэш не меняется.
-        onClick={(e) => (e.target === ref.current || e.target.closest('a')) && ref.current.close()}
+        onClick={(e) => {
+          if (e.target === ref.current) closeAnimated()
+          else if (e.target.closest('a')) closeNow()
+        }}
+        // Esc: вместо мгновенного закрытия — анимация.
+        onCancel={(e) => {
+          e.preventDefault()
+          closeAnimated()
+        }}
       >
-        <MenuContent onClose={() => ref.current?.close()} />
+        <MenuContent onClose={closeAnimated} />
       </dialog>
     </>
   )
