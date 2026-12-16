@@ -1171,8 +1171,9 @@ li.parsons-line {
 }
 
 :root[data-theme='dark'] .drawer {
-  /* Тень на тёмном не видна: край карточки держит обводка. */
-  box-shadow: 0 0 0 1px var(--line), 0 12px 40px rgb(0 0 0 / 0.4);
+  /* Тень на тёмном не видна: край держит обводка. Она внутри рамки,
+     поэтому не срезается clip-path, когда меню вырастает из кнопки. */
+  border: 1px solid var(--line);
 }
 
 .drawer:focus {
@@ -1183,15 +1184,6 @@ li.parsons-line {
   background: rgb(0 0 0 / 0.45);
 }
 
-.drawer[open] {
-  animation: drawer-in 0.22s ease-out;
-}
-
-@keyframes drawer-in {
-  from {
-    transform: translateX(calc(100% + 8px));
-  }
-}
 
 .drawer-body {
   padding: 8px 8px 16px;
