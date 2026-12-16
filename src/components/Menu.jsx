@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { allLessons, findCourse } from '../data/program.js'
+import { allLessons, findCourse, findExercise } from '../data/program.js'
 import { TASKS, plural } from '../lib/plural.js'
 import { useAccount } from '../hooks/useAccount.jsx'
 import { useProgress } from '../hooks/useProgress.jsx'
@@ -45,6 +45,18 @@ function parts(dialog) {
   return { lines, content: [dialog.querySelector('.account-chip'), ...rest].filter(Boolean) }
 }
 
+// Блоки меню вытягиваются из кнопки вместе с растущей панелью: все масштабируются
+// от одной точки — центра бургера, поэтому раскладка сохраняется и блоки не
+// наезжают друг на друга. Кривая та же, что у панели; нижние блоки чуть
+// запаздывают и проявляются позже, так что меню разворачивается сверху вниз.
+const PULL = 'scale(0.6)'
+
+function originAtButton(el, button) {
+  const r = el.getBoundingClientRect()
+  const b = button.getBoundingClientRect()
+  el.style.transformOrigin = `${b.left + b.width / 2 - r.left}px ${b.top + b.height / 2 - r.top}px`
+}
+
 function backdrop(dialog, opacity, options) {
   try {
     return dialog.animate({ opacity }, { ...options, pseudoElement: '::backdrop' })
@@ -63,9 +75,17 @@ function animateOpen(dialog, button) {
   lines.forEach((line, i) =>
     line.animate(LINES[i], { duration: 360, easing: 'ease-in-out' }),
   )
-  content.forEach((el) =>
-    el.animate({ opacity: [0, 1] }, { duration: 260, delay: 110, easing: 'ease-out', fill: 'backwards' }),
-  )
+  content.forEach((el, i) => {
+    originAtButton(el, button)
+    el.animate(
+      [
+        { transform: PULL, opacity: 0 },
+        { opacity: 1, offset: 0.3 + i * 0.08 },
+        { transform: 'none', opacity: 1 },
+      ],
+      { duration: 440, easing: EASE_OUT, fill: 'backwards' },
+    )
+  })
   backdrop(dialog, [0, 1], { duration: 300, easing: 'ease-out' })
 }
 
@@ -75,7 +95,18 @@ async function animateClose(dialog, button) {
     return
   }
   const { lines, content } = parts(dialog)
-  content.forEach((el) => el.animate({ opacity: [1, 0] }, { duration: 140, easing: 'ease-in', fill: 'forwards' }))
+  // Обратно в кнопку: нижние блоки уходят первыми.
+  content.forEach((el, i) => {
+    originAtButton(el, button)
+    el.animate(
+      [
+        { transform: 'none', opacity: 1 },
+        { opacity: 0, offset: 0.75 - (content.length - 1 - i) * 0.12 },
+        { transform: PULL, opacity: 0 },
+      ],
+      { duration: 300, easing: EASE_IN, fill: 'forwards' },
+    )
+  })
   lines.forEach((line, i) =>
     line.animate(
       LINES[i].map((k) => ({ ...k, offset: k.offset === undefined ? undefined : 1 - k.offset })).reverse(),
@@ -103,7 +134,9 @@ export function MenuButton() {
   }
 
   // Крестик, тап по затемнению и Esc — панель схлопывается обратно в кнопку.
-  async function closeAnimated() {
+  // Фокус возвращаем на бургер только при работе с клавиатуры: после тапа
+  // браузер рисовал бы на кнопке кольцо фокуса.
+  async function closeAnimated(byKeyboard = false) {
     const dialog = ref.current
     if (!dialog?.open || closing.current) return
     closing.current = true
@@ -114,7 +147,8 @@ export function MenuButton() {
     }
     closing.current = false
     closeNow()
-    button.current?.focus()
+    if (byKeyboard) button.current?.focus()
+    else document.activeElement?.blur()
   }
 
   // Переход по ссылке меняет хэш — закрываем панель.
@@ -147,16 +181,17 @@ export function MenuButton() {
         // Закрывают панель клик по затемнению (это сам dialog, а не его содержимое)
         // и клик по ссылке — даже на текущую страницу, когда хэш не меняется.
         onClick={(e) => {
-          if (e.target === ref.current) closeAnimated()
+          if (e.target === ref.current) closeAnimated(false)
           else if (e.target.closest('a')) closeNow()
         }}
         // Esc: вместо мгновенного закрытия — анимация.
         onCancel={(e) => {
           e.preventDefault()
-          closeAnimated()
+          closeAnimated(true)
         }}
       >
-        <MenuContent onClose={closeAnimated} />
+        {/* detail === 0 — «клик» с клавиатуры (Enter или пробел на крестике). */}
+        <MenuContent onClose={(e) => closeAnimated(e.detail === 0)} />
       </dialog>
     </>
   )
@@ -165,7 +200,8 @@ export function MenuButton() {
 function MenuContent({ onClose }) {
   const { state } = useProgress()
   const account = useAccount()
-  const mistakes = findMistakes(state).length
+  // Задачи, которых больше нет в курсе (урок переписан), не считаем.
+  const mistakes = findMistakes(state).filter((k) => findExercise(k)).length
 
   return (
     <nav className="drawer-body">

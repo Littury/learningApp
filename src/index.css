@@ -2038,6 +2038,20 @@ li.parsons-line {
   padding: 22px var(--pad);
 }
 
+/* Раздел урока-статьи: заголовок раздела крупнее подзаголовков внутри (.md h3). */
+.article-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.article-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
 /* ——— Редактор кода ——— */
 
 .editor {

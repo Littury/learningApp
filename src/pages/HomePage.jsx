@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { allLessons, courses, findCourse, totalExercises } from '../data/program.js'
+import { allLessons, courses, findCourse, findExercise, totalExercises } from '../data/program.js'
 import { glossary } from '../data/glossary.js'
 import { COURSES, LESSONS, TASKS, plural } from '../lib/plural.js'
 import { useAccount } from '../hooks/useAccount.jsx'
@@ -81,7 +81,7 @@ function Summary() {
   const account = useAccount()
   const done = countDone(allLessons, state)
   const next = findNextLesson(allLessons, state)
-  const mistakes = findMistakes(state).length
+  const mistakes = findMistakes(state).filter((k) => findExercise(k)).length
   const days = streak(state)
   const [nudgeHidden, setNudgeHidden] = useState(() => localStorage.getItem(NUDGE_KEY) === '1')
 

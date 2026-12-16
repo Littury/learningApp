@@ -97,6 +97,21 @@ for (const lesson of allLessons) {
   }
 }
 
+// Практика: id уникальны в уроке, у вопроса ровно один верный вариант, у статьи разделы с текстом.
+for (const lesson of allLessons) {
+  const ids = new Set((lesson.steps ?? []).map((s) => s.id).filter(Boolean))
+  for (const [i, ex] of lesson.practice.entries()) {
+    const where = `${lesson.id}:${ex.id ?? i}`
+    if (ex.id) {
+      if (ids.has(ex.id)) problem(where, 'повторяется id')
+      ids.add(ex.id)
+    }
+    if (ex.type === 'concept' && ex.options.filter((o) => o.ok).length !== 1) problem(where, 'верных вариантов должно быть ровно 1')
+    if (ex.type === 'concept' && ex.options.some((o) => !o.why)) problem(where, 'у варианта нет why')
+  }
+  for (const s of lesson.article?.sections ?? []) if (!s.title || !s.md?.trim()) problem(lesson.id, 'раздел статьи без заголовка или текста')
+}
+
 // Словарь: у аналогии обязательно «где не работает», ссылки [[текст|id]] ведут на существующие термины.
 for (const [id, t] of Object.entries(glossary)) {
   if (!t.term || !t.def) problem(`словарь:${id}`, 'нет term или def')

@@ -6,13 +6,15 @@
 //   title     — название
 //   why       — зачем тема нужна: одна фраза про реальную задачу
 //   theory    — вводная (необязательно): { short, term, goals }, см. courses/js.theory-1.js
+//   article   — урок-статья (необязательно): { sections: [{ title, md }] }. Сначала тема целиком,
+//               потом вопросы по ней в practice. md — мини-разметка, см. components/Md.jsx
 //   learn     — ссылки на материалы: { title, url }
 //   task      — практическое задание
 //   inApp     — где это видно в коде самого приложения (необязательно)
 //   steps     — урок по PRIMM (необязательно): теория и задачи вперемешку, см. ниже
 //   practice  — упражнения на закрепление (форматы описаны ниже)
 //
-// Форматы практики:
+// Форматы практики (у задачи может быть id — тогда ключ прогресса по нему, а не по номеру):
 //   concept — концептуальный вопрос (Peer Instruction, Eric Mazur, Гарвард;
 //     в CS — UC San Diego, L. Porter и B. Simon).
 //     { type: 'concept', q, code?, options: [{ t, ok?, why }] }
@@ -95,14 +97,15 @@ export function courseForModule(moduleId) {
 
 // Упражнения урока с ключами для прогресса:
 //   шаги урока (steps) — `${lessonId}:${step.id}`: id задаётся в данных и не меняется;
-//   закрепление (practice) — `${lessonId}:${номер}`: поэтому порядок practice не меняют.
+//   закрепление (practice) — `${lessonId}:${id}`, если у задачи есть id, иначе `${lessonId}:${номер}`:
+//   поэтому у старых задач без id порядок не меняют, а новым дают id.
 const GRADED = new Set(['concept', 'parsons', 'code', 'bugfix', 'trace', 'review'])
 
 export function lessonExercises(lesson) {
   const steps = (lesson.steps ?? [])
     .filter((s) => GRADED.has(s.type))
     .map((s) => ({ key: `${lesson.id}:${s.id}`, exercise: s }))
-  const practice = lesson.practice.map((exercise, i) => ({ key: `${lesson.id}:${i}`, exercise }))
+  const practice = lesson.practice.map((exercise, i) => ({ key: `${lesson.id}:${exercise.id ?? i}`, exercise }))
   return [...steps, ...practice]
 }
 
