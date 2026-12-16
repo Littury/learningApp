@@ -309,7 +309,9 @@ a.card:active,
 
 :root[data-theme='dark'] .hero-card.is-course {
   --hero-bg: color-mix(in oklab, var(--acc) 22%, var(--surface));
+  --hero-bg: oklch(from var(--acc) 0.3 calc(c * 0.25) h);
   --hero-tag: color-mix(in oklab, var(--acc) 34%, var(--surface));
+  --hero-tag: oklch(from var(--acc) 0.4 calc(c * 0.3) h);
   --hero-muted: color-mix(in oklab, var(--muted) 55%, var(--ink));
 }
 
@@ -1844,11 +1846,16 @@ li.parsons-line {
   --base-t: #2a3760;
   --base-l: color-mix(in oklab, var(--acc) 35%, #1d2a4d);
   --base-r: color-mix(in oklab, var(--acc) 22%, #131d3a);
+  --base-l: oklch(from var(--acc) 0.4 calc(c * 0.35) h);
+  --base-r: oklch(from var(--acc) 0.33 calc(c * 0.3) h);
 }
 
-/* Тёмный курс на тёмном фоне: акцент делаем светлее, чтобы сценка читалась. */
+/* Тёмный фон в тон курса. Смешивание с тёмно-синим даёт жёлтому и оранжевому
+   грязно-коричневый, поэтому берём оттенок курса с фиксированной яркостью (oklch).
+   Строка с color-mix — запасной вариант для браузеров без relative color. */
 [data-theme='dark'] .course-card {
   background: color-mix(in oklab, var(--acc) 22%, var(--surface));
+  background: oklch(from var(--acc) 0.3 calc(c * 0.25) h);
 }
 
 .art polygon {
