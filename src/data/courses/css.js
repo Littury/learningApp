@@ -167,7 +167,7 @@ export default {
           learn: [
             { title: 'MDN: Блочная модель', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Core/Styling_basics/Box_model' },
           ],
-          task: 'Сделай карточку урока с width: 100%, padding и border. Сравни с box-sizing: border-box и без него.',
+          task: 'Сделай карточку урока с width: 100%, padding: 20px и border: 2px. Измерь её ширину в DevTools с box-sizing: content-box и с border-box. Объясни, откуда разница в 44px.',
           practice: [
             {
               type: 'concept',
@@ -460,7 +460,7 @@ export default {
             { title: 'MDN: CSS-переменные', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/Using_CSS_custom_properties' },
             { title: 'MDN: prefers-color-scheme', url: 'https://developer.mozilla.org/ru/docs/Web/CSS/@media/prefers-color-scheme' },
           ],
-          task: 'Вынеси все цвета в переменные и сделай тёмную тему через prefers-color-scheme.',
+          task: 'Вынеси все цвета своего сайта в CSS-переменные и сделай тёмную тему через prefers-color-scheme. Готово, когда в стилях компонентов не осталось ни одного цвета в #hex, а при смене темы в системе страница перекрашивается целиком.',
           inApp: 'src/index.css (:root)',
           practice: [
             {

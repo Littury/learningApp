@@ -21,7 +21,7 @@ export default {
           learn: [
             { title: 'TS for JS Programmers', url: 'https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html' },
           ],
-          task: 'Опиши тип Lesson и Module и переведи src/data и src/lib на TypeScript.',
+          task: 'Опиши типы Lesson и Course и переведи на TypeScript один файл: src/lib/home.js. Готово, когда npx tsc --noEmit проходит без ошибок и без any.',
           practice: [
             {
               type: 'concept',
@@ -282,7 +282,7 @@ export default {
           learn: [
             { title: 'Vitest: Getting Started', url: 'https://vitest.dev/guide/' },
           ],
-          task: 'Напиши тесты на функции из src/lib/progress.js.',
+          task: 'Напиши тесты на функции из src/lib/progress.js: на каждую функцию — обычный случай и граничный (пустой список, ноль уроков). Готово, когда тест падает, если в функции поменять > на >=.',
           inApp: 'src/lib/progress.js',
           practice: [
             {

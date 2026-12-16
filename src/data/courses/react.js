@@ -22,7 +22,7 @@ export default {
             { title: 'Your First Component', url: 'https://react.dev/learn/your-first-component' },
             { title: 'Writing Markup with JSX', url: 'https://react.dev/learn/writing-markup-with-jsx' },
           ],
-          task: 'Нарисуй на бумаге экран урока и обведи компоненты. Сравни с тем, как это сделано в приложении.',
+          task: 'Нарисуй на бумаге экран урока и обведи компоненты: что повторяется, то отдельный компонент. Сравни с LessonPage.jsx и запиши, где разбил иначе и почему.',
           inApp: 'src/pages/LessonPage.jsx',
           practice: [
             {
@@ -187,7 +187,7 @@ export default {
           learn: [
             { title: 'Rendering Lists', url: 'https://react.dev/learn/rendering-lists' },
           ],
-          task: 'Найди в коде все .map() в JSX и проверь, что ключи стабильные.',
+          task: 'Найди в коде все .map() в JSX и проверь ключи. Готово, когда для каждого записано, откуда берётся key, и нет ни одного key={index} у списка, который может меняться.',
           practice: [
             {
               type: 'concept',
@@ -267,7 +267,7 @@ export default {
           learn: [
             { title: 'Reacting to Input with State', url: 'https://react.dev/learn/reacting-to-input-with-state' },
           ],
-          task: 'Посмотри, как в концептуальном вопросе выбранный вариант живёт в состоянии, а не в DOM. Добавь в любой экран поле поиска по урокам как управляемое поле.',
+          task: 'Добавь на любой экран поле поиска по урокам как управляемое поле: value из состояния, onChange обновляет состояние. Готово, когда список фильтруется на каждую букву, а кнопка «Очистить» стирает и поле.',
           inApp: 'src/components/ConceptQuestion.jsx',
           practice: [
             {
@@ -310,7 +310,7 @@ export default {
           learn: [
             { title: 'React: Extracting State Logic into a Reducer (англ.)', url: 'https://react.dev/learn/extracting-state-logic-into-a-reducer' },
           ],
-          task: 'Перепиши прогресс этого приложения на useReducer с действиями toggle, solve, reset. Напиши для редьюсера два теста: он чистая функция, это просто.',
+          task: 'Перепиши прогресс этого приложения на useReducer с действиями toggle, solve и reset. Напиши для редьюсера два теста: редьюсер — чистая функция, поэтому его тестируют без рендера.',
           inApp: 'src/hooks/useProgress.jsx',
           practice: [
             {
@@ -351,7 +351,7 @@ export default {
             { title: 'Sharing State Between Components', url: 'https://react.dev/learn/sharing-state-between-components' },
             { title: 'Passing Data Deeply with Context', url: 'https://react.dev/learn/passing-data-deeply-with-context' },
           ],
-          task: 'Разберись, как прогресс попадает и в список, и в урок. Нарисуй схему.',
+          task: 'Нарисуй схему: где хранится прогресс, через что он попадает в список уроков и в сам урок. Отметь на ней, какие компоненты перерисуются, когда урок отмечен пройденным.',
           inApp: 'src/hooks/useProgress.jsx',
           practice: [
             {
@@ -405,7 +405,7 @@ export default {
             { title: 'You Might Not Need an Effect', url: 'https://react.dev/learn/you-might-not-need-an-effect' },
             { title: 'Synchronizing with Effects', url: 'https://react.dev/learn/synchronizing-with-effects' },
           ],
-          task: 'Найди в приложении все useEffect и объясни, с какой внешней системой каждый синхронизируется.',
+          task: 'Найди в приложении все useEffect. Для каждого запиши, с какой внешней системой он синхронизируется и что делает его очистка. Если внешней системы нет — это кандидат на удаление.',
           inApp: 'src/hooks/useProgress.jsx',
           practice: [
             {
@@ -533,7 +533,7 @@ export default {
           learn: [
             { title: 'Reusing Logic with Custom Hooks', url: 'https://react.dev/learn/reusing-logic-with-custom-hooks' },
           ],
-          task: 'Прочитай useProgress и useHashRoute. Объясни своими словами, что каждый делает и что возвращает.',
+          task: 'Прочитай useProgress и useHashRoute. Для каждого запиши: что принимает, что возвращает и какое состояние держит внутри. Готово, когда по записи можно пользоваться хуком, не открывая код.',
           inApp: 'src/hooks/',
           practice: [
             {
@@ -588,7 +588,7 @@ export default {
             { title: 'MDN: hashchange', url: 'https://developer.mozilla.org/ru/docs/Web/API/Window/hashchange_event' },
             { title: 'React Router', url: 'https://reactrouter.com' },
           ],
-          task: 'Разберись в useHashRoute. Подумай, что изменится, если перейти на React Router.',
+          task: 'Выпиши, что useHashRoute возвращает для адресов #/, #/course/js и #/lesson/m4-vars. Затем перечисли, что придётся поменять при переходе на React Router, включая GitHub Pages, который ничего не знает про пути без #.',
           inApp: 'src/hooks/useHashRoute.js',
           practice: [
             {

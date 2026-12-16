@@ -23,7 +23,7 @@ export default {
             { title: 'web.dev: Learn PWA (англ.)', url: 'https://web.dev/learn/pwa' },
             { title: 'WebKit: Web Push для приложений на экране «Домой» (англ.)', url: 'https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/' },
           ],
-          task: 'Составь таблицу: что PWA умеет на iPhone (офлайн, иконка, уведомления после установки), чего не умеет или умеет хуже (фоновая синхронизация, доступ к части API). Отметь, что из этого нужно твоему приложению.',
+          task: 'Составь таблицу: что PWA умеет на iPhone (офлайн, иконка, уведомления после установки), а чего не умеет или умеет хуже (фоновая синхронизация, часть API). Отметь, что из этого нужно твоему приложению.',
           practice: [
             {
               type: 'concept',
@@ -55,7 +55,7 @@ export default {
             { title: 'web.dev: Learn PWA', url: 'https://web.dev/learn/pwa/' },
             { title: 'MDN: Web app manifest', url: 'https://developer.mozilla.org/ru/docs/Web/Progressive_web_apps/Manifest' },
           ],
-          task: 'Установи это приложение на iPhone: Safari → «Поделиться» → «На экран Домой». Найди в коде, откуда взялись иконка и название.',
+          task: 'Установи это приложение на iPhone: Safari → «Поделиться» → «На экран Домой». Найди в коде, откуда взялись иконка и название. Готово, когда ты знаешь, какую строку поменять, чтобы название под иконкой стало другим.',
           inApp: 'vite.config.js (manifest)',
           practice: [
             {
@@ -139,7 +139,7 @@ export default {
             { title: 'MDN: Service Worker API', url: 'https://developer.mozilla.org/ru/docs/Web/API/Service_Worker_API' },
             { title: 'vite-plugin-pwa', url: 'https://vite-pwa-org.netlify.app/guide/' },
           ],
-          task: 'Включи авиарежим и открой приложение с экрана «Домой». Что работает, а что нет?',
+          task: 'Включи авиарежим и открой приложение с экрана «Домой». Составь два списка: что работает и что нет. Для каждого пункта второго списка объясни, почему ему нужна сеть.',
           practice: [
             {
               type: 'concept',
@@ -250,7 +250,7 @@ export default {
             { title: 'MDN: navigator.onLine', url: 'https://developer.mozilla.org/ru/docs/Web/API/Navigator/onLine' },
             { title: 'web.dev: Offline UX (англ.)', url: 'https://web.dev/articles/offline-ux-design-guidelines' },
           ],
-          task: 'Добавь в своё приложение плашку «Нет сети — изменения сохранятся на устройстве» через события online/offline. Проверь в режиме полёта.',
+          task: 'Добавь в своё приложение плашку «Нет сети — изменения сохранятся на устройстве» через события online и offline. Готово, когда в авиарежиме плашка появляется, а после включения сети исчезает без перезагрузки.',
           practice: [
             {
               type: 'concept',
@@ -331,7 +331,7 @@ export default {
           learn: [
             { title: 'MDN: Storage quotas', url: 'https://developer.mozilla.org/ru/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria' },
           ],
-          task: 'Сделай экспорт прогресса в JSON (в приложении уже есть, найди как сделано) и проверь импорт обратно.',
+          task: 'На экране «Мои данные» экспортируй прогресс в JSON. Отметь ещё один урок и импортируй файл обратно. Посмотри, что стало с новой отметкой, и найди в коде, почему так.',
           inApp: 'src/pages/DataPage.jsx',
           practice: [
             {
@@ -374,7 +374,7 @@ export default {
             { title: 'Firebase: Offline data в Firestore (англ.)', url: 'https://firebase.google.com/docs/firestore/manage-data/enable-offline' },
             { title: 'Ink & Switch: Local-first software (англ.)', url: 'https://www.inkandswitch.com/local-first/' },
           ],
-          task: 'Разбери sync.js: какие правила слияния для отметок и для результатов задач. Придумай случай, где правило «новее побеждает» даст неожиданный результат.',
+          task: 'Прочитай sync.js и выпиши правила слияния для отметок и для результатов задач. Придумай случай с двумя устройствами, где правило «новее побеждает» даст неожиданный результат.',
           inApp: 'src/lib/sync.js',
           practice: [
             {
