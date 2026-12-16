@@ -45,6 +45,18 @@ function parts(dialog) {
   return { lines, content: [dialog.querySelector('.account-chip'), ...rest].filter(Boolean) }
 }
 
+// Блоки меню вытягиваются из кнопки вместе с растущей панелью: все масштабируются
+// от одной точки — центра бургера, поэтому раскладка сохраняется и блоки не
+// наезжают друг на друга. Кривая та же, что у панели; нижние блоки чуть
+// запаздывают и проявляются позже, так что меню разворачивается сверху вниз.
+const PULL = 'scale(0.6)'
+
+function originAtButton(el, button) {
+  const r = el.getBoundingClientRect()
+  const b = button.getBoundingClientRect()
+  el.style.transformOrigin = `${b.left + b.width / 2 - r.left}px ${b.top + b.height / 2 - r.top}px`
+}
+
 function backdrop(dialog, opacity, options) {
   try {
     return dialog.animate({ opacity }, { ...options, pseudoElement: '::backdrop' })
@@ -63,9 +75,17 @@ function animateOpen(dialog, button) {
   lines.forEach((line, i) =>
     line.animate(LINES[i], { duration: 360, easing: 'ease-in-out' }),
   )
-  content.forEach((el) =>
-    el.animate({ opacity: [0, 1] }, { duration: 260, delay: 110, easing: 'ease-out', fill: 'backwards' }),
-  )
+  content.forEach((el, i) => {
+    originAtButton(el, button)
+    el.animate(
+      [
+        { transform: PULL, opacity: 0 },
+        { opacity: 1, offset: 0.3 + i * 0.08 },
+        { transform: 'none', opacity: 1 },
+      ],
+      { duration: 440, easing: EASE_OUT, fill: 'backwards' },
+    )
+  })
   backdrop(dialog, [0, 1], { duration: 300, easing: 'ease-out' })
 }
 
@@ -75,7 +95,18 @@ async function animateClose(dialog, button) {
     return
   }
   const { lines, content } = parts(dialog)
-  content.forEach((el) => el.animate({ opacity: [1, 0] }, { duration: 140, easing: 'ease-in', fill: 'forwards' }))
+  // Обратно в кнопку: нижние блоки уходят первыми.
+  content.forEach((el, i) => {
+    originAtButton(el, button)
+    el.animate(
+      [
+        { transform: 'none', opacity: 1 },
+        { opacity: 0, offset: 0.75 - (content.length - 1 - i) * 0.12 },
+        { transform: PULL, opacity: 0 },
+      ],
+      { duration: 300, easing: EASE_IN, fill: 'forwards' },
+    )
+  })
   lines.forEach((line, i) =>
     line.animate(
       LINES[i].map((k) => ({ ...k, offset: k.offset === undefined ? undefined : 1 - k.offset })).reverse(),
