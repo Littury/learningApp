@@ -215,7 +215,7 @@ export default {
           learn: [
             { title: 'MDN: Семантика в HTML', url: 'https://developer.mozilla.org/ru/docs/Glossary/Semantics' },
           ],
-          task: 'Сверстай экран списка уроков без CSS, только семантическими тегами.',
+          task: 'Сверстай экран списка уроков без CSS: header с названием, nav с разделами, main со списком уроков в ul, footer. Готово, когда в Accessibility-дереве DevTools видны области banner, navigation, main и contentinfo.',
           inApp: 'src/pages/LessonPage.jsx',
           practice: [
             {
@@ -345,7 +345,7 @@ export default {
           learn: [
             { title: 'MDN: Формы', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Extensions/Forms' },
           ],
-          task: 'Сверстай экран урока с формой ответа: label и textarea для вопроса, кнопка «Пройдено».',
+          task: 'Сверстай экран урока с формой ответа: textarea для ответа с подписью через label и кнопка «Пройдено». Готово, когда клик по тексту подписи ставит курсор в поле.',
           practice: [
             {
               type: 'concept',

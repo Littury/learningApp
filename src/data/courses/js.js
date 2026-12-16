@@ -22,7 +22,7 @@ export default {
             { title: 'Переменные', url: 'https://learn.javascript.ru/variables' },
             { title: 'Типы данных', url: 'https://learn.javascript.ru/types' },
           ],
-          task: 'Реши задачи в конце глав «Переменные» и «Типы данных» на learn.javascript.ru.',
+          task: 'Заведи переменные для карточки урока: название, номер, пройден ли и список тегов. Сначала предскажи typeof каждой, потом проверь в консоли. Затем попробуй переприсвоить const-переменную и прочитай ошибку.',
           practice: [
             {
               type: 'concept',
@@ -99,7 +99,7 @@ export default {
             { title: 'Операторы сравнения', url: 'https://learn.javascript.ru/comparison' },
             { title: 'Логические операторы', url: 'https://learn.javascript.ru/logical-operators' },
           ],
-          task: 'Составь таблицу из 6 сравнений с == и ===, сначала предскажи результат, потом проверь в консоли.',
+          task: 'Составь таблицу из 6 сравнений через == и ===, например 0 == \'\' и null == undefined. Сначала впиши свой прогноз, потом проверь в консоли. Готово, когда для каждого промаха записано, какое приведение типов сработало.',
           practice: [
             {
               type: 'concept',
@@ -233,7 +233,7 @@ export default {
             { title: 'Функции', url: 'https://learn.javascript.ru/function-basics' },
             { title: 'Стрелочные функции', url: 'https://learn.javascript.ru/arrow-functions-basics' },
           ],
-          task: 'Напиши функцию countDone(lessonIds, progress), которая считает, сколько уроков из списка отмечено пройденными.',
+          task: 'Напиши функцию countDone(lessonIds, progress), которая считает, сколько уроков из списка отмечено пройденными. Проверь: countDone([\'a\', \'b\'], { a: true }) → 1, countDone([], {}) → 0.',
           inApp: 'src/lib/progress.js',
           practice: [
             {
@@ -287,7 +287,7 @@ export default {
             { title: 'Объекты', url: 'https://learn.javascript.ru/object' },
             { title: 'Массивы', url: 'https://learn.javascript.ru/array' },
           ],
-          task: 'Опиши 3 урока как массив объектов в файле lessons.js.',
+          task: 'Опиши 3 урока как массив объектов в файле lessons.js: id, title, done. Готово, когда lessons.map((l) => l.title) выводит три названия, а lessons.find((l) => !l.done) — первый непройденный урок.',
           inApp: 'src/data/courses/js.js',
           practice: [
             {
@@ -400,7 +400,7 @@ export default {
           learn: [
             { title: 'Методы массивов', url: 'https://learn.javascript.ru/array-methods' },
           ],
-          task: 'Напиши функцию, которая находит первый непройденный урок во всей программе.',
+          task: 'Напиши функцию nextLesson(sections, progress), которая находит первый непройденный урок во всей программе: в программе разделы, в разделах уроки. Если пройдено всё — верни null. Проверь оба случая.',
           inApp: 'src/lib/progress.js (findNextLesson)',
           practice: [
             {
@@ -454,7 +454,7 @@ export default {
           learn: [
             { title: 'Замыкания', url: 'https://learn.javascript.ru/closure' },
           ],
-          task: 'Напиши функцию makeCounter(), которая возвращает функцию-счётчик. Объясни своими словами, где хранится число.',
+          task: 'Напиши функцию makeCounter(), которая возвращает функцию-счётчик. Создай два счётчика и вызови их по очереди. Готово, когда они считают независимо и ты можешь объяснить, где хранится число каждого.',
           practice: [
             {
               type: 'concept',
@@ -542,7 +542,7 @@ export default {
             { title: 'Отладка в браузере', url: 'https://learn.javascript.ru/debugging-chrome' },
             { title: 'try...catch', url: 'https://learn.javascript.ru/try-catch' },
           ],
-          task: 'Специально сломай функцию из прошлых уроков, найди ошибку через debugger и пошаговое выполнение.',
+          task: 'Специально сломай функцию из прошлых уроков. Поставь debugger и пройди её по шагам. Готово, когда ты записал строку, на которой значение впервые стало неверным.',
           practice: [
             {
               type: 'concept',
@@ -592,7 +592,7 @@ export default {
           learn: [
             { title: 'Документ', url: 'https://learn.javascript.ru/document' },
           ],
-          task: 'Отрисуй список уроков из массива через createElement и textContent.',
+          task: 'Отрисуй список уроков из массива через createElement и textContent, без innerHTML. Проверь: урок с названием <b>CSS</b> показывается текстом, а не жирным.',
           practice: [
             {
               type: 'concept',
@@ -638,7 +638,7 @@ export default {
             { title: 'Введение в события', url: 'https://learn.javascript.ru/introduction-browser-events' },
             { title: 'Делегирование событий', url: 'https://learn.javascript.ru/event-delegation' },
           ],
-          task: 'Сделай кнопку «Пройдено» у каждого урока через один обработчик на списке (делегирование).',
+          task: 'Сделай кнопку «Пройдено» у каждого урока через один обработчик на списке (делегирование). Готово, когда addEventListener в коде вызывается один раз, а работают все кнопки.',
           practice: [
             {
               type: 'concept',
@@ -718,7 +718,7 @@ export default {
             { title: 'localStorage', url: 'https://learn.javascript.ru/localstorage' },
             { title: 'JSON', url: 'https://learn.javascript.ru/json' },
           ],
-          task: 'Сохрани прогресс в localStorage, перезагрузи страницу и восстанови его.',
+          task: 'Сохрани прогресс в localStorage, перезагрузи страницу и восстанови его. Проверь и крайний случай: при пустом хранилище и при испорченном JSON приложение открывается с пустым прогрессом, а не падает.',
           inApp: 'src/lib/storage.js',
           practice: [
             {
@@ -768,7 +768,7 @@ export default {
           learn: [
             { title: 'Модули', url: 'https://learn.javascript.ru/modules-intro' },
           ],
-          task: 'Раздели приложение на файлы: данные, хранение, отрисовка. Сделай первую ветку и PR со своим разбиением.',
+          task: 'Раздели приложение на три модуля: данные, хранение, отрисовка. Готово, когда ни один модуль не импортирует отрисовку, кроме главного файла, а изменения лежат в отдельной ветке с PR.',
           practice: [
             {
               type: 'concept',
@@ -816,7 +816,7 @@ export default {
             { title: 'learn.javascript.ru: Событийный цикл', url: 'https://learn.javascript.ru/event-loop' },
             { title: 'Филип Робертс: What the heck is the event loop (видео, англ.)', url: 'https://www.youtube.com/watch?v=8aGhZQkoFbQ' },
           ],
-          task: 'Запусти в консоли пример с console.log, setTimeout и Promise.resolve().then. Сначала предскажи порядок вывода на бумаге, потом проверь.',
+          task: 'Запусти в консоли пример с console.log, setTimeout и Promise.resolve().then. Сначала запиши порядок вывода на бумаге, потом проверь. Если ошибся — объясни, в какой очереди ждал каждый вызов.',
           practice: [
             {
               type: 'concept',
@@ -850,7 +850,7 @@ export default {
             { title: 'async/await', url: 'https://learn.javascript.ru/async-await' },
             { title: 'Событийный цикл', url: 'https://learn.javascript.ru/event-loop' },
           ],
-          task: 'Напиши функцию wait(ms), которая возвращает промис, и используй её с await.',
+          task: 'Напиши функцию wait(ms), которая возвращает промис. Проверь: между console.log(\'a\') и console.log(\'b\') с await wait(1000) проходит секунда, а без await — нет.',
           practice: [
             {
               type: 'concept',
@@ -900,7 +900,7 @@ export default {
           learn: [
             { title: 'Fetch', url: 'https://learn.javascript.ru/fetch' },
           ],
-          task: 'Вынеси уроки в lessons.json и загрузи через fetch. Покажи «Загрузка…» и сообщение об ошибке.',
+          task: 'Вынеси уроки в lessons.json и загрузи через fetch. Покажи «Загрузка…», пока ответа нет, и сообщение об ошибке при 404. Проверь 404, переименовав файл.',
           practice: [
             {
               type: 'concept',

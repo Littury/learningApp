@@ -22,7 +22,7 @@ export default {
             { title: 'MDN: Как работает веб', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works' },
             { title: 'learn.javascript.ru: Введение', url: 'https://learn.javascript.ru/intro' },
           ],
-          task: 'Открой любой сайт с инструментами разработчика (на компьютере F12, на iPhone через «Веб-инспектор» Safari или через StackBlitz). Во вкладке Network найди 5 запросов и запиши: что это за файл (HTML, CSS, JS, картинка) и сколько он грузился.',
+          task: 'Открой любой сайт с инструментами разработчика (на компьютере F12, на iPhone — «Веб-инспектор» Safari или StackBlitz). Во вкладке Network выбери 5 запросов и для каждого запиши тип файла (HTML, CSS, JS, картинка) и время загрузки. Готово, когда в списке есть хотя бы три разных типа.',
           practice: [
             {
               type: 'concept',
@@ -155,7 +155,7 @@ export default {
             { title: 'MDN: Как браузер отображает страницу', url: 'https://developer.mozilla.org/ru/docs/Web/Performance/Guides/How_browsers_work' },
             { title: 'web.dev: Critical rendering path (англ.)', url: 'https://web.dev/learn/performance/understanding-the-critical-path' },
           ],
-          task: 'Открой DevTools → Performance (или Lighthouse) и запиши загрузку любой страницы. Найди на шкале этапы: загрузка HTML, разбор, раскладка (Layout), отрисовка (Paint).',
+          task: 'Запиши загрузку любой страницы во вкладке Performance в DevTools. Найди на шкале четыре этапа: загрузку HTML, разбор, раскладку (Layout) и отрисовку (Paint). Готово, когда для каждого этапа записано, сколько миллисекунд он занял.',
           practice: [
             {
               type: 'parsons',
@@ -197,7 +197,7 @@ export default {
             { title: 'StackBlitz: редактор в браузере', url: 'https://stackblitz.com' },
             { title: 'GitHub Codespaces', url: 'https://github.com/features/codespaces' },
           ],
-          task: 'Выбери, где будешь писать код (StackBlitz, Codespaces или ПК). Создай там проект с одной страницей «Привет», открой её и найди консоль.',
+          task: 'Выбери, где будешь писать код: StackBlitz, Codespaces или компьютер. Создай там проект с одной страницей «Привет». Готово, когда страница открывается и в консоли выполняется 2 + 2.',
           practice: [
             {
               type: 'concept',
@@ -334,7 +334,7 @@ export default {
           learn: [
             { title: 'npm Docs: About packages', url: 'https://docs.npmjs.com/about-packages-and-modules' },
           ],
-          task: 'Открой package.json этого приложения и объясни каждую зависимость: зачем она тут.',
+          task: 'Открой package.json этого приложения. Для каждой зависимости запиши одной фразой, зачем она тут, и раздели список на две части: нужно в браузере (dependencies) и нужно только при разработке (devDependencies).',
           inApp: 'package.json',
           practice: [
             {
@@ -376,7 +376,7 @@ export default {
           learn: [
             { title: 'Vite: Getting Started', url: 'https://vite.dev/guide/' },
           ],
-          task: 'Перенеси свою версию на чистом JS в проект Vite. Запусти npm run dev и npm run build, посмотри папку dist.',
+          task: 'Перенеси свою версию на чистом JS в проект Vite. Запусти npm run dev, потом npm run build. Готово, когда в папке dist лежат index.html и файлы с хэшем в имени, а npx vite preview показывает рабочий сайт.',
           inApp: 'vite.config.js',
           practice: [
             {
@@ -454,7 +454,7 @@ export default {
           learn: [
             { title: 'Vite: Deploying a Static Site', url: 'https://vite.dev/guide/static-deploy.html' },
           ],
-          task: 'Настрой GitHub Actions, чтобы каждый push в main публиковал сайт на GitHub Pages.',
+          task: 'Настрой GitHub Actions, чтобы каждый push в main публиковал сайт на GitHub Pages. Готово, когда ты поменял текст на странице, запушил — и через пару минут увидел правку по ссылке на Pages.',
           inApp: '.github/workflows/deploy.yml',
           practice: [
             {
