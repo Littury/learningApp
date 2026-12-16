@@ -103,7 +103,9 @@ export function MenuButton() {
   }
 
   // Крестик, тап по затемнению и Esc — панель схлопывается обратно в кнопку.
-  async function closeAnimated() {
+  // Фокус возвращаем на бургер только при работе с клавиатуры: после тапа
+  // браузер рисовал бы на кнопке кольцо фокуса.
+  async function closeAnimated(byKeyboard = false) {
     const dialog = ref.current
     if (!dialog?.open || closing.current) return
     closing.current = true
@@ -114,7 +116,8 @@ export function MenuButton() {
     }
     closing.current = false
     closeNow()
-    button.current?.focus()
+    if (byKeyboard) button.current?.focus()
+    else document.activeElement?.blur()
   }
 
   // Переход по ссылке меняет хэш — закрываем панель.
@@ -147,16 +150,17 @@ export function MenuButton() {
         // Закрывают панель клик по затемнению (это сам dialog, а не его содержимое)
         // и клик по ссылке — даже на текущую страницу, когда хэш не меняется.
         onClick={(e) => {
-          if (e.target === ref.current) closeAnimated()
+          if (e.target === ref.current) closeAnimated(false)
           else if (e.target.closest('a')) closeNow()
         }}
         // Esc: вместо мгновенного закрытия — анимация.
         onCancel={(e) => {
           e.preventDefault()
-          closeAnimated()
+          closeAnimated(true)
         }}
       >
-        <MenuContent onClose={closeAnimated} />
+        {/* detail === 0 — «клик» с клавиатуры (Enter или пробел на крестике). */}
+        <MenuContent onClose={(e) => closeAnimated(e.detail === 0)} />
       </dialog>
     </>
   )
