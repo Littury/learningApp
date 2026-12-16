@@ -9,21 +9,40 @@ import { getThemePref, setThemePref, subscribeTheme } from '../lib/theme.js'
 // Бургер-меню: боковая панель на нативном <dialog>.
 // showModal() даёт бесплатно фокус внутри панели, закрытие по Esc и затемнение фона.
 //
-// Анимация: панель вырастает из кнопки. Только transform и opacity — их считает
-// видеокарта, поэтому на телефоне плавно (clip-path и тени считаются на главном
-// потоке и дёргаются). Точка роста — центр бургера; крестик в меню стоит ровно
-// на месте бургера, так что кнопка как будто раскрывается в панель.
+// Анимация: кнопка растягивается в панель. Крестик меню стоит ровно на месте бургера,
+// поэтому панель сначала обрезана до прямоугольника кнопки (clip-path) и раскрывается
+// из него до полного размера, а полоски бургера поворачиваются в ×. Остальное
+// содержимое проявляется, когда панель уже растёт. Закрытие — то же в обратную сторону.
 
 const EASE_OUT = 'cubic-bezier(0.2, 0.9, 0.1, 1)'
 const EASE_IN = 'cubic-bezier(0.4, 0, 0.7, 0.2)'
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-// Масштаб, при котором панель размером с кнопку, и точка роста — центр кнопки.
-function fromButton(dialog, button) {
+const FULL = 'inset(0px 0px 0px 0px round 28px)'
+
+// Обрезка панели до прямоугольника кнопки, скругление — половина её высоты (круг).
+function buttonClip(dialog, button) {
   const d = dialog.getBoundingClientRect()
   const b = button.getBoundingClientRect()
-  dialog.style.transformOrigin = `${b.left + b.width / 2 - d.left}px ${b.top + b.height / 2 - d.top}px`
-  return `scale(${(b.width / d.width).toFixed(3)})`
+  const px = (v) => `${Math.round(v)}px`
+  return `inset(${px(b.top - d.top)} ${px(d.right - b.right)} ${px(d.bottom - b.bottom)} ${px(b.left - d.left)} round ${px(b.height / 2)})`
+}
+
+// Бургер → крестик: полоски (в 7px друг от друга) сначала сходятся в одну линию,
+// потом расходятся крестом. Если сдвигать и вращать одновременно, посередине
+// получается «>».
+const lines = (y, deg) => [
+  { transform: `translateY(${y}px) rotate(0deg)` },
+  { transform: 'translateY(0px) rotate(0deg)', offset: 0.4 },
+  { transform: `translateY(0px) rotate(${deg}deg)` },
+]
+const LINES = [lines(-3.5, 45), lines(3.5, -45)]
+
+function parts(dialog) {
+  const lines = [...dialog.querySelectorAll('.drawer-close span')]
+  const head = dialog.querySelector('.drawer-head')
+  const rest = [...dialog.firstElementChild.children].filter((el) => el !== head)
+  return { lines, content: [dialog.querySelector('.account-chip'), ...rest].filter(Boolean) }
 }
 
 function backdrop(dialog, opacity, options) {
@@ -39,18 +58,13 @@ function animateOpen(dialog, button) {
     dialog.animate({ opacity: [0, 1] }, { duration: 160 })
     return
   }
-  const body = dialog.firstElementChild
-  dialog.animate(
-    [
-      { transform: fromButton(dialog, button), opacity: 0 },
-      { opacity: 1, offset: 0.25 },
-      { transform: 'none', opacity: 1 },
-    ],
-    { duration: 440, easing: EASE_OUT },
+  const { lines, content } = parts(dialog)
+  dialog.animate({ clipPath: [buttonClip(dialog, button), FULL] }, { duration: 440, easing: EASE_OUT })
+  lines.forEach((line, i) =>
+    line.animate(LINES[i], { duration: 360, easing: 'ease-in-out' }),
   )
-  body.animate(
-    { opacity: [0, 1], transform: ['translateY(-6px)', 'none'] },
-    { duration: 280, delay: 120, easing: 'ease-out', fill: 'backwards' },
+  content.forEach((el) =>
+    el.animate({ opacity: [0, 1] }, { duration: 260, delay: 110, easing: 'ease-out', fill: 'backwards' }),
   )
   backdrop(dialog, [0, 1], { duration: 300, easing: 'ease-out' })
 }
@@ -60,15 +74,17 @@ async function animateClose(dialog, button) {
     await dialog.animate({ opacity: [1, 0] }, { duration: 140, fill: 'forwards' }).finished
     return
   }
-  const body = dialog.firstElementChild
-  body.animate({ opacity: [1, 0] }, { duration: 140, easing: 'ease-in', fill: 'forwards' })
+  const { lines, content } = parts(dialog)
+  content.forEach((el) => el.animate({ opacity: [1, 0] }, { duration: 140, easing: 'ease-in', fill: 'forwards' }))
+  lines.forEach((line, i) =>
+    line.animate(
+      LINES[i].map((k) => ({ ...k, offset: k.offset === undefined ? undefined : 1 - k.offset })).reverse(),
+      { duration: 280, easing: 'ease-in-out', fill: 'forwards' },
+    ),
+  )
   backdrop(dialog, [1, 0], { duration: 300, easing: 'ease-in', fill: 'forwards' })
   await dialog.animate(
-    [
-      { transform: 'none', opacity: 1 },
-      { opacity: 1, offset: 0.7 },
-      { transform: fromButton(dialog, button), opacity: 0 },
-    ],
+    { clipPath: [FULL, buttonClip(dialog, button)] },
     { duration: 300, easing: EASE_IN, fill: 'forwards' },
   ).finished
 }
@@ -164,7 +180,8 @@ function MenuContent({ onClose }) {
           </span>
         </a>
         <button type="button" className="drawer-close" aria-label="Закрыть меню" onClick={onClose}>
-          ×
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
         </button>
       </div>
 
