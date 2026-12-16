@@ -9,6 +9,7 @@ import { streak, termOfDay } from '../lib/home.js'
 import { Inline } from '../components/Md.jsx'
 import { ProgressBar } from '../components/ProgressBar.jsx'
 import { TopBar } from '../components/TopBar.jsx'
+import { accentStyle } from '../lib/accent.js'
 
 const DAYS = ['день', 'дня', 'дней']
 const DONE_LESSONS = ['урок пройден', 'урока пройдено', 'уроков пройдено']
@@ -151,7 +152,7 @@ function ContinueCard({ next }) {
   const justFinished = courseDone === 0 && prev && countDone(prev.lessons, state) === prev.lessons.length
 
   return (
-    <section className="hero-card home-continue" style={{ '--acc': course.color }}>
+    <section className="hero-card home-continue is-course" style={accentStyle(course.color)}>
       {justFinished ? (
         <p className="home-celebrate">
           🎉 Курс «{prev.title}» пройден. Дальше — {course.title}.
@@ -215,7 +216,7 @@ function CourseList() {
           const complete = courseDone === c.lessons.length
           return (
             <li key={c.id}>
-              <a className="card program-course" href={`#/course/${c.id}`} style={{ '--acc': c.color }}>
+              <a className="card program-course" href={`#/course/${c.id}`} style={accentStyle(c.color)}>
                 <span className="program-course-head">
                   <span className={`chip-dot${complete ? ' is-complete' : ''}`} aria-hidden="true" />
                   <span className="row-title">{c.title}</span>
