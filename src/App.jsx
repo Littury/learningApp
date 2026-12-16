@@ -6,6 +6,7 @@ import { DataPage } from './pages/DataPage.jsx'
 import { ReviewPage } from './pages/ReviewPage.jsx'
 import { AccountPage } from './pages/AccountPage.jsx'
 import { GlossaryPage } from './pages/GlossaryPage.jsx'
+import { ProgramPage } from './pages/ProgramPage.jsx'
 import { NotFound } from './pages/NotFound.jsx'
 
 export default function App() {
@@ -24,6 +25,8 @@ export default function App() {
       return <ReviewPage />
     case 'account':
       return <AccountPage />
+    case 'program':
+      return <ProgramPage />
     case 'glossary':
       return <GlossaryPage />
     case 'data':
