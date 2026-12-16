@@ -67,7 +67,7 @@ export function TermCard({ id, showLesson = true }) {
 export function Footnote({ analogy, title = 'Аналогия' }) {
   return (
     <aside className="footnote">
-      <p className="footnote-label">{title}</p>
+      {title && <p className="footnote-label">{title}</p>}
       <p>
         <Inline>{analogy.text}</Inline>
       </p>

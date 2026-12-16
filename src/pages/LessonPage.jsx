@@ -9,6 +9,15 @@ import { Footnote } from '../components/Term.jsx'
 import { findTerm } from '../data/glossary.js'
 import { NotFound } from './NotFound.jsx'
 import { accentStyle } from '../lib/accent.js'
+import { plural } from '../lib/plural.js'
+
+const GOALS = ['цель', 'цели', 'целей']
+
+// Первая фраза аналогии — превью в свёрнутой строке.
+function firstSentence(text) {
+  const m = text.match(/^.+?[.!?](?=\s|$)/)
+  return m ? m[0] : text
+}
 
 // Вводная урока нового формата (как в Доке и The Odin Project):
 // определение темы → зачем → сноска-аналогия с границами → цели урока.
@@ -24,21 +33,36 @@ function LessonIntro({ lesson }) {
         </p>
         <p className="hero-sub">{lesson.why}</p>
       </section>
-      {analogy && (
-        <section className="card">
-          <Footnote analogy={analogy} title={`Сноска · ${findTerm(term).term.toLowerCase()}`} />
-        </section>
-      )}
-      {goals?.length > 0 && (
-        <section className="card stack-sm">
-          <span className="tag">После урока ты сможешь</span>
-          <ul className="goals">
-            {goals.map((g) => (
-              <li key={g}>
-                <Inline>{g}</Inline>
-              </li>
-            ))}
-          </ul>
+      {/* Сноска и цели свёрнуты в строки: до первой задачи — один экран, а не три.
+          Нативный <details> раскрывается без JS и понятен скринридеру. */}
+      {(analogy || goals?.length > 0) && (
+        <section className="card disclosure-list">
+          {analogy && (
+            <details className="disclosure">
+              <summary>
+                <span className="disclosure-label">Аналогия · {findTerm(term).term.toLowerCase()}</span>
+                <span className="disclosure-peek">
+                  <Inline>{firstSentence(analogy.text)}</Inline>
+                </span>
+              </summary>
+              <Footnote analogy={analogy} title={null} />
+            </details>
+          )}
+          {goals?.length > 0 && (
+            <details className="disclosure">
+              <summary>
+                <span className="disclosure-label">После урока ты сможешь</span>
+                <span className="disclosure-peek">{plural(goals.length, GOALS)}</span>
+              </summary>
+              <ul className="goals">
+                {goals.map((g) => (
+                  <li key={g}>
+                    <Inline>{g}</Inline>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
         </section>
       )}
     </>
