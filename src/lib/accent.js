@@ -3,8 +3,10 @@
 // Поэтому считаем производные так, чтобы текст и полоски читались (WCAG):
 //   --acc-fill  заливка под текст: цвет курса или чуть темнее;
 //   --acc-ink   текст на заливке: белый или тёмный, что контрастнее (от 4.5:1);
-//   --acc-bar   полоска прогресса на светлом фоне (от 3:1 к белому);
+//   --acc-bar   полоска прогресса на светлом фоне;
 //   --acc-bar-dark  то же на тёмной поверхности.
+// Полоска должна отличаться от трека не меньше чем на 3:1, а трек сам чуть темнее
+// карточки, поэтому к белому и к тёмной поверхности берём запас: 4.4:1 и 5.2:1.
 
 const WHITE = [255, 255, 255]
 const INK = [17, 26, 46] // --ink светлой темы
@@ -54,8 +56,8 @@ export function accentStyle(hex) {
     '--acc': hex,
     '--acc-fill': toHex(fill),
     '--acc-ink': toHex(ink),
-    '--acc-bar': toHex(shift(rgb, [0, 0, 0], WHITE, 3)),
-    '--acc-bar-dark': toHex(shift(rgb, WHITE, DARK_SURFACE, 3)),
+    '--acc-bar': toHex(shift(rgb, [0, 0, 0], WHITE, 4.4)),
+    '--acc-bar-dark': toHex(shift(rgb, WHITE, DARK_SURFACE, 5.2)),
   }
   cache.set(hex, style)
   return style

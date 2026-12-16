@@ -302,13 +302,14 @@ a.card:active,
   --hero-bg: color-mix(in oklab, var(--acc) 14%, var(--surface));
   --hero-ink: var(--ink);
   --hero-muted: var(--muted);
-  --hero-track: color-mix(in oklab, var(--ink) 12%, transparent);
+  --hero-track: color-mix(in oklab, var(--ink) 8%, transparent);
   --hero-tag: var(--surface);
 }
 
 :root[data-theme='dark'] .hero-card.is-course {
   --hero-bg: color-mix(in oklab, var(--acc) 22%, var(--surface));
   --hero-tag: color-mix(in oklab, var(--acc) 34%, var(--surface));
+  --hero-muted: color-mix(in oklab, var(--muted) 55%, var(--ink));
 }
 
 .hero-card-compact {
@@ -479,6 +480,10 @@ a.card:active,
   background: var(--acc-bar, var(--accent));
   border-radius: 999px;
   transition: width 0.3s ease;
+}
+
+:root[data-theme='dark'] .progress-fill {
+  background: var(--acc-bar-dark, var(--accent));
 }
 
 .progress-text {
@@ -1665,7 +1670,7 @@ li.parsons-line {
 }
 
 .course-card .progress-track {
-  background: color-mix(in oklab, var(--ink) 12%, transparent);
+  background: color-mix(in oklab, var(--ink) 8%, transparent);
 }
 
 
