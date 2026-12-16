@@ -678,37 +678,6 @@ a.card:active,
 
 /* ——— Подвал ——— */
 
-.footer-dark {
-  margin-top: 24px;
-  background: var(--hero-bg);
-  color: var(--hero-ink);
-  border-radius: var(--radius-xl);
-  padding: 24px var(--pad);
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.footer-dark a {
-  text-decoration: none;
-  font-size: 1.05rem;
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.footer-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.footer-note {
-  color: var(--hero-muted);
-  font-size: 0.85rem;
-  margin-top: 8px;
-}
-
 /* ——— Данные ——— */
 
 .stats {
@@ -1418,7 +1387,7 @@ li.parsons-line {
 
 /* ——— Курсы: вкладки, карточка курса, уроки ——— */
 
-/* Экран «Программа»: цель, объём, общий прогресс, следующий урок, курсы. */
+/* Главная: приветствие, следующий урок, сводка, термин дня, курсы. */
 .program-card {
   padding: 22px 18px 18px;
   gap: 14px;
@@ -2783,3 +2752,176 @@ body::before {
   outline: none;
 }
 
+/* ——— Главная ——— */
+
+.how-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  counter-reset: how;
+}
+
+.how-steps li {
+  counter-increment: how;
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 12px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.how-steps li::before {
+  content: counter(how);
+  grid-row: span 2;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--hero-ink);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.how-steps span {
+  color: var(--hero-muted);
+}
+
+.link-btn {
+  align-self: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: var(--hero-ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.home-continue {
+  gap: 12px;
+  padding-top: 22px;
+}
+
+.home-continue-course,
+.home-celebrate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--hero-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.home-celebrate {
+  color: var(--hero-ink);
+}
+
+.home-continue-title {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 4px;
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px;
+}
+
+.home-stat-value {
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.home-stat-of {
+  font-size: 1rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.home-stat-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.home-stat-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: auto;
+}
+
+.home-review {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.home-review-count {
+  flex: 0 0 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--pink-soft);
+  color: var(--pink-ink);
+  font-weight: 700;
+}
+
+.home-review-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.home-review-text span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.home-nudge {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.home-nudge-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.home-term {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.home-term-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}

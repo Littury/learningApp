@@ -8,7 +8,7 @@ function parse(hash) {
   return { page: parts[0] ?? 'home', id: parts[1] }
 }
 
-const TABS = new Set(['home', 'course', 'module'])
+const TABS = new Set(['course', 'module'])
 
 export function useHashRoute() {
   const [route, setRoute] = useState(() => parse(window.location.hash))
