@@ -93,8 +93,8 @@
   --hero-tag: #2a4387;
   --hero-track: #2a4387;
 
-  --strong: #2f63f5;
-  --strong-ink: #ffffff;
+  --strong: #dbe4f7; /* светлая плашка: выбрано/подпись, не путать с кнопками */
+  --strong-ink: #0b1020;
 
   --code-bg: #0f1630;
   --code-ink: #e3e8f6;
