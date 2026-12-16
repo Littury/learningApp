@@ -15,11 +15,30 @@ export function getThemePref() {
   }
 }
 
-function apply(pref) {
-  const theme = pref === 'system' ? (media.matches ? 'dark' : 'light') : pref
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+function paint(theme) {
   document.documentElement.dataset.theme = theme
   // Цвет полосы браузера и статус-бара под тему.
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b1020' : '#f2f5fb')
+}
+
+// Смена темы — плавным перетеканием всего экрана (View Transitions):
+// браузер снимает экран в старой теме и растворяет его в новой.
+// Первая установка темы при загрузке — без анимации.
+function apply(pref) {
+  const theme = pref === 'system' ? (media.matches ? 'dark' : 'light') : pref
+  const root = document.documentElement
+  if (root.dataset.theme === theme) return
+  if (!root.dataset.theme || !document.startViewTransition || reduceMotion.matches) {
+    paint(theme)
+    return
+  }
+  root.dataset.nav = 'theme'
+  const t = document.startViewTransition(() => paint(theme))
+  t.finished.finally(() => {
+    if (root.dataset.nav === 'theme') delete root.dataset.nav
+  })
 }
 
 export function setThemePref(pref) {

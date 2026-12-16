@@ -9,57 +9,67 @@ import { getThemePref, setThemePref, subscribeTheme } from '../lib/theme.js'
 // Бургер-меню: боковая панель на нативном <dialog>.
 // showModal() даёт бесплатно фокус внутри панели, закрытие по Esc и затемнение фона.
 //
-// Анимация: панель вырастает из кнопки. Стартует ровно кругом бургера (clip-path
-// с теми же координатами, цветом и скруглением) и раскрывается до карточки,
-// затем проявляется содержимое. Закрытие — обратно в кнопку.
+// Анимация: панель вырастает из кнопки. Только transform и opacity — их считает
+// видеокарта, поэтому на телефоне плавно (clip-path и тени считаются на главном
+// потоке и дёргаются). Точка роста — центр бургера; крестик в меню стоит ровно
+// на месте бургера, так что кнопка как будто раскрывается в панель.
 
-const EASE = 'cubic-bezier(0.32, 0.72, 0, 1)'
+const EASE_OUT = 'cubic-bezier(0.2, 0.9, 0.1, 1)'
+const EASE_IN = 'cubic-bezier(0.4, 0, 0.7, 0.2)'
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 
-// clip-path, при котором от панели видна только область кнопки.
-function clipToButton(dialog, button) {
+// Масштаб, при котором панель размером с кнопку, и точка роста — центр кнопки.
+function fromButton(dialog, button) {
   const d = dialog.getBoundingClientRect()
   const b = button.getBoundingClientRect()
-  const r = b.height / 2
-  return `inset(${b.top - d.top}px ${d.right - b.right}px ${d.bottom - b.bottom}px ${b.left - d.left}px round ${r}px)`
+  dialog.style.transformOrigin = `${b.left + b.width / 2 - d.left}px ${b.top + b.height / 2 - d.top}px`
+  return `scale(${(b.width / d.width).toFixed(3)})`
+}
+
+function backdrop(dialog, opacity, options) {
+  try {
+    return dialog.animate({ opacity }, { ...options, pseudoElement: '::backdrop' })
+  } catch {
+    return null // браузер не умеет анимировать ::backdrop — фон появится сразу
+  }
 }
 
 function animateOpen(dialog, button) {
-  const body = dialog.firstElementChild
   if (reduceMotion.matches) {
-    dialog.animate({ opacity: [0, 1] }, { duration: 150 })
+    dialog.animate({ opacity: [0, 1] }, { duration: 160 })
     return
   }
-  const css = getComputedStyle(dialog)
+  const body = dialog.firstElementChild
   dialog.animate(
-    {
-      clipPath: [clipToButton(dialog, button), `inset(0 round ${css.borderTopLeftRadius})`],
-      backgroundColor: [getComputedStyle(button).backgroundColor, css.backgroundColor],
-    },
-    { duration: 460, easing: EASE },
+    [
+      { transform: fromButton(dialog, button), opacity: 0 },
+      { opacity: 1, offset: 0.25 },
+      { transform: 'none', opacity: 1 },
+    ],
+    { duration: 440, easing: EASE_OUT },
   )
   body.animate(
-    { opacity: [0, 1], transform: ['translateY(-8px) scale(0.98)', 'none'] },
-    { duration: 260, delay: 170, easing: 'ease-out', fill: 'backwards' },
+    { opacity: [0, 1], transform: ['translateY(-6px)', 'none'] },
+    { duration: 280, delay: 120, easing: 'ease-out', fill: 'backwards' },
   )
-  dialog.animate({ opacity: [0, 1] }, { duration: 300, pseudoElement: '::backdrop' })
+  backdrop(dialog, [0, 1], { duration: 300, easing: 'ease-out' })
 }
 
 async function animateClose(dialog, button) {
   if (reduceMotion.matches) {
-    await dialog.animate({ opacity: [1, 0] }, { duration: 120, fill: 'forwards' }).finished
+    await dialog.animate({ opacity: [1, 0] }, { duration: 140, fill: 'forwards' }).finished
     return
   }
   const body = dialog.firstElementChild
-  const css = getComputedStyle(dialog)
-  body.animate({ opacity: [1, 0] }, { duration: 120, fill: 'forwards' })
-  dialog.animate({ opacity: [1, 0] }, { duration: 320, pseudoElement: '::backdrop', fill: 'forwards' })
+  body.animate({ opacity: [1, 0] }, { duration: 140, easing: 'ease-in', fill: 'forwards' })
+  backdrop(dialog, [1, 0], { duration: 300, easing: 'ease-in', fill: 'forwards' })
   await dialog.animate(
-    {
-      clipPath: [`inset(0 round ${css.borderTopLeftRadius})`, clipToButton(dialog, button)],
-      backgroundColor: [css.backgroundColor, getComputedStyle(button).backgroundColor],
-    },
-    { duration: 340, easing: EASE, fill: 'forwards' },
+    [
+      { transform: 'none', opacity: 1 },
+      { opacity: 1, offset: 0.7 },
+      { transform: fromButton(dialog, button), opacity: 0 },
+    ],
+    { duration: 300, easing: EASE_IN, fill: 'forwards' },
   ).finished
 }
 

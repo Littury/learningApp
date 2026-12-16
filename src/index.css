@@ -180,7 +180,8 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 52px;
+  /* 60px: бургер встаёт на 16px от верха — ровно туда, где в меню крестик. */
+  min-height: 60px;
   padding: 0 4px;
 }
 
@@ -1186,7 +1187,9 @@ li.parsons-line {
 
 
 .drawer-body {
-  padding: 8px 8px 16px;
+  /* Отступ 8px со всех сторон: внутренние блоки со скруглением 20px
+     идут параллельно краю меню (28px = 20 + 8). */
+  padding: 8px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1216,7 +1219,9 @@ li.parsons-line {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
+  /* Высота 44px, как у крестика: оба стоят в одну линию с бургером. */
+  min-height: 44px;
+  padding: 4px 14px 4px 4px;
   border-radius: var(--radius-l);
   background: var(--surface);
   text-decoration: none;
@@ -1230,13 +1235,16 @@ li.parsons-line {
 
 .account-chip-text strong {
   font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .account-chip-text span {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  line-height: 1.2;
   color: var(--muted);
 }
 
@@ -1271,7 +1279,7 @@ li.parsons-line {
   align-items: center;
   min-height: 46px;
   padding: 0 12px;
-  border-radius: 12px;
+  border-radius: 14px; /* 20 − 6 отступа списка */
   text-decoration: none;
   font-weight: 500;
 }
@@ -1314,13 +1322,13 @@ li.parsons-line {
   width: 100%;
   padding: 4px;
   background: var(--surface-2);
-  border-radius: 999px;
+  border-radius: var(--radius-l);
 }
 
 .segmented button {
   min-height: 40px;
   border: none;
-  border-radius: 999px;
+  border-radius: 16px; /* 20 − 4 отступа */
   background: transparent;
   color: var(--muted);
   font: inherit;
@@ -1730,11 +1738,23 @@ li.parsons-line {
 }
 
 .lesson-row.is-done .check {
-  color: #fff;
+  background: var(--acc-fill, var(--accent-fill));
+  border-color: var(--acc-fill, var(--accent-fill));
+  color: var(--acc-ink, #fff);
 }
 
+.course-scope {
+  display: contents;
+}
+
+/* В списке уроков курса — цвет курса; вне курса — общий синий. */
 .lesson-row.is-next {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+  --row-acc: var(--acc-text, var(--accent));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--row-acc) 55%, transparent);
+}
+
+:root[data-theme='dark'] .lesson-row.is-next {
+  --row-acc: var(--acc-text-dark, var(--accent));
 }
 
 .lesson-row .check {
@@ -1742,8 +1762,8 @@ li.parsons-line {
 }
 
 .lesson-row.is-next .check {
-  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
-  color: var(--accent);
+  border-color: color-mix(in srgb, var(--row-acc) 70%, transparent);
+  color: var(--row-acc);
 }
 
 .row-body-tight {
@@ -1767,7 +1787,7 @@ li.parsons-line {
 }
 
 .row-meta .next-mark {
-  color: var(--accent);
+  color: var(--row-acc, var(--accent));
   font-weight: 500;
 }
 
@@ -2957,11 +2977,12 @@ body::before {
 }
 
 /* Переход между экранами (View Transitions, см. useHashRoute.js).
-   Вглубь: новый экран заезжает справа, старый чуть уходит влево и темнеет.
-   Наверх: наоборот. Между экранами одного уровня — короткий кроссфейд. */
+   Вглубь: новый экран заезжает справа поверх старого, старый уходит влево.
+   Наверх: наоборот. Анимируются только transform и opacity — их считает видеокарта,
+   поэтому на телефоне без рывков. Тень у верхнего экрана статичная, едет вместе с ним. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 0.34s;
+  animation-duration: 0.42s;
   animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
   mix-blend-mode: normal;
 }
@@ -2971,11 +2992,13 @@ body::before {
 }
 :root[data-nav='forward']::view-transition-new(root) {
   animation-name: nav-from-right;
+  box-shadow: -12px 0 32px rgb(0 0 0 / 0.14);
 }
 
 :root[data-nav='back']::view-transition-old(root) {
   animation-name: nav-to-right;
   z-index: 1;
+  box-shadow: -12px 0 32px rgb(0 0 0 / 0.14);
 }
 :root[data-nav='back']::view-transition-new(root) {
   animation-name: nav-from-under-left;
@@ -2983,20 +3006,26 @@ body::before {
 
 :root[data-nav='fade']::view-transition-old(root),
 :root[data-nav='fade']::view-transition-new(root) {
-  animation-duration: 0.18s;
+  animation-duration: 0.2s;
+  animation-timing-function: ease;
+}
+
+/* Смена темы (theme.js): экран перетекает из старой темы в новую. */
+:root[data-nav='theme']::view-transition-old(root),
+:root[data-nav='theme']::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease-in-out;
 }
 
 @keyframes nav-from-right {
-  from { transform: translateX(100%); box-shadow: -8px 0 24px rgb(0 0 0 / 0.12); }
-  to { box-shadow: -8px 0 24px rgb(0 0 0 / 0); }
+  from { transform: translateX(100%); }
 }
 @keyframes nav-under-left {
-  to { transform: translateX(-28%); filter: brightness(0.92); }
+  to { transform: translateX(-25%); opacity: 0.7; }
 }
 @keyframes nav-to-right {
-  from { box-shadow: -8px 0 24px rgb(0 0 0 / 0.12); }
-  to { transform: translateX(100%); box-shadow: -8px 0 24px rgb(0 0 0 / 0); }
+  to { transform: translateX(100%); }
 }
 @keyframes nav-from-under-left {
-  from { transform: translateX(-28%); filter: brightness(0.92); }
+  from { transform: translateX(-25%); opacity: 0.7; }
 }
