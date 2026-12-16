@@ -26,8 +26,7 @@ const course = {
           title: 'Что происходит, когда открываешь сайт',
           why: 'Когда «ничего не работает», первый вопрос: на каком шаге сломалось. DNS, сеть, сервер, HTML, CSS, JS — у каждого свои симптомы, и по симптому видно, куда смотреть.',
           learn: [
-            { title: 'MDN: Как работает веб', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works' },
-            { title: 'learn.javascript.ru: Введение', url: 'https://learn.javascript.ru/intro' },
+            { title: 'Как работает веб', about: 'Тот же путь от адреса до страницы, на схемах и с другими примерами.', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works', min: 10 },
           ],
           task: 'Открой любой сайт с инструментами разработчика (на компьютере F12, на iPhone — «Веб-инспектор» Safari или StackBlitz). Во вкладке Network выбери 5 запросов и для каждого запиши тип файла (HTML, CSS, JS, картинка) и время загрузки. Готово, когда в списке есть хотя бы три разных типа.',
         },
@@ -36,7 +35,7 @@ const course = {
           title: 'Адрес страницы: из чего состоит URL',
           why: 'Половина багов «не открывается» и «не та страница» — это кривой адрес: лишний слэш, забытый параметр, http вместо https. Адресная строка — первое, что стоит проверить.',
           learn: [
-            { title: 'MDN: Что такое URL', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL' },
+            { title: 'Правило одного источника', about: 'Что именно браузер запрещает сайтам с разных источников и как это разрешают через CORS.', url: 'https://developer.mozilla.org/ru/docs/Web/Security/Defenses/Same-origin_policy', min: 15 },
           ],
           task: 'Возьми адрес любой страницы с поиском (например, поиск на маркетплейсе) и разбери его на части: протокол, домен, путь, параметры, якорь. Поменяй один параметр руками и посмотри, что изменилось.',
           inApp: 'src/hooks/useHashRoute.js',
@@ -46,8 +45,7 @@ const course = {
           title: 'HTTP: запросы, методы и коды ответов',
           why: 'Когда «не грузится», в Network ты увидишь код ответа. 401, 404 и 500 — три разные проблемы с тремя разными решениями. Без этого остаётся только «ничего не работает».',
           learn: [
-            { title: 'MDN: Обзор HTTP', url: 'https://developer.mozilla.org/ru/docs/Web/HTTP/Overview' },
-            { title: 'MDN: Коды ответа HTTP', url: 'https://developer.mozilla.org/ru/docs/Web/HTTP/Status' },
+            { title: 'Обзор HTTP', about: 'Весь протокол на одной странице: соединения, cookie, кэш, версии HTTP.', url: 'https://developer.mozilla.org/ru/docs/Web/HTTP/Guides/Overview', min: 15 },
           ],
           task: 'Открой вкладку Network на любом сайте и найди запросы с разными методами (GET, POST) и разными кодами (200, 304, 404). Для каждого запиши: метод, код, что это значит.',
         },
@@ -56,8 +54,8 @@ const course = {
           title: 'Как браузер рисует страницу',
           why: 'Почему страница «прыгает» при загрузке, почему анимация дёргается, почему скрипт в <head> всё тормозит — ответы в том, как браузер строит DOM, считает раскладку и рисует. От этого зависят почти все советы по производительности.',
           learn: [
-            { title: 'MDN: Как браузер отображает страницу', url: 'https://developer.mozilla.org/ru/docs/Web/Performance/Guides/How_browsers_work' },
-            { title: 'web.dev: Critical rendering path (англ.)', url: 'https://web.dev/learn/performance/understanding-the-critical-path' },
+            { title: 'Как браузер отображает страницу', about: 'Тот же путь от HTML до пикселей подробнее: разбор, раскладка, слои.', url: 'https://developer.mozilla.org/ru/docs/Web/Performance/Guides/How_browsers_work', min: 20 },
+            { title: 'Critical rendering path', about: 'Какие файлы задерживают первый кадр и как это увидеть.', url: 'https://web.dev/learn/performance/understanding-the-critical-path', min: 15, en: true },
           ],
           task: 'Запиши загрузку любой страницы во вкладке Performance в DevTools. Найди на шкале четыре этапа: загрузку HTML, разбор, раскладку (Layout) и отрисовку (Paint). Готово, когда для каждого этапа записано, сколько миллисекунд он занял.',
         },
@@ -70,10 +68,7 @@ const course = {
           id: 'm0-tools',
           title: 'Рабочее место: редактор, браузер, DevTools',
           why: '«Посмотри в консоль», «проверь вкладку Network» — первые советы при любой поломке. Если не знаешь, где это, остаётся гадать.',
-          learn: [
-            { title: 'StackBlitz: редактор в браузере', url: 'https://stackblitz.com' },
-            { title: 'GitHub Codespaces', url: 'https://github.com/features/codespaces' },
-          ],
+          learn: [],
           task: 'Выбери, где будешь писать код: StackBlitz, Codespaces или компьютер. Создай там проект с одной страницей «Привет». Готово, когда страница открывается и в консоли выполняется 2 + 2.',
         },
         {
@@ -81,7 +76,7 @@ const course = {
           title: 'DevTools на практике: Elements, Console, Network',
           why: 'Поломку разбирают по данным: текст ошибки из консоли, код ответа из Network, стиль, который перебил твой, из Elements. DevTools собирает их за минуту.',
           learn: [
-            { title: 'Chrome DevTools (англ.)', url: 'https://developer.chrome.com/docs/devtools/overview' },
+            { title: 'Обзор Chrome DevTools', about: 'Все вкладки и что в каждой искать.', url: 'https://developer.chrome.com/docs/devtools/overview', min: 10, en: true },
           ],
           task: 'На этом приложении: найди в Elements карточку урока и поменяй ей цвет прямо в DevTools. В Console выполни document.title. В Network включи «Offline» и обнови страницу.',
         },
@@ -90,7 +85,7 @@ const course = {
           title: 'Терминал без страха',
           why: 'npm install, git status, cd — команды, которые ты будешь набирать каждый день. Важно понимать, что они делают, где выполняются и что значит красный текст.',
           learn: [
-            { title: 'MDN: Командная строка', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Getting_started/Environment_setup/Command_line' },
+            { title: 'Командная строка для начинающих', about: 'Основные команды, пути и связки команд — с упражнениями.', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Getting_started/Environment_setup/Command_line', min: 30, en: true },
           ],
           task: 'Открой терминал (в Codespaces или StackBlitz он есть). Выполни: pwd, ls, mkdir test, cd test, cd .., и объясни словами, что сделала каждая команда.',
         },
@@ -98,7 +93,9 @@ const course = {
           id: 'm0-claude',
           title: 'Как учиться, когда есть ИИ',
           why: 'ИИ пишет код быстрее тебя, но отвечаешь за код ты. Знания нужны, чтобы понять, проверить и починить то, что принёс ИИ. Четыре причины: проверка, точный вопрос, отладка, собеседование.',
-          learn: [],
+          learn: [
+            { title: 'Методы массивов', about: 'Полный список. Открой, когда встретишь незнакомый метод — в коде ИИ или у коллеги.', url: 'https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Array' },
+          ],
           task: 'Запиши свои правила работы с ИИ. Начни с этих: 15 минут сам, потом ИИ. Проси подсказку, а не решение. Принёс код — объясни его своими словами. Раз в курс задача полностью без ИИ.',
         },
       ],
@@ -111,7 +108,7 @@ const course = {
           title: 'npm и зависимости',
           why: 'Каждая зависимость — чужой код в твоём проекте. Поставить библиотеку — одна команда, а решать, нужна ли она, тебе.',
           learn: [
-            { title: 'npm Docs: About packages', url: 'https://docs.npmjs.com/about-packages-and-modules' },
+            { title: 'Пакеты и модули', about: 'Что считается пакетом и как npm их находит.', url: 'https://docs.npmjs.com/about-packages-and-modules', min: 5, en: true },
           ],
           task: 'Открой package.json этого приложения. Для каждой зависимости запиши одной фразой, зачем она тут, и раздели список на две части: нужно в браузере (dependencies) и нужно только при разработке (devDependencies).',
           inApp: 'package.json',
@@ -121,7 +118,7 @@ const course = {
           title: 'Vite и сборка',
           why: 'Сборщик превращает твои файлы в то, что быстро грузится. Когда сборка падает, нужно понимать, на каком шаге.',
           learn: [
-            { title: 'Vite: Getting Started', url: 'https://vite.dev/guide/' },
+            { title: 'Начало работы с Vite', about: 'Создать проект, запустить dev-сервер, понять структуру папок.', url: 'https://vite.dev/guide/', min: 10, en: true },
           ],
           task: 'Перенеси свою версию на чистом JS в проект Vite. Запусти npm run dev, потом npm run build. Готово, когда в папке dist лежат index.html и файлы с хэшем в имени, а npx vite preview показывает рабочий сайт.',
           inApp: 'vite.config.js',
@@ -131,7 +128,7 @@ const course = {
           title: 'Линтер и форматтер',
           why: 'Линтер ловит часть ошибок до запуска. Форматтер убирает споры о стиле.',
           learn: [
-            { title: 'Oxlint', url: 'https://oxc.rs/docs/guide/usage/linter' },
+            { title: 'Oxlint', about: 'Установка, правила и настройка конфига.', url: 'https://oxc.rs/docs/guide/usage/linter', min: 10, en: true },
           ],
           task: 'Запусти npm run lint и почини всё, что он нашёл. Для каждой ошибки запиши, чем она опасна.',
         },
@@ -140,7 +137,7 @@ const course = {
           title: 'Деплой на GitHub Pages',
           why: 'Проект, который нельзя открыть по ссылке, для работодателя не существует.',
           learn: [
-            { title: 'Vite: Deploying a Static Site', url: 'https://vite.dev/guide/static-deploy.html' },
+            { title: 'Деплой статического сайта', about: 'Готовый workflow для GitHub Pages и настройки других хостингов.', url: 'https://vite.dev/guide/static-deploy.html', min: 10, en: true },
           ],
           task: 'Настрой GitHub Actions, чтобы каждый push в main публиковал сайт на GitHub Pages. Готово, когда ты поменял текст на странице, запушил — и через пару минут увидел правку по ссылке на Pages.',
           inApp: '.github/workflows/deploy.yml',
@@ -150,7 +147,7 @@ const course = {
           title: 'Скорость: почему сайт тормозит',
           why: 'Библиотеку на 300 КБ легко добавить ради одной функции. Пользователь на мобильном интернете заплатит за это секундами. Ты должен уметь измерить и увидеть, что тяжёлое.',
           learn: [
-            { title: 'web.dev: Learn Performance (англ.)', url: 'https://web.dev/learn/performance' },
+            { title: 'Learn Performance', about: 'Курс целиком: загрузка, картинки, шрифты, JavaScript.', url: 'https://web.dev/learn/performance', en: true },
           ],
           task: 'Прогони это приложение через Lighthouse (вкладка в DevTools). Запиши оценку Performance и три главных совета. Найди в Network самый тяжёлый файл.',
         },
@@ -159,7 +156,7 @@ const course = {
           title: 'Безопасность: HTTPS, ключи и чужой ввод',
           why: 'Секретный ключ легко оставить прямо в коде, а текст пользователя — вывести через innerHTML. Всё, что попало во фронтенд, видит любой посетитель. Это ты обязан заметить на ревью.',
           learn: [
-            { title: 'MDN: Безопасность сайта', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security' },
+            { title: 'Безопасность сайта', about: 'Основные атаки на сайты и защита от них: XSS, CSRF, SQL-инъекции.', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Extensions/Server-side/First_steps/Website_security', min: 20 },
           ],
           task: 'Открой исходники этого приложения и найди firebase-config.js. Объясни, почему этот ключ можно хранить в открытом коде, а что тогда защищает данные (подсказка: firestore.rules).',
           inApp: 'firestore.rules',

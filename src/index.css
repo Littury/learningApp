@@ -2045,6 +2045,78 @@ li.parsons-line {
   gap: 12px;
 }
 
+.more-link,
+.further-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.more-link {
+  padding: 12px 14px;
+  border-radius: var(--radius-m);
+  background: var(--surface-2);
+  transition: transform 0.15s;
+}
+
+.more-link:active {
+  transform: scale(0.98);
+}
+
+.ext-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ext-title {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ext-about {
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.ext-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.further-list {
+  list-style: none;
+  margin: 0;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.further-list a {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.further-list li:first-child a {
+  border-top: none;
+}
+
+.further-list .link-arrow,
+.more-link .link-arrow {
+  color: var(--acc-text, var(--accent));
+  font-weight: 600;
+}
+
+:root[data-theme='dark'] .further-list .link-arrow,
+:root[data-theme='dark'] .more-link .link-arrow {
+  color: var(--acc-text-dark, var(--accent));
+}
+
 .article-title {
   font-size: 1.3rem;
   font-weight: 600;

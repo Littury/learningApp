@@ -31,6 +31,7 @@ export default {
 Из-за кэша изменения в DNS доходят до людей не одновременно. Переехал сайт на новый сервер — у кого-то кэш уже истёк и открывается новый адрес, а у кого-то ещё старый.
 
 > Если имя не удалось перевести в адрес, браузер пишет «Не удаётся найти сервер» или \`DNS_PROBE_FINISHED_NXDOMAIN\`. До сервера дело не дошло: он мог бы работать идеально — его просто не нашли.`,
+          more: [{ title: 'Что такое доменное имя', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name', min: 7 }],
         },
         {
           title: 'Соединение и запрос',
@@ -142,6 +143,7 @@ https://shop.ru:443/catalog/shoes?size=42&color=red#reviews
 - \`/catalog/shoes\` — **путь**: что именно нужно на этом сервере.
 - \`?size=42&color=red\` — **параметры** (query): уточнения в виде \`ключ=значение\`, разделённые \`&\`.
 - \`#reviews\` — **фрагмент** (хэш): куда прокрутить или что показать на уже загруженной странице.`,
+          more: [{ title: 'Что такое URL', url: 'https://developer.mozilla.org/ru/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL', min: 8 }],
         },
         {
           title: 'Что сервер видит, а что нет',
@@ -175,6 +177,7 @@ console.log(params.toString()) // q=C%23
 \`\`\`
 
 Собирать адрес склейкой строк без кодирования — частая причина багов «поиск находит не то».`,
+          more: [{ title: 'URLSearchParams', url: 'https://developer.mozilla.org/ru/docs/Web/API/URLSearchParams', min: 5 }],
         },
         {
           title: 'Источник (origin)',
@@ -289,6 +292,7 @@ Cache-Control: max-age=60
 - **5xx — сервер не справился.** \`500\` — ошибка в коде сервера, \`502\`, \`503\`, \`504\` — сервер перегружен или промежуточный сервер не дождался ответа.
 
 Из группы следует, что делать. С ответом 4xx повторять тот же запрос бессмысленно — он получит тот же ответ, сначала нужно что-то изменить. 5xx — проблема на той стороне. Иногда временная: \`503\` может пройти через минуту.`,
+          more: [{ title: 'Коды ответа HTTP', url: 'https://developer.mozilla.org/ru/docs/Web/HTTP/Reference/Status', min: 10 }],
         },
         {
           title: 'Заголовки, которые встречаются чаще всего',
@@ -307,6 +311,7 @@ Cache-Control: max-age=60
 - **Response** — что ответил сервер. При ошибке там часто лежит её текст.
 
 Порядок разбора: сначала код ответа. 4xx — смотри, что ты отправил. 5xx — смотри логи сервера или сообщи его владельцу.`,
+          more: [{ title: 'Вкладка Network', url: 'https://developer.chrome.com/docs/devtools/network', min: 10, en: true }],
         },
       ],
     },
@@ -394,6 +399,7 @@ Cache-Control: max-age=60
 - \`defer\` — скачивать параллельно с разбором, выполнить после разбора всего HTML, **в порядке подключения**;
 - \`async\` — скачивать параллельно, выполнить сразу, как только скачался, **в любом порядке**;
 - \`type="module"\` — по умолчанию ведёт себя как \`defer\`.`,
+          more: [{ title: '<script>: defer, async и module', url: 'https://developer.mozilla.org/ru/docs/Web/HTML/Reference/Elements/script', min: 10 }],
         },
         {
           title: 'Почему скрипт «не видит» элемент',

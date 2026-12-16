@@ -76,6 +76,53 @@ function readingMinutes(article) {
   return Math.max(1, Math.round(words / 180))
 }
 
+// Источник ссылки — по домену: «MDN», «web.dev»…
+const SOURCES = {
+  'developer.mozilla.org': 'MDN',
+  'learn.javascript.ru': 'learn.javascript.ru',
+  'developer.chrome.com': 'Chrome for Developers',
+  'web.dev': 'web.dev',
+  'doka.guide': 'Дока',
+  'react.dev': 'react.dev',
+  'docs.npmjs.com': 'npm Docs',
+  'vite.dev': 'Vite',
+  'oxc.rs': 'Oxc',
+  'prettier.io': 'Prettier',
+  'semver.org': 'semver.org',
+  'docs.github.com': 'GitHub Docs',
+  'github.com': 'GitHub',
+  'stackblitz.com': 'StackBlitz',
+  'code.visualstudio.com': 'VS Code',
+}
+
+function linkMeta(link) {
+  const host = new URL(link.url).hostname.replace(/^www\./, '')
+  const source = SOURCES[host] ?? host
+  return [source !== link.title && source, link.min && `≈${link.min} мин`, link.en && 'на англ.'].filter(Boolean).join(' · ')
+}
+
+function LinkText({ link }) {
+  return (
+    <span className="ext-text">
+      <span className="ext-title">{link.title}</span>
+      {link.about && <span className="ext-about">{link.about}</span>}
+      {linkMeta(link) && <span className="ext-meta">{linkMeta(link)}</span>}
+    </span>
+  )
+}
+
+// Ссылка внутри раздела статьи: подробнее ровно про то, о чём раздел.
+function MoreLink({ link }) {
+  return (
+    <a className="more-link" href={link.url} target="_blank" rel="noreferrer">
+      <LinkText link={link} />
+      <span className="link-arrow" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  )
+}
+
 function Article({ article }) {
   return (
     <>
@@ -85,6 +132,9 @@ function Article({ article }) {
             {s.title}
           </h2>
           <Md>{s.md}</Md>
+          {s.more?.map((link) => (
+            <MoreLink key={link.url} link={link} />
+          ))}
         </section>
       ))}
     </>
@@ -112,7 +162,29 @@ export function LessonPage({ id }) {
   const hasSteps = Boolean(lesson.steps?.length)
   const article = lesson.article
   const after = hasSteps || Boolean(article) // ссылки на материалы — в конце урока
-  const links = lesson.learn.length > 0 && (
+  const further = article && lesson.learn.length > 0 && (
+    <section className="stack-sm" aria-labelledby="further-title">
+      <div className="section-head">
+        <h2 id="further-title" className="section-title">
+          Дальше по теме
+        </h2>
+        <p className="muted">Необязательно. Если хочешь разобраться глубже — до вопросов или после</p>
+      </div>
+      <ul className="card further-list">
+        {lesson.learn.map((link) => (
+          <li key={link.url}>
+            <a href={link.url} target="_blank" rel="noreferrer">
+              <LinkText link={link} />
+              <span className="link-arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+  const links = !article && lesson.learn.length > 0 && (
     <section className="card stack-sm">
       <span className="tag">{after ? 'Почитать подробнее' : 'Что изучить'}</span>
       <ul className="link-list">
@@ -170,6 +242,8 @@ export function LessonPage({ id }) {
         {!after && links}
 
         {article && <Article article={article} />}
+
+        {further}
 
         {hasSteps && <LessonSteps lesson={lesson} />}
 
