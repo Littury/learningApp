@@ -75,7 +75,7 @@ function MenuContent({ onClose }) {
           <a href="#/">Главная</a>
         </li>
         <li>
-          <a href="#/program">Программа</a>
+          <a href="#/course">Курсы</a>
         </li>
         <li>
           <a href="#/review">
@@ -112,7 +112,7 @@ function NextLesson() {
 
   if (!next) {
     return (
-      <a className="menu-next" href="#/program">
+      <a className="menu-next" href="#/">
         <span className="menu-next-label">Программа пройдена</span>
         <span className="menu-next-title">Время оформлять кейс и идти на собеседования</span>
       </a>

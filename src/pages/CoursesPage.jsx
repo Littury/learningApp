@@ -7,7 +7,7 @@ import { CourseArt } from '../components/CourseArt.jsx'
 import { ProgressBar } from '../components/ProgressBar.jsx'
 import { TopBar } from '../components/TopBar.jsx'
 
-// Главная: вкладки курсов и уроки выбранного курса. Общий прогресс — в меню.
+// Курсы: вкладки-чипы и уроки выбранного курса. Сводка и общий прогресс — на главной.
 // id не задан — открываем курс, в котором следующий непройденный урок.
 export function CoursesPage({ id }) {
   const { state } = useProgress()
@@ -16,19 +16,11 @@ export function CoursesPage({ id }) {
 
   return (
     <main className="page">
-      <TopBar />
+      <TopBar backHref="#/" backLabel="Главная" />
       <h1 className="sr-only">Курсы</h1>
 
       <CourseTabs current={course.id} />
       <CoursePanel course={course} />
-
-      <footer className="footer-dark">
-        <p className="footer-title">Ещё</p>
-        <a href="#/review">Работа над ошибками</a>
-        <a href="#/data">Мои данные и резервная копия</a>
-        <a href="#/account">Аккаунт и синхронизация</a>
-        <p className="footer-note">Без входа прогресс хранится только на этом устройстве.</p>
-      </footer>
     </main>
   )
 }

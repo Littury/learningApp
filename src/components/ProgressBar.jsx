@@ -1,6 +1,6 @@
 import { percent } from '../lib/progress.js'
 
-export function ProgressBar({ done, total, label }) {
+export function ProgressBar({ done, total, label, hideText = false }) {
   const p = percent(done, total)
   return (
     <div className="progress">
@@ -14,9 +14,11 @@ export function ProgressBar({ done, total, label }) {
       >
         <div className="progress-fill" style={{ width: `${p}%` }} />
       </div>
-      <span className="progress-text">
-        {done}/{total}
-      </span>
+      {!hideText && (
+        <span className="progress-text">
+          {done}/{total}
+        </span>
+      )}
     </div>
   )
 }
