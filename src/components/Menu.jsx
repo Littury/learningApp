@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { allLessons, findCourse } from '../data/program.js'
+import { allLessons, findCourse, findExercise } from '../data/program.js'
 import { TASKS, plural } from '../lib/plural.js'
 import { useAccount } from '../hooks/useAccount.jsx'
 import { useProgress } from '../hooks/useProgress.jsx'
@@ -200,7 +200,8 @@ export function MenuButton() {
 function MenuContent({ onClose }) {
   const { state } = useProgress()
   const account = useAccount()
-  const mistakes = findMistakes(state).length
+  // Задачи, которых больше нет в курсе (урок переписан), не считаем.
+  const mistakes = findMistakes(state).filter((k) => findExercise(k)).length
 
   return (
     <nav className="drawer-body">

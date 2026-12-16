@@ -4,7 +4,7 @@ import { countSolved, isDone } from '../lib/progress.js'
 import { Exercise } from '../components/Exercise.jsx'
 import { LessonSteps } from '../components/LessonSteps.jsx'
 import { TopBar } from '../components/TopBar.jsx'
-import { Inline } from '../components/Md.jsx'
+import { Inline, Md } from '../components/Md.jsx'
 import { Footnote } from '../components/Term.jsx'
 import { findTerm } from '../data/glossary.js'
 import { NotFound } from './NotFound.jsx'
@@ -69,6 +69,28 @@ function LessonIntro({ lesson }) {
   )
 }
 
+// Урок-статья: тема целиком по разделам, потом вопросы по ней.
+// Время чтения — по 180 слов в минуту (средняя скорость чтения учебного текста).
+function readingMinutes(article) {
+  const words = article.sections.reduce((n, s) => n + s.md.split(/\s+/).length, 0)
+  return Math.max(1, Math.round(words / 180))
+}
+
+function Article({ article }) {
+  return (
+    <>
+      {article.sections.map((s, i) => (
+        <section key={s.title} className="card theory article-section" aria-labelledby={`article-${i}`}>
+          <h2 id={`article-${i}`} className="article-title">
+            {s.title}
+          </h2>
+          <Md>{s.md}</Md>
+        </section>
+      ))}
+    </>
+  )
+}
+
 // Иерархия экрана: заголовок → зачем (тёмная карточка, главный тезис) →
 // материалы и задание (компактно) → практика (основная работа) → отметка.
 export function LessonPage({ id }) {
@@ -88,9 +110,11 @@ export function LessonPage({ id }) {
   const solved = countSolved(keys, state)
   const practiceKeys = keys.slice(keys.length - lesson.practice.length)
   const hasSteps = Boolean(lesson.steps?.length)
+  const article = lesson.article
+  const after = hasSteps || Boolean(article) // ссылки на материалы — в конце урока
   const links = lesson.learn.length > 0 && (
     <section className="card stack-sm">
-      <span className="tag">{hasSteps ? 'Почитать подробнее' : 'Что изучить'}</span>
+      <span className="tag">{after ? 'Почитать подробнее' : 'Что изучить'}</span>
       <ul className="link-list">
         {lesson.learn.map((link) => (
           <li key={link.url}>
@@ -135,12 +159,17 @@ export function LessonPage({ id }) {
           <LessonIntro lesson={lesson} />
         ) : (
           <section className="hero-card hero-card-compact is-course">
-            <span className="tag tag-dark">Зачем</span>
+            <span className="tags">
+              <span className="tag tag-dark">Зачем</span>
+              {article && <span className="tag">{readingMinutes(article)} мин чтения</span>}
+            </span>
             <p className="hero-text">{lesson.why}</p>
           </section>
         )}
 
-        {!hasSteps && links}
+        {!after && links}
+
+        {article && <Article article={article} />}
 
         {hasSteps && <LessonSteps lesson={lesson} />}
 
@@ -148,9 +177,13 @@ export function LessonPage({ id }) {
           <section className="stack" aria-labelledby="practice-title">
             <div className="section-head">
               <h2 id="practice-title" className="section-title">
-                {hasSteps ? 'Закрепление' : 'Практика'}
+                {hasSteps ? 'Закрепление' : article ? 'Проверь себя' : 'Практика'}
               </h2>
-              <p className="muted">Сначала ответь сам, потом смотри разбор</p>
+              <p className="muted">
+                {article
+                  ? 'Ответов нет в тексте дословно: их нужно вывести из того, как всё устроено'
+                  : 'Сначала ответь сам, потом смотри разбор'}
+              </p>
             </div>
             {lesson.practice.map((ex, i) => (
               <Exercise key={practiceKeys[i]} exKey={practiceKeys[i]} exercise={ex} number={i + 1} />
@@ -168,7 +201,7 @@ export function LessonPage({ id }) {
           )}
         </section>
 
-        {hasSteps && links}
+        {after && links}
 
         <button
           type="button"
