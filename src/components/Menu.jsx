@@ -28,11 +28,15 @@ function buttonClip(dialog, button) {
   return `inset(${px(b.top - d.top)} ${px(d.right - b.right)} ${px(d.bottom - b.bottom)} ${px(b.left - d.left)} round ${px(b.height / 2)})`
 }
 
-// Полоски бургера стоят в 7px друг от друга, у крестика — перекрещены в центре.
-const LINES = [
-  ['translateY(-3.5px) rotate(0deg)', 'translateY(0px) rotate(45deg)'],
-  ['translateY(3.5px) rotate(0deg)', 'translateY(0px) rotate(-45deg)'],
+// Бургер → крестик: полоски (в 7px друг от друга) сначала сходятся в одну линию,
+// потом расходятся крестом. Если сдвигать и вращать одновременно, посередине
+// получается «>».
+const lines = (y, deg) => [
+  { transform: `translateY(${y}px) rotate(0deg)` },
+  { transform: 'translateY(0px) rotate(0deg)', offset: 0.4 },
+  { transform: `translateY(0px) rotate(${deg}deg)` },
 ]
+const LINES = [lines(-3.5, 45), lines(3.5, -45)]
 
 function parts(dialog) {
   const lines = [...dialog.querySelectorAll('.drawer-close span')]
@@ -57,7 +61,7 @@ function animateOpen(dialog, button) {
   const { lines, content } = parts(dialog)
   dialog.animate({ clipPath: [buttonClip(dialog, button), FULL] }, { duration: 440, easing: EASE_OUT })
   lines.forEach((line, i) =>
-    line.animate({ transform: LINES[i] }, { duration: 320, easing: 'cubic-bezier(0.3, 1.25, 0.5, 1)' }),
+    line.animate(LINES[i], { duration: 360, easing: 'ease-in-out' }),
   )
   content.forEach((el) =>
     el.animate({ opacity: [0, 1] }, { duration: 260, delay: 110, easing: 'ease-out', fill: 'backwards' }),
@@ -73,7 +77,10 @@ async function animateClose(dialog, button) {
   const { lines, content } = parts(dialog)
   content.forEach((el) => el.animate({ opacity: [1, 0] }, { duration: 140, easing: 'ease-in', fill: 'forwards' }))
   lines.forEach((line, i) =>
-    line.animate({ transform: [...LINES[i]].reverse() }, { duration: 260, easing: 'ease-in-out', fill: 'forwards' }),
+    line.animate(
+      LINES[i].map((k) => ({ ...k, offset: k.offset === undefined ? undefined : 1 - k.offset })).reverse(),
+      { duration: 280, easing: 'ease-in-out', fill: 'forwards' },
+    ),
   )
   backdrop(dialog, [1, 0], { duration: 300, easing: 'ease-in', fill: 'forwards' })
   await dialog.animate(
