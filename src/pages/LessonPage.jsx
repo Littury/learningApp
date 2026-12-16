@@ -8,6 +8,7 @@ import { Inline } from '../components/Md.jsx'
 import { Footnote } from '../components/Term.jsx'
 import { findTerm } from '../data/glossary.js'
 import { NotFound } from './NotFound.jsx'
+import { accentStyle } from '../lib/accent.js'
 
 // Вводная урока нового формата (как в Доке и The Odin Project):
 // определение темы → зачем → сноска-аналогия с границами → цели урока.
@@ -16,7 +17,7 @@ function LessonIntro({ lesson }) {
   const analogy = term && findTerm(term)?.analogy
   return (
     <>
-      <section className="hero-card hero-card-compact">
+      <section className="hero-card hero-card-compact is-course">
         <span className="tag tag-dark">Кратко</span>
         <p className="hero-text">
           <Inline>{short}</Inline>
@@ -89,9 +90,9 @@ export function LessonPage({ id }) {
         </span>
       </TopBar>
 
-      <article className="stack">
+      <article className="stack" style={accentStyle(course.color)}>
         <header className="page-head">
-          <p className="eyebrow" style={{ '--acc': course.color }}>
+          <p className="eyebrow">
             <span className="chip-dot" aria-hidden="true" />
             {course.title} · {section.title}
           </p>
@@ -109,7 +110,7 @@ export function LessonPage({ id }) {
         {lesson.theory ? (
           <LessonIntro lesson={lesson} />
         ) : (
-          <section className="hero-card hero-card-compact">
+          <section className="hero-card hero-card-compact is-course">
             <span className="tag tag-dark">Зачем</span>
             <p className="hero-text">{lesson.why}</p>
           </section>

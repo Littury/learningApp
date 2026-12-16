@@ -6,6 +6,7 @@ import { countDone, countSolved, findNextLesson, isDone } from '../lib/progress.
 import { CourseArt } from '../components/CourseArt.jsx'
 import { ProgressBar } from '../components/ProgressBar.jsx'
 import { TopBar } from '../components/TopBar.jsx'
+import { accentStyle } from '../lib/accent.js'
 
 // Курсы: вкладки-чипы и уроки выбранного курса. Сводка и общий прогресс — на главной.
 // id не задан — открываем курс, в котором следующий непройденный урок.
@@ -78,7 +79,7 @@ function CourseTabs({ current }) {
         {pill && (
           <span
             className={`chip-pill${pill.animate ? ' is-animated' : ''}`}
-            style={{ transform: `translateX(${pill.left}px)`, width: pill.width }}
+            style={{ ...accentStyle(courses.find((c) => c.id === current)?.color), transform: `translateX(${pill.left}px)`, width: pill.width }}
             aria-hidden="true"
           />
         )}
@@ -91,7 +92,7 @@ function CourseTabs({ current }) {
               ref={isActive ? active : null}
               href={`#/course/${c.id}`}
               className={`chip${isActive ? ' is-active' : ''}`}
-              style={{ '--acc': c.color }}
+              style={accentStyle(c.color)}
               aria-current={isActive ? 'page' : undefined}
               onClick={(e) => {
                 e.preventDefault()
@@ -123,7 +124,7 @@ function CoursePanel({ course }) {
 
   return (
     <>
-      <section className="course-card" style={{ '--acc': course.color }}>
+      <section className="course-card" style={accentStyle(course.color)}>
         <CourseArt scene={course.scene} color={course.color} className="course-art" />
         <div className="course-card-body">
           <span className="tags">

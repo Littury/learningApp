@@ -297,6 +297,20 @@ a.card:active,
   gap: 18px;
 }
 
+/* Карточка внутри курса: фон в тон иллюстрации, как у .course-card. */
+.hero-card.is-course {
+  --hero-bg: color-mix(in oklab, var(--acc) 14%, var(--surface));
+  --hero-ink: var(--ink);
+  --hero-muted: var(--muted);
+  --hero-track: color-mix(in oklab, var(--ink) 12%, transparent);
+  --hero-tag: var(--surface);
+}
+
+:root[data-theme='dark'] .hero-card.is-course {
+  --hero-bg: color-mix(in oklab, var(--acc) 22%, var(--surface));
+  --hero-tag: color-mix(in oklab, var(--acc) 34%, var(--surface));
+}
+
 .hero-card-compact {
   padding: var(--pad);
   gap: 12px;
@@ -429,8 +443,8 @@ a.card:active,
 
 /* Контрастная плашка на обычной карточке: инверсия темы. */
 .tag.tag-dark {
-  background: var(--strong);
-  color: var(--strong-ink);
+  background: var(--acc-fill, var(--strong));
+  color: var(--acc-ink, var(--strong-ink));
 }
 
 .tag.tag-pink {
@@ -461,7 +475,8 @@ a.card:active,
 
 .progress-fill {
   height: 100%;
-  background: var(--accent);
+  /* Внутри курса — цвет курса (--acc-bar задаёт accentStyle), иначе общий синий. */
+  background: var(--acc-bar, var(--accent));
   border-radius: 999px;
   transition: width 0.3s ease;
 }
@@ -1529,8 +1544,14 @@ li.parsons-line {
 }
 
 .chip.is-active {
-  background: var(--strong);
-  color: var(--strong-ink);
+  background: var(--acc-fill, var(--strong));
+  color: var(--acc-ink, var(--strong-ink));
+}
+
+/* Плашка активного чипа уже цвета курса: точку красим цветом текста. */
+.chip.is-active .chip-dot:not(.is-complete) {
+  background: currentColor;
+  box-shadow: none;
 }
 
 /* Вкладки курсов: подложка чипа — ::before, над ней плывёт плашка активного,
@@ -1571,7 +1592,7 @@ li.parsons-line {
   left: 0;
   height: 40px;
   border-radius: 999px;
-  background: var(--strong);
+  background: var(--acc-fill, var(--strong));
   z-index: 1;
   pointer-events: none;
 }
@@ -1579,7 +1600,8 @@ li.parsons-line {
 .chip-pill.is-animated {
   transition:
     transform 0.38s cubic-bezier(0.3, 1.25, 0.5, 1),
-    width 0.38s cubic-bezier(0.3, 1.25, 0.5, 1);
+    width 0.38s cubic-bezier(0.3, 1.25, 0.5, 1),
+    background-color 0.38s ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1646,9 +1668,6 @@ li.parsons-line {
   background: color-mix(in oklab, var(--ink) 12%, transparent);
 }
 
-.course-card .progress-fill {
-  background: var(--strong);
-}
 
 .course-card .progress-text {
   color: var(--ink);
@@ -1867,8 +1886,8 @@ li.parsons-line {
   flex: 0 0 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--strong);
-  color: var(--strong-ink);
+  background: var(--acc-fill, var(--strong));
+  color: var(--acc-ink, var(--strong-ink));
   display: grid;
   place-items: center;
   font-weight: 700;
