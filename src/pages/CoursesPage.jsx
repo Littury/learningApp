@@ -125,7 +125,7 @@ function CoursePanel({ course }) {
   return (
     // display: contents — обёртка только раздаёт цвет курса списку уроков, в раскладке её нет.
     <div className="course-scope" style={accentStyle(course.color)}>
-      <section className="course-card" style={accentStyle(course.color)}>
+      <section className={`course-card${done > 0 ? ' is-started' : ''}`} style={accentStyle(course.color)}>
         <CourseArt scene={course.scene} color={course.color} className="course-art" />
         <div className="course-card-body">
           <span className="tags">

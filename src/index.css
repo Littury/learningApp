@@ -309,7 +309,9 @@ a.card:active,
 
 :root[data-theme='dark'] .hero-card.is-course {
   --hero-bg: color-mix(in oklab, var(--acc) 22%, var(--surface));
+  --hero-bg: oklch(from var(--acc) 0.3 calc(c * 0.25) h);
   --hero-tag: color-mix(in oklab, var(--acc) 34%, var(--surface));
+  --hero-tag: oklch(from var(--acc) 0.4 calc(c * 0.3) h);
   --hero-muted: color-mix(in oklab, var(--muted) 55%, var(--ink));
 }
 
@@ -629,6 +631,18 @@ a.card:active,
 
 .btn-ghost:hover {
   background: var(--line);
+}
+
+/* Второстепенное действие рядом с кнопкой: текст без подложки. */
+.btn-text {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.btn-text:hover {
+  background: transparent;
+  color: var(--ink);
 }
 
 .btn-done {
@@ -1550,7 +1564,7 @@ li.parsons-line {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px 0 12px;
   border-radius: 999px;
   background: var(--surface);
@@ -1659,6 +1673,11 @@ li.parsons-line {
   padding: 12px 8px 0;
 }
 
+/* Курс начат: главное — прогресс и «Продолжить», иллюстрацию уменьшаем. */
+.course-card.is-started .course-art {
+  max-height: 170px;
+}
+
 .course-card-body {
   display: flex;
   flex-direction: column;
@@ -1698,7 +1717,9 @@ li.parsons-line {
     align-items: center;
   }
 
-  .course-art {
+  .course-art,
+  .course-card.is-started .course-art {
+    max-height: 260px;
     flex: 0 0 46%;
     padding: 16px 0 16px 12px;
   }
@@ -1844,11 +1865,16 @@ li.parsons-line {
   --base-t: #2a3760;
   --base-l: color-mix(in oklab, var(--acc) 35%, #1d2a4d);
   --base-r: color-mix(in oklab, var(--acc) 22%, #131d3a);
+  --base-l: oklch(from var(--acc) 0.4 calc(c * 0.35) h);
+  --base-r: oklch(from var(--acc) 0.33 calc(c * 0.3) h);
 }
 
-/* Тёмный курс на тёмном фоне: акцент делаем светлее, чтобы сценка читалась. */
+/* Тёмный фон в тон курса. Смешивание с тёмно-синим даёт жёлтому и оранжевому
+   грязно-коричневый, поэтому берём оттенок курса с фиксированной яркостью (oklch).
+   Строка с color-mix — запасной вариант для браузеров без relative color. */
 [data-theme='dark'] .course-card {
   background: color-mix(in oklab, var(--acc) 22%, var(--surface));
+  background: oklch(from var(--acc) 0.3 calc(c * 0.25) h);
 }
 
 .art polygon {
@@ -1914,8 +1940,8 @@ li.parsons-line {
 }
 
 .stage-num {
-  flex: 0 0 36px;
-  height: 36px;
+  flex: 0 0 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--acc-fill, var(--strong));
   color: var(--acc-ink, var(--strong-ink));
@@ -1931,8 +1957,9 @@ li.parsons-line {
 }
 
 .stage-title {
-  font-size: 1.3rem;
-  letter-spacing: -0.03em;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   line-height: 1.1;
 }
 
@@ -3028,4 +3055,67 @@ body::before {
 }
 @keyframes nav-from-under-left {
   from { transform: translateX(-25%); opacity: 0.7; }
+}
+
+/* Раскрывающиеся строки вводной урока (сноска, цели). */
+.disclosure-list {
+  padding: 4px var(--pad);
+}
+
+.disclosure + .disclosure {
+  border-top: 1px solid var(--line);
+}
+
+.disclosure summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: center;
+  min-height: 48px;
+  padding: 12px 0;
+  cursor: pointer;
+}
+
+.disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure summary::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.2s ease;
+}
+
+.disclosure[open] summary::after {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+
+.disclosure-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.disclosure-peek {
+  grid-column: 1;
+  line-height: 1.4;
+}
+
+/* Раскрыто: превью уже не нужно — весь текст ниже. */
+.disclosure[open] .disclosure-peek {
+  display: none;
+}
+
+.disclosure > :not(summary) {
+  margin-bottom: 14px;
 }

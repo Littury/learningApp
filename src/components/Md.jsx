@@ -6,6 +6,7 @@
 //   [[текст|id]] — термин из словаря (src/data/glossary.js), открывается сноской
 
 import { Term } from './Term.jsx'
+import { Code } from './Code.jsx'
 
 function inline(text, keyBase = '') {
   const parts = []
@@ -83,7 +84,7 @@ export function Md({ children, className = '' }) {
   return (
     <div className={`md ${className}`}>
       {blocks.map((b, i) => {
-        if (b.type === 'code') return <pre key={i} className="code">{b.text}</pre>
+        if (b.type === 'code') return <Code key={i} code={b.text} />
         if (b.type === 'h') return <h3 key={i}>{inline(b.text, i)}</h3>
         if (b.type === 'note') return <aside key={i} className="note">{inline(b.text, i)}</aside>
         if (b.type === 'ul' || b.type === 'ol') {

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Inline } from './Md.jsx'
+import { Tokens } from './Code.jsx'
+import { useHighlight } from '../hooks/useHighlight.js'
 
 // Пошаговое выполнение: что делает машина на каждой строке и что лежит в памяти.
 // Это «модель исполнения» (notional machine, du Boulay; Sorva): ученик видит,
@@ -10,6 +12,7 @@ export function Walkthrough({ code, steps, title = 'Как это работае
   const step = steps[i]
   const prev = steps[i - 1]
   const lines = code.split('\n')
+  const tokens = useHighlight(code)
   const names = Object.keys(step.state ?? {})
   const output = steps
     .slice(0, i + 1)
@@ -31,7 +34,7 @@ export function Walkthrough({ code, steps, title = 'Как это работае
             <span className="walk-num" aria-hidden="true">
               {n + 1}
             </span>
-            <span className="walk-text">{l || ' '}</span>
+            <span className="walk-text">{tokens?.[n]?.length ? <Tokens line={tokens[n]} /> : l || ' '}</span>
           </span>
         ))}
       </pre>
