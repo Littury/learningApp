@@ -633,6 +633,18 @@ a.card:active,
   background: var(--line);
 }
 
+/* Второстепенное действие рядом с кнопкой: текст без подложки. */
+.btn-text {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.btn-text:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
 .btn-done {
   background: var(--green-fill);
 }
@@ -1552,7 +1564,7 @@ li.parsons-line {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 16px 0 12px;
   border-radius: 999px;
   background: var(--surface);
@@ -1661,6 +1673,11 @@ li.parsons-line {
   padding: 12px 8px 0;
 }
 
+/* Курс начат: главное — прогресс и «Продолжить», иллюстрацию уменьшаем. */
+.course-card.is-started .course-art {
+  max-height: 170px;
+}
+
 .course-card-body {
   display: flex;
   flex-direction: column;
@@ -1700,7 +1717,9 @@ li.parsons-line {
     align-items: center;
   }
 
-  .course-art {
+  .course-art,
+  .course-card.is-started .course-art {
+    max-height: 260px;
     flex: 0 0 46%;
     padding: 16px 0 16px 12px;
   }
@@ -1921,8 +1940,8 @@ li.parsons-line {
 }
 
 .stage-num {
-  flex: 0 0 36px;
-  height: 36px;
+  flex: 0 0 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--acc-fill, var(--strong));
   color: var(--acc-ink, var(--strong-ink));
@@ -1938,8 +1957,9 @@ li.parsons-line {
 }
 
 .stage-title {
-  font-size: 1.3rem;
-  letter-spacing: -0.03em;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   line-height: 1.1;
 }
 

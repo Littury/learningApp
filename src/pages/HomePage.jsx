@@ -15,6 +15,7 @@ const DAYS = ['день', 'дня', 'дней']
 const DONE_LESSONS = ['урок пройден', 'урока пройдено', 'уроков пройдено']
 const NUDGE_KEY = 'learn-frontend:sync-nudge-hidden'
 const termIds = Object.keys(glossary)
+const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 
 // Главная: куда продолжать, что повторить, общий прогресс и курсы.
 // При первом открытии вместо сводки — короткий рассказ, что это и как устроено.
@@ -114,7 +115,7 @@ function Summary() {
         <a className="card home-review" href="#/review">
           <span className="home-review-count">{mistakes}</span>
           <span className="home-review-text">
-            <strong>{plural(mistakes, TASKS, false)} на повторение</strong>
+            <strong>{capitalize(plural(mistakes, TASKS, false))} на повторение</strong>
             <span>Не получилось с первой попытки</span>
           </span>
           <span className="menu-next-arrow" aria-hidden="true">
@@ -133,7 +134,7 @@ function Summary() {
             <a className="btn btn-small" href="#/account">
               Войти
             </a>
-            <button type="button" className="btn btn-small btn-ghost" onClick={hideNudge}>
+            <button type="button" className="btn btn-small btn-text" onClick={hideNudge}>
               Не сейчас
             </button>
           </div>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Inline } from './Md.jsx'
-import { Tokens, useHighlight } from './Code.jsx'
+import { Tokens } from './Code.jsx'
+import { useHighlight } from '../hooks/useHighlight.js'
 
 // Пошаговое выполнение: что делает машина на каждой строке и что лежит в памяти.
 // Это «модель исполнения» (notional machine, du Boulay; Sorva): ученик видит,
