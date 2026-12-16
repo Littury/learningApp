@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: theory-for-arrays
+expected_outcome: |
+  В js.theory-1.js появилась запись с short, term и goals; термины добавлены в glossary.js с def и аналогией с breaks; npm run check проходит.

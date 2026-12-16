@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: css-lesson-rewrite
+expected_outcome: |
+  Урок получает Кратко/цели/шаги predict→challenge; нет упоминаний ИИ; аналогия с границей; задачи разных типов; npm run check зелёный.
