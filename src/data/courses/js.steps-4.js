@@ -93,7 +93,7 @@ JS в браузере выполняет одну задачу за раз. К�
 
 \`setTimeout\` и \`setInterval\` возвращают id. \`clearTimeout(id)\` / \`clearInterval(id)\` отменяют их. Таймер, который никто не остановил, работает вечно, даже если экран уже закрыли.
 
-> В React каждый setInterval в useEffect должен иметь clearInterval в функции очистки. Если ИИ забыл её, таймеры будут множиться при каждом заходе на экран.`,
+> В React каждый setInterval в useEffect должен иметь clearInterval в функции очистки. Если её забыть, таймеры будут множиться при каждом заходе на экран.`,
     },
     {
       stage: 'modify',
@@ -114,7 +114,7 @@ countdown(3, (i) => console.log(i), () => console.log('Старт!'))`,
         { name: 'через ~110 мс прошло два тика', code: "const log = []; countdown(3, (i) => log.push(i), () => log.push('go')); await new Promise((r) => setTimeout(r, 120)); eq(log, [3, 2])" },
         { name: 'через ~250 мс: 3, 2, 1, go', code: "const log = []; countdown(3, (i) => log.push(i), () => log.push('go')); await new Promise((r) => setTimeout(r, 270)); eq(log, [3, 2, 1, 'go'])" },
       ],
-      hint: 'Подойдёт setInterval с шагом 50: внутри вызывай onTick(n) и уменьшай n. Когда n дошло до 0 — clearInterval и onDone(). Первый тик тогда будет через 50 мс.',
+      hint: "Какой таймер повторяет действие с шагом? Что сделать на каждом тике, а что — когда счёт дошёл до нуля?",
       solution: `function countdown(n, onTick, onDone) {
   const id = setInterval(() => {
     onTick(n)
@@ -147,7 +147,7 @@ search('js ')`,
         { name: 'до истечения срока fn не вызвана', code: 'let calls = 0; const f = debounce(() => calls++, 80); f(); await new Promise((r) => setTimeout(r, 30)); eq(calls, 0)' },
         { name: 'пауза между сериями → два вызова', code: 'let calls = 0; const f = debounce(() => calls++, 40); f(); await new Promise((r) => setTimeout(r, 70)); f(); await new Promise((r) => setTimeout(r, 70)); eq(calls, 2)' },
       ],
-      hint: 'Храни id таймера в замыкании: `let timer`. При каждом вызове — `clearTimeout(timer)` и новый `timer = setTimeout(() => fn(...args), ms)`.',
+      hint: "Что нужно помнить между вызовами, чтобы отменить предыдущий отложенный запуск? Где хранить это значение?",
       solution: `function debounce(fn, ms) {
   let timer
   return (...args) => {
@@ -177,7 +177,7 @@ startTimer(3, (s) => console.log(s), () => console.log('Время вышло'))
         { name: 'тики 2, 1, 0 и больше ничего', code: 'const ticks = []; startTimer(3, (s) => ticks.push(s), () => {}); await new Promise((r) => setTimeout(r, 250)); eq(ticks, [2, 1, 0])' },
         { name: 'onEnd вызван ровно один раз', code: 'let ends = 0; startTimer(2, () => {}, () => ends++); await new Promise((r) => setTimeout(r, 200)); eq(ends, 1)' },
       ],
-      hint: 'setInterval возвращает id. Сохрани его и вызови `clearInterval(id)`, когда дошли до нуля.',
+      hint: "Что возвращает setInterval и что нужно сделать с этим значением, когда счёт дошёл до нуля?",
       solution: `function startTimer(seconds, onTick, onEnd) {
   let left = seconds
   const id = setInterval(() => {
@@ -280,7 +280,7 @@ async function load() {
 2. \`forEach(async ...)\` не ждёт колбэки. Нужен \`for...of\` или \`Promise.all(list.map(...))\`.
 3. Нет try/catch — ошибка превращается в «Uncaught (in promise)», а экран застревает в загрузке.
 
-> Увидел в ответе ИИ async-функцию — проверь каждое место, где её вызывают: стоит ли там await, и что будет при ошибке.`,
+> Увидел async-функцию — проверь каждое место, где её вызывают: стоит ли там await, и что будет при ошибке.`,
     },
     {
       stage: 'modify',
@@ -303,7 +303,7 @@ console.log(await loadScreen(), Date.now() - start, 'мс')`,
         { name: 'результат прежний', code: "eq(await loadScreen(), { name: 'Аня', count: 2 })" },
         { name: 'быстрее 160 мс', code: "const t = Date.now(); await loadScreen(); const ms = Date.now() - t; ok(ms < 160, 'заняло ' + ms + ' мс')" },
       ],
-      hint: 'Запусти оба промиса сразу и дождись вместе: `const [user, lessons] = await Promise.all([loadUser(), loadLessons()])`.',
+      hint: "Сейчас запросы идут по очереди. Как запустить оба сразу и дождаться обоих одним await?",
       solution: `async function loadScreen() {
   const [user, lessons] = await Promise.all([loadUser(), loadLessons()])
   return { name: user.name, count: lessons.length }
@@ -334,7 +334,7 @@ console.log(await retry(flaky, 5), 'с попытки', attempt)`,
         { name: 'не больше times попыток', code: "let n = 0; try { await retry(async () => { n++; throw new Error('x') }, 4) } catch {} eq(n, 4)" },
         { name: 'наружу уходит последняя ошибка', code: "let n = 0; let err; try { await retry(async () => { n++; throw new Error('ошибка ' + n) }, 2) } catch (e) { err = e } eq(err && err.message, 'ошибка 2')" },
       ],
-      hint: 'Цикл `for (let i = 1; i <= times; i++)`, внутри try: `return await fn()`. В catch запоминай ошибку. После цикла — `throw lastError`. Без await внутри try ошибка промиса не попадёт в catch.',
+      hint: "Сколько раз пробовать и что делать после каждой неудачи? Поймает ли catch ошибку промиса, если внутри try нет await?",
       solution: `async function retry(fn, times) {
   let lastError
   for (let i = 1; i <= times; i++) {
@@ -368,7 +368,7 @@ console.log(await greet(2))`,
         { name: "greet(1) → 'Привет, Аня'", code: "eq(await greet(1), 'Привет, Аня')" },
         { name: "greet(2) → 'Привет, гость'", code: "eq(await greet(2), 'Привет, гость')" },
       ],
-      hint: 'getUser — async, значит возвращает промис. Промис — объект, он truthy, поэтому проверка на null его пропускает, а у промиса нет поля name. Дождись результата через await.',
+      hint: "Что возвращает async-функция, если её вызвать без await? Это значение truthy или falsy и есть ли у него поле name?",
       solution: `async function greet(id) {
   const user = await getUser(id)
   if (!user) return 'Привет, гость'
@@ -380,7 +380,7 @@ console.log(await greet(2))`,
       type: 'review',
       id: 'r-async',
       hard: true,
-      q: 'ИИ написал загрузку профилей по кнопке. Найди строки с багами.',
+      q: 'Код загружает профили по кнопке. Найди строки с багами.',
       code: `async function loadProfile(id) {
   const res = await fetch('/api/users/' + id)
   const user = res.json()
@@ -477,7 +477,7 @@ const lessons = await res.json()            // 2. прочитать и разо
 
 Пользователь быстро печатает «j», «js». Запрос «j» может ответить **позже**, чем «js», и затереть свежий результат. Решение: помнить, какой запрос последний, и игнорировать устаревшие ответы (или отменять их через AbortController).
 
-> Попроси ИИ показать все три состояния экрана, а не только «успех». Это главное отличие учебного кода от рабочего.`,
+> Проверяй, что экран показывает все три состояния, а не только «успех». Это главное отличие учебного кода от рабочего.`,
     },
     {
       stage: 'modify',
@@ -497,7 +497,7 @@ console.log(await loadJSON('/api/nope'))`,
         { name: "404 → Error('HTTP 404')", code: "let err; try { await loadJSON('/api/nope') } catch (e) { err = e } ok(err instanceof Error, 'ошибка не брошена'); eq(err.message, 'HTTP 404')" },
         { name: "500 → Error('HTTP 500')", code: "let err; try { await loadJSON('/api/broken') } catch (e) { err = e } eq(err && err.message, 'HTTP 500')" },
       ],
-      hint: "Между fetch и json: `if (!res.ok) throw new Error('HTTP ' + res.status)`.",
+      hint: "Считает ли fetch ответ 404 ошибкой? Что нужно проверить между fetch и json?",
       solution: `async function loadJSON(url) {
   const res = await fetch(url)
   if (!res.ok) throw new Error('HTTP ' + res.status)
@@ -524,7 +524,7 @@ await loadWithState('/api/offline', (s) => console.log(s))`,
         { name: '404: loading → error HTTP 404', code: "const states = []; await loadWithState('/api/nope', (s) => states.push(s)); eq(states, [{ status: 'loading' }, { status: 'error', message: 'HTTP 404' }])" },
         { name: 'нет сети: loading → error', code: "const states = []; await loadWithState('/api/offline', (s) => states.push(s)); eq(states, [{ status: 'loading' }, { status: 'error', message: 'Failed to fetch' }])" },
       ],
-      hint: "setState loading — до первого await. Дальше try: fetch, проверка res.ok (бросай Error), json, setState success. catch (e): setState error с e.message.",
+      hint: "В каком состоянии экран до первого await? Что должно произойти при успехе, а что — в catch?",
       solution: `async function loadWithState(url, setState) {
   setState({ status: 'loading' })
   try {
@@ -560,7 +560,7 @@ search('цикл')`,
         { name: 'одиночный запрос показывается', code: "search('пер'); await new Promise((r) => setTimeout(r, 120)); eq(shown.query, 'пер')" },
         { name: 'три запроса подряд → последний', code: "search('ф'); search('фу'); search('функ'); await new Promise((r) => setTimeout(r, 250)); eq(shown.query, 'функ')" },
       ],
-      hint: 'Заведи счётчик запросов снаружи функции. В начале search запомни свой номер: `const id = ++lastId`. После ответа, если `id !== lastId`, значит пришёл устаревший ответ — ничего не делай.',
+      hint: "Ответы приходят не в том порядке, в котором ушли запросы. Как понять, что пришедший ответ — от последнего запроса, а не от устаревшего?",
       solution: `let shown = null
 let lastId = 0
 
@@ -576,7 +576,7 @@ async function search(q) {
       stage: 'challenge',
       type: 'review',
       id: 'r-fetch',
-      q: 'ИИ написал загрузку уроков для экрана. Найди строки, из-за которых экран сломается при ошибке.',
+      q: 'Код загружает уроки для экрана. Найди строки, из-за которых экран сломается при ошибке.',
       code: `async function loadLessons() {
   setLoading(true)
   const res = await fetch('/api/lessons')

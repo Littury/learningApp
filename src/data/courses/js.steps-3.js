@@ -88,7 +88,7 @@ console.log(card.children.length)
 
 Если селектор ничего не нашёл, querySelector вернёт null, и следующая строка упадёт: «Cannot set properties of null». Проверь селектор: точка для класса, решётка для id, тег без символов.
 
-> ИИ часто собирает разметку через \`innerHTML += '<li>' + title + '</li>'\`. Это пересоздаёт весь список при каждом добавлении и вставляет чужой текст как HTML. Проси createElement и textContent.`,
+> Разметку часто собирают через \`innerHTML += '<li>' + title + '</li>'\`. Это пересоздаёт весь список при каждом добавлении и вставляет чужой текст как HTML. Используй createElement и textContent.`,
     },
     {
       stage: 'modify',
@@ -115,7 +115,7 @@ render(document.querySelector('#lessons'), lessons)`,
         { name: 'теги в названии остались текстом', code: "eq(document.querySelector('#lessons img'), null); eq(document.querySelectorAll('#lessons li')[2].textContent, 'Теги <img> и <a>')" },
         { name: 'у пройденного урока класс done', code: "const items = document.querySelectorAll('#lessons li'); ok(items[0].classList.contains('done'), 'нет класса done у первого урока'); ok(!items[1].classList.contains('done'), 'лишний класс done у второго урока')" },
       ],
-      hint: 'В цикле: `const li = document.createElement(\'li\')`, `li.textContent = lesson.title`, `if (lesson.done) li.classList.add(\'done\')`, `list.append(li)`.',
+      hint: "Какие три шага нужны для каждого урока: создать элемент, заполнить текст, добавить в список? Где добавить класс для пройденных?",
       solution: `const lessons = [
   { title: 'Переменные', done: true },
   { title: 'Циклы', done: false },
@@ -150,7 +150,7 @@ showProgress(2, 5)`,
         { name: '1 из 3 → 33%', code: "showProgress(1, 3); eq(document.querySelector('#bar').style.width, '33%')" },
         { name: '0 из 0 → 0%, без NaN', code: "showProgress(0, 0); eq(document.querySelector('#bar').style.width, '0%')" },
       ],
-      hint: 'Процент: `total ? Math.round(done / total * 100) : 0`. Деление на ноль даёт NaN, поэтому случай total = 0 обработай отдельно.',
+      hint: "Что даёт деление на ноль? Какой случай нужно обработать отдельно до расчёта процента?",
       solution: `function showProgress(done, total) {
   const percent = total ? Math.round((done / total) * 100) : 0
   document.querySelector('#count').textContent = done + ' из ' + total
@@ -175,7 +175,7 @@ document.querySelector('subtitle').textContent = lesson.subtitle`,
         { name: 'заголовок заполнен', code: "eq(document.querySelector('h1').textContent, 'DOM')" },
         { name: 'подзаголовок заполнен', code: "eq(document.querySelector('p').textContent, 'Дерево страницы')" },
       ],
-      hint: 'Посмотри на разметку: у h1 класс, у p — id. В селекторе класс пишется через точку, id — через решётку. Без символа селектор ищет тег.',
+      hint: "Посмотри на разметку: у какого элемента класс, у какого id? Как каждый из них пишется в селекторе?",
       solution: `const lesson = { title: 'DOM', subtitle: 'Дерево страницы' }
 
 document.querySelector('.title').textContent = lesson.title
@@ -186,7 +186,7 @@ document.querySelector('#subtitle').textContent = lesson.subtitle`,
       type: 'review',
       id: 'r-dom',
       hard: true,
-      q: 'ИИ написал показ комментариев. Найди строки с ошибками.',
+      q: 'Код показывает комментарии. Найди строки с ошибками.',
       code: `const list = document.querySelector('#comments')
 const counter = document.querySelector('#count')
 
@@ -309,7 +309,7 @@ btn.addEventListener('click', () => {
         { name: 'после 1 клика — «♥ 1»', code: "const b = document.querySelector('#like'); b.click(); eq(b.textContent, '♥ 1')" },
         { name: 'после ещё 2 кликов — «♥ 3»', code: "const b = document.querySelector('#like'); b.click(); b.click(); eq(b.textContent, '♥ 3')" },
       ],
-      hint: 'Заведи `let likes = 0` снаружи обработчика. Внутри: `likes++` и `btn.textContent = \'♥ \' + likes`.',
+      hint: "Где хранить число лайков, чтобы оно не обнулялось при каждом клике? Что поменять в обработчике после увеличения?",
       solution: `const btn = document.querySelector('#like')
 let likes = 0
 
@@ -336,7 +336,7 @@ const out = document.querySelector('#out')
         { name: "' Аня ' → «Привет, Аня!»", code: "document.querySelector('#name').value = ' Аня '; document.querySelector('#form').dispatchEvent(new Event('submit', { cancelable: true })); eq(document.querySelector('#out').textContent, 'Привет, Аня!')" },
         { name: 'поле очищено после приветствия', code: "document.querySelector('#name').value = 'Боря'; document.querySelector('#form').dispatchEvent(new Event('submit', { cancelable: true })); eq(document.querySelector('#name').value, '')" },
       ],
-      hint: "`form.addEventListener('submit', (e) => { e.preventDefault(); const name = input.value.trim(); ... })`. Пустая строка после trim — это falsy.",
+      hint: "Что браузер делает с формой по умолчанию при отправке и как это отменить? Как проверить, что имя не пустое после обрезки пробелов?",
       solution: `const form = document.querySelector('#form')
 const input = document.querySelector('#name')
 const out = document.querySelector('#out')
@@ -372,7 +372,7 @@ btn.addEventListener('click', showSaved())`,
         { name: 'до клика надписи нет', code: "eq(document.querySelector('#status').textContent, '')" },
         { name: 'после клика — «Сохранено»', code: "document.querySelector('#save').click(); eq(document.querySelector('#status').textContent, 'Сохранено')" },
       ],
-      hint: '`showSaved()` со скобками вызывает функцию прямо сейчас, а в addEventListener уходит её результат — undefined. Передай саму функцию.',
+      hint: "Чем showSaved отличается от showSaved()? Что получает addEventListener во втором случае?",
       solution: `const btn = document.querySelector('#save')
 const status = document.querySelector('#status')
 
@@ -386,7 +386,7 @@ btn.addEventListener('click', showSaved)`,
       stage: 'challenge',
       type: 'review',
       id: 'r-events',
-      q: 'ИИ написал поиск по урокам. Найди строки, из-за которых поиск работает неправильно.',
+      q: 'Код ищет по урокам. Найди строки, из-за которых поиск работает неправильно.',
       code: `const form = document.querySelector('#search-form')
 const input = document.querySelector('#search')
 
@@ -492,7 +492,7 @@ target — самый глубокий элемент: иконка, \`<b>\`, т
 
 \`<li data-id="m5-dom">\` → \`li.dataset.id\`. Так элемент разметки связывают с данными: по id находим урок в массиве.
 
-> React делегирует события за тебя: обработчики onClick на самом деле висят на корне приложения. Но на чистом JS ИИ часто вешает обработчик в цикле — это первый кандидат на ревью.`,
+> React делегирует события за тебя: обработчики onClick на самом деле висят на корне приложения. Но на чистом JS обработчик часто вешают в цикле — это первый кандидат на ревью.`,
     },
     {
       stage: 'modify',
@@ -513,7 +513,7 @@ list.querySelectorAll('li').forEach((li) => {
         { name: 'новый пункт тоже работает', code: "const li = document.createElement('li'); li.dataset.id = '3'; li.innerHTML = '<span>Функции</span>'; document.querySelector('#list').append(li); li.querySelector('span').click(); ok(li.classList.contains('done'), 'пункт, добавленный позже, не реагирует')" },
         { name: 'клик по самому списку мимо пунктов не ломает код', code: "document.querySelector('#list').click(); ok(true)" },
       ],
-      hint: "`list.addEventListener('click', (e) => { const li = e.target.closest('li'); if (!li) return; li.classList.toggle('done') })`.",
+      hint: "Обработчик один, на списке. Как по e.target найти пункт, по которому кликнули, и что делать, если клик пришёлся мимо пункта?",
       solution: `const list = document.querySelector('#list')
 
 list.addEventListener('click', (e) => {
@@ -543,7 +543,7 @@ list.addEventListener('click', (e) => {
         { name: 'клик по иконке удаляет пункт', code: "document.querySelector('li[data-id=\"1\"] .icon').click(); eq(document.querySelector('li[data-id=\"1\"]'), null)" },
         { name: 'клик по самой кнопке тоже удаляет', code: "document.querySelector('li[data-id=\"2\"] button').click(); eq(document.querySelectorAll('#list li').length, 0)" },
       ],
-      hint: 'При клике по иконке target — это span, а не button. Найди кнопку через `e.target.closest(\'button\')` и проверь, что она нашлась.',
+      hint: "Что окажется в e.target, если кликнуть по иконке внутри кнопки? Как подняться от него до самой кнопки?",
       solution: `const list = document.querySelector('#list')
 
 list.addEventListener('click', (e) => {
@@ -557,7 +557,7 @@ list.addEventListener('click', (e) => {
       type: 'review',
       id: 'r-delegation',
       hard: true,
-      q: 'ИИ переписал список уроков на делегирование. Найди строки с багами.',
+      q: 'Список уроков переписали на делегирование. Найди строки с багами.',
       code: `const list = document.querySelector('#lessons')
 
 function onLessonClick(e) {
@@ -672,7 +672,7 @@ console.log(loadSettings())`,
         { name: 'сохранённое смешивается с умолчаниями', code: "localStorage.setItem('settings', JSON.stringify({ theme: 'dark' })); eq(loadSettings(), { theme: 'dark', fontSize: 16, sound: true })" },
         { name: 'defaults не меняется', code: "localStorage.clear(); loadSettings().theme = 'pink'; eq(defaults.theme, 'light')" },
       ],
-      hint: 'Внутри try: `const saved = JSON.parse(...)`, верни `{ ...defaults, ...saved }`. В catch верни `{ ...defaults }`. Если ключа нет, saved будет null — spread от null просто ничего не добавит.',
+      hint: "Что может пойти не так при чтении: ключа нет, JSON испорчен? Как объединить сохранённые поля с defaults и что вернуть при ошибке?",
       solution: `const defaults = { theme: 'light', fontSize: 16, sound: true }
 
 function loadSettings() {
@@ -702,7 +702,7 @@ console.log(localStorage.getItem('done'))`,
         { name: 'повтор не дублирует', code: "localStorage.clear(); markDone('a'); markDone('a'); markDone('b'); eq(JSON.parse(localStorage.getItem('done')), ['a', 'b'])" },
         { name: 'старые данные сохраняются', code: "localStorage.setItem('done', JSON.stringify(['x'])); markDone('y'); eq(JSON.parse(localStorage.getItem('done')), ['x', 'y'])" },
       ],
-      hint: "`const done = JSON.parse(localStorage.getItem('done')) ?? []`. Проверь `done.includes(id)`, добавь через push и сохрани через JSON.stringify.",
+      hint: "Что вернёт getItem, если ключа ещё нет? Как получить массив из строки, обновить его и сохранить обратно строкой?",
       solution: `function markDone(id) {
   const done = JSON.parse(localStorage.getItem('done')) ?? []
   if (!done.includes(id)) done.push(id)
@@ -755,7 +755,7 @@ console.log(daysSince())`,
         { name: 'визит сегодня → 0 дней', code: 'saveVisit(); eq(daysSince(), 0)' },
         { name: 'визит 3 дня назад → 3', code: "localStorage.setItem('visit', JSON.stringify({ at: new Date(Date.now() - 3 * 86400000 - 1000) })); eq(daysSince(), 3)" },
       ],
-      hint: 'JSON превратил дату в строку вида "2026-01-15T10:00:00.000Z". Чтобы снова получить Date, оберни её: `new Date(строка)`.',
+      hint: "Во что JSON превращает объект Date? Как из такой строки снова получить дату?",
       solution: `function saveVisit() {
   localStorage.setItem('visit', JSON.stringify({ at: new Date() }))
 }
@@ -825,13 +825,13 @@ import Card, { LIMIT, formatTime } from './utils.js'
 
 \`'./utils.js'\` — свой файл, путь относительно текущего. \`'react'\` — пакет из node_modules. Сборщик (Vite) разрешает оба варианта.
 
-> Когда ИИ присылает код несколькими файлами, сначала сверь импорты с экспортами: каждое имя в фигурных скобках должно быть экспортировано именно так.`,
+> Когда код приходит несколькими файлами, сначала сверь импорты с экспортами: каждое имя в фигурных скобках должно быть экспортировано именно так.`,
     },
     {
       stage: 'challenge',
       type: 'review',
       id: 'r-imports',
-      q: 'ИИ разнёс код по файлам. Найди импорты, которые не сработают или вернут не то.',
+      q: 'Код разнесли по файлам. Найди импорты, которые не сработают или вернут не то.',
       code: `// utils.js
 export default function formatTime(min) {
   return Math.floor(min / 60) + ' ч ' + (min % 60) + ' мин'

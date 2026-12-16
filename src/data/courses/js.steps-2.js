@@ -64,7 +64,7 @@ const progress = { 'm4-vars': true, 'js-loops': false }
 progress['m4-vars']   // true — без перебора всего списка
 \`\`\`
 
-> ИИ часто хранит прогресс массивом и каждый раз ищет в нём через find. Для «пройден ли урок X» объект-справочник проще и быстрее.`,
+> Прогресс часто хранят массивом и каждый раз ищут в нём через find. Для «пройден ли урок X» объект-справочник проще и быстрее.`,
     },
     {
       stage: 'modify',
@@ -90,7 +90,7 @@ console.log(doneMinutes([
         { name: 'пустой список → 0', code: 'eq(doneMinutes([]), 0)' },
         { name: 'ничего не пройдено → 0', code: "eq(doneMinutes([{ minutes: 5 }, { minutes: 7, done: false }]), 0)" },
       ],
-      hint: 'Внутри цикла сначала пропусти непройденные: `if (!lesson.done) continue`. Для отсутствующих минут подойдёт `lesson.minutes ?? 0`.',
+      hint: "Какие уроки не должны попасть в сумму? А что подставить, если у урока нет minutes?",
       solution: `function doneMinutes(lessons) {
   let sum = 0
   for (const lesson of lessons) {
@@ -121,7 +121,7 @@ console.log(groupByModule([
         { name: 'пустой список → {}', code: 'eq(groupByModule([]), {})' },
         { name: 'один модуль', code: "eq(groupByModule([{ module: 'git', title: 'Коммиты' }]), { git: ['Коммиты'] })" },
       ],
-      hint: 'Для каждого урока: если `groups[lesson.module]` ещё нет, положи туда пустой массив. Потом добавь в него название через push.',
+      hint: "Что лежит в groups[lesson.module], когда урок этого модуля встретился впервые? Что нужно сделать до push?",
       solution: `function groupByModule(lessons) {
   const groups = {}
   for (const lesson of lessons) {
@@ -167,7 +167,7 @@ console.log(titleOf('js-loops'))`,
         { name: "titleOf('m4-vars') → 'Переменные'", code: "eq(titleOf('m4-vars'), 'Переменные')" },
         { name: "titleOf('nope') → 'Без названия'", code: "eq(titleOf('nope'), 'Без названия')" },
       ],
-      hint: '`titles.id` ищет поле, которое буквально называется «id». Чтобы подставить значение переменной, нужны квадратные скобки.',
+      hint: "titles.id ищет поле, которое буквально называется «id». Как подставить значение переменной в качестве ключа?",
       solution: `const titles = { 'm4-vars': 'Переменные', 'js-loops': 'Циклы' }
 
 function titleOf(id) {
@@ -243,7 +243,7 @@ Spread копирует **один уровень**. Вложенные объе
 
 \`function Card({ title, done = false })\` — деструктуризация пропсов. \`const [count, setCount] = useState(0)\` — деструктуризация массива. \`setLesson({ ...lesson, done: true })\` — обновление через spread.
 
-> Если ИИ пишет \`props.lesson.title\` пять раз подряд, попроси деструктурировать: \`const { title } = props.lesson\`. Код станет короче, а опечатку в имени поля видно сразу.`,
+> Если в коде \`props.lesson.title\` пять раз подряд, деструктурируй: \`const { title } = props.lesson\`. Код станет короче, а опечатку в имени поля видно сразу.`,
     },
     {
       stage: 'modify',
@@ -264,7 +264,7 @@ console.log(original.done, updated.done)`,
         { name: 'исходный объект не изменился', code: "const src = { id: 'a', done: false }; withDone(src); eq(src.done, false)" },
         { name: 'вернулся новый объект', code: "const src = { id: 'a', done: false }; ok(withDone(src) !== src, 'функция вернула тот же объект')" },
       ],
-      hint: 'Собери новый объект из старого и перезапиши одно поле: `{ ...lesson, done: true }`.',
+      hint: "Как собрать новый объект из старого и перезаписать в нём одно поле, не трогая исходный?",
       solution: `function withDone(lesson) {
   return { ...lesson, done: true }
 }`,
@@ -284,7 +284,7 @@ console.log(splitFirst(['HTML', 'CSS', 'JS']))`,
         { name: 'один элемент → rest пустой', code: "eq(splitFirst([1]), { first: 1, rest: [] })" },
         { name: 'пустой массив → first undefined, rest []', code: 'eq(splitFirst([]), { first: undefined, rest: [] })' },
       ],
-      hint: '`const [first, ...rest] = list` — и верни `{ first, rest }`. Короткая запись `{ first }` означает `{ first: first }`.',
+      hint: "Какой синтаксис деструктуризации собирает «все остальные» элементы в массив?",
       solution: `function splitFirst(list) {
   const [first, ...rest] = list
   return { first, rest }
@@ -312,7 +312,7 @@ const [p, , q = 7] = [10, 20]`,
       stage: 'challenge',
       type: 'review',
       id: 'r-props',
-      q: 'ИИ написал функцию, которая готовит данные для карточки урока. Найди строки, которые портят чужие данные.',
+      q: 'Функция готовит данные для карточки урока. Найди строки, которые портят чужие данные.',
       code: `function cardData(props) {
   const { title, minutes } = props.lesson
   const { done = false } = props.lesson
@@ -397,7 +397,7 @@ console.log(user.settings.theme, deep.settings.theme)`,
 const next = lessons.map((l) => (l.id === id ? { ...l, done: true } : l))
 \`\`\`
 
-> Если ИИ пишет \`lessons.push(x); setLessons(lessons)\`, экран не обновится: массив тот же самый. Нужно \`setLessons([...lessons, x])\`.`,
+> Если в коде \`lessons.push(x); setLessons(lessons)\`, экран не обновится: массив тот же самый. Нужно \`setLessons([...lessons, x])\`.`,
     },
     {
       stage: 'modify',
@@ -419,7 +419,7 @@ console.log(list[0].done, next[0].done, list === next)`,
         { name: 'вернулся новый массив', code: "const src = [{ id: 'a', done: false }]; ok(toggleDone(src, 'a') !== src, 'вернулся тот же массив')" },
         { name: 'неизменённые уроки — те же объекты', code: "const src = [{ id: 'a', done: false }, { id: 'b', done: true }]; ok(toggleDone(src, 'a')[1] === src[1], 'урок b скопирован без нужды')" },
       ],
-      hint: 'Пройди массив через `map`. Для урока с нужным id верни `{ ...l, done: !l.done }`, для остальных — сам `l`.',
+      hint: "Какой метод массива даёт новый массив той же длины? Что вернуть для урока с нужным id, а что — для остальных?",
       solution: `function toggleDone(lessons, id) {
   return lessons.map((l) => (l.id === id ? { ...l, done: !l.done } : l))
 }`,
@@ -443,7 +443,7 @@ console.log(anya.tags, next.tags)`,
         { name: 'tags в результате — новый массив', code: "const u = { name: 'А', tags: [] }; ok(addTag(u, 'js').tags !== u.tags, 'массив tags общий с исходным')" },
         { name: 'вернулся новый объект', code: "const u = { name: 'А', tags: [] }; ok(addTag(u, 'js') !== u, 'вернулся тот же объект')" },
       ],
-      hint: 'Одного `{ ...user }` мало: массив tags останется общим. Скопируй и его: `tags: [...user.tags, tag]`.',
+      hint: "После { ...user } массив tags у копии и у оригинала — один и тот же или разные? Что ещё нужно скопировать?",
       solution: `function addTag(user, tag) {
   return { ...user, tags: [...user.tags, tag] }
 }`,
@@ -488,7 +488,7 @@ console.log(boris.settings.notify.push)`,
         { name: 'defaults не меняются', code: "const a = createProfile('A'); a.settings.notify.email = false; eq(defaults.notify.email, true)" },
         { name: 'тема по-прежнему копируется', code: "eq(createProfile('C').settings.theme, 'light')" },
       ],
-      hint: 'Spread копирует только верхний уровень: notify у всех профилей — один и тот же объект. Нужна глубокая копия: `structuredClone(defaults)`. Или скопируй notify отдельно.',
+      hint: "Spread копирует только верхний уровень. Сколько разных объектов notify получилось у профилей? Как скопировать и вложенный объект?",
       solution: `const defaults = { theme: 'light', notify: { email: true, push: true } }
 
 function createProfile(name) {
@@ -560,7 +560,7 @@ map, filter, find, reduce, slice, concat — **не меняют**, возвра
 
 \`[].reduce((a, b) => a + b)\` падает с TypeError: свернуть пустой массив не из чего. Всегда передавай второй аргумент: \`reduce(fn, 0)\`.
 
-> Длинную цепочку \`filter → map → sort\` от ИИ читай по шагам: что приходит на вход каждого метода и что выходит.`,
+> Длинную цепочку \`filter → map → sort\` читай по шагам: что приходит на вход каждого метода и что выходит.`,
     },
     {
       stage: 'modify',
@@ -581,7 +581,7 @@ console.log(nextTitles([
         { name: 'сортировка чисел, а не строк: 5 раньше 10', code: "eq(nextTitles([{ title: 'A', minutes: 10 }, { title: 'B', minutes: 5 }]), ['B', 'A'])" },
         { name: 'исходный массив не изменился', code: "const src = [{ title: 'A', minutes: 10 }, { title: 'B', minutes: 5 }]; nextTitles(src); eq(src.map((l) => l.title), ['A', 'B'])" },
       ],
-      hint: 'Порядок: `filter` → `sort((a, b) => a.minutes - b.minutes)` → `map`. filter уже возвращает новый массив, поэтому sort после него исходный не тронет.',
+      hint: "В каком порядке вызвать filter, sort и map? Меняет ли sort массив, на котором его вызвали, и важно ли это после filter?",
       solution: `function nextTitles(lessons) {
   return lessons
     .filter((l) => !l.done)
@@ -608,7 +608,7 @@ console.log(stats([
         { name: 'пустой список', code: 'eq(stats([]), { total: 0, done: 0, minutesLeft: 0 })' },
         { name: 'всё пройдено', code: 'eq(stats([{ minutes: 10, done: true }]), { total: 1, done: 1, minutesLeft: 0 })' },
       ],
-      hint: 'total — это length. done — длина отфильтрованного массива. Для minutesLeft отфильтруй непройденные и сверни через `reduce((sum, l) => sum + l.minutes, 0)`.',
+      hint: "total и done — это длины каких массивов? А minutesLeft — сумма по каким урокам и каким методом её посчитать?",
       solution: `function stats(lessons) {
   const left = lessons.filter((l) => !l.done)
   return {
@@ -658,7 +658,7 @@ console.log(players.map((p) => p.name))`,
         { name: 'исходный порядок не изменился', code: "const src = [{ name: 'А', score: 1 }, { name: 'Б', score: 9 }]; top3(src); eq(src.map((p) => p.name), ['А', 'Б'])" },
         { name: 'меньше трёх игроков — вернуть всех', code: "eq(top3([{ name: 'А', score: 1 }]).length, 1)" },
       ],
-      hint: 'Две ошибки. sort меняет массив, на котором вызван, поэтому сначала скопируй: `[...players]`. А `a.score - b.score` сортирует по возрастанию; для убывания поменяй местами.',
+      hint: "Ошибок две. Меняет ли sort исходный массив? И в каком порядке сортирует a.score - b.score?",
       solution: `function top3(players) {
   return [...players].sort((a, b) => b.score - a.score).slice(0, 3)
 }`,
@@ -667,7 +667,7 @@ console.log(players.map((p) => p.name))`,
       stage: 'challenge',
       type: 'review',
       id: 'r-arrays',
-      q: 'ИИ обработал список уроков. Найди строки с багами.',
+      q: 'Код обрабатывает список уроков. Найди строки с багами.',
       code: `const lessons = getLessons()
 const titles = lessons.map((l) => l.title)
 const done = lessons.filter((l) => l.done = true)
@@ -760,7 +760,7 @@ function makeCounter() {
 
 Каждый рендер компонента — новый вызов функции со своими переменными. Обработчик, созданный в рендере, видит значения **этого** рендера. Отсюда «устаревшее значение» в setTimeout или useEffect: функция замкнула старый count.
 
-> Если ИИ объясняет баг словами «stale closure», это ровно оно: функция смотрит на переменные того вызова, где её создали.`,
+> Если баг называют «stale closure», это ровно оно: функция смотрит на переменные того вызова, где её создали.`,
     },
     {
       stage: 'modify',
@@ -783,7 +783,7 @@ console.log(init(), init())`,
         { name: 'повторные вызовы возвращают первый результат', code: 'const f = once((x) => x * 2); eq([f(5), f(10)], [10, 10])' },
         { name: 'у каждого once своя память', code: 'const f = once(() => 1); const g = once(() => 2); eq([f(), g()], [1, 2])' },
       ],
-      hint: 'Заведи в `once` (снаружи возвращаемой функции) две переменные: `called` и `result`. Внутренняя функция их видит через замыкание.',
+      hint: "Что внутренняя функция должна помнить между вызовами? Где объявить эти переменные, чтобы она их видела, а снаружи их не было?",
       solution: `function once(fn) {
   let called = false
   let result
@@ -812,7 +812,7 @@ console.log(canSend(), canSend(), canSend())`,
         { name: 'лимит 0: сразу false', code: 'eq(createLimiter(0)(), false)' },
         { name: 'лимитеры независимы', code: 'const a = createLimiter(1); const b = createLimiter(1); a(); eq(b(), true)' },
       ],
-      hint: 'Счётчик вызовов объяви внутри createLimiter, а не снаружи: тогда у каждого лимитера будет свой.',
+      hint: "Где объявлен счётчик вызовов: общий для всех лимитеров или свой у каждого? Что изменится, если перенести его внутрь createLimiter?",
       solution: `function createLimiter(max) {
   let used = 0
   return function () {
@@ -870,7 +870,7 @@ console.log(click())`,
         { name: 'первый клик → «Кликов: 1»', code: "clicks = 0; eq(click(), 'Кликов: 1')" },
         { name: 'второй клик → «Кликов: 2»', code: "clicks = 0; click(); eq(click(), 'Кликов: 2')" },
       ],
-      hint: 'Строка label собрана один раз, когда clicks был 0. Строки не обновляются сами. Собирай подпись внутри click, после увеличения.',
+      hint: "Когда собрана строка label и какое значение clicks было в тот момент? Обновляются ли строки сами?",
       solution: `let clicks = 0
 
 function click() {
@@ -984,7 +984,7 @@ console.log(cart.items.length)`,
         { name: 'remove убирает товар', code: 'const c = new Cart(); c.add({ id: 1, price: 300 }); c.add({ id: 2, price: 200 }); c.remove(1); eq(c.items, [{ id: 2, price: 200 }]); eq(c.total, 200)' },
         { name: 'total — геттер, а не метод', code: "const c = new Cart(); ok(typeof c.total === 'number', 'c.total должно быть числом, а не функцией')" },
       ],
-      hint: 'Геттер: `get total() { return this.items.reduce(...) }`. Для remove подойдёт `this.items = this.items.filter((i) => i.id !== id)`.',
+      hint: "total должен пересчитываться при каждом чтении — какой синтаксис класса для этого подходит? Каким методом массива проще всего убрать товар по id?",
       solution: `class Cart {
   constructor() {
     this.items = []
@@ -1030,7 +1030,7 @@ console.log(new Quiz('Типы', ['a', 'b']).label())`,
         { name: 'title берётся из Lesson', code: "eq(new Quiz('CSS', []).title, 'CSS')" },
         { name: 'Quiz — это Lesson', code: "ok(new Quiz('X', []) instanceof Lesson, 'Quiz должен наследовать Lesson')" },
       ],
-      hint: 'Наследник обязан вызвать конструктор родителя через `super(...)` до первого обращения к this. Родителю нужен title.',
+      hint: "Что наследник обязан сделать в конструкторе до первого обращения к this? Что нужно передать родителю?",
       solution: `class Lesson {
   constructor(title) {
     this.title = title
@@ -1055,7 +1055,7 @@ class Quiz extends Lesson {
       type: 'review',
       id: 'r-class',
       hard: true,
-      q: 'ИИ написал класс прогресса по курсу. Найди строки, из-за которых он сломается или будет врать.',
+      q: 'Класс считает прогресс по курсу. Найди строки, из-за которых он сломается или будет врать.',
       code: `class Progress {
   constructor(lessons) {
     this.lessons = lessons
@@ -1152,7 +1152,7 @@ console.log('Код после ошибок продолжает работат�
 
 Ловит ошибку и даёт программе продолжить работу. Бросай ошибки через \`throw new Error('...')\`: у объекта Error есть стек, по нему видно место. Пустой \`catch {}\` прячет баги: ошибка случилась, а ты об этом не узнаешь.
 
-> Когда спрашиваешь ИИ про баг, приложи полный текст ошибки, строку из стека и что ты уже проверил. Так ответ будет про твой баг, а не общий.`,
+> Когда просишь помощи с багом, приложи полный текст ошибки, строку из стека и что ты уже проверил. Так ответ будет про твой баг, а не общий.`,
     },
     {
       stage: 'modify',
@@ -1173,7 +1173,7 @@ console.log(toMinutes('полтора часа'))`,
         { name: "'1:75' → Error", code: "let err; try { toMinutes('1:75') } catch (e) { err = e } ok(err instanceof Error, 'минут больше 59 — тоже ошибка')" },
         { name: "'2' → Error", code: "let err; try { toMinutes('2') } catch (e) { err = e } ok(err instanceof Error, 'без двоеточия — ошибка')" },
       ],
-      hint: "После split проверь: частей ровно две, `Number.isNaN(h)` и `Number.isNaN(m)` — false, `m` от 0 до 59. Иначе `throw new Error('Неверный формат')`.",
+      hint: "Какие проверки нужны после split: сколько частей, числа ли это, в каком диапазоне минуты? Что сделать, если хоть одна не прошла?",
       solution: `function toMinutes(text) {
   const parts = text.split(':')
   const [h, m] = parts.map(Number)
@@ -1206,7 +1206,7 @@ console.log(lessonTitle('2'))`,
         { name: "lessonTitle(1) → 'Переменные'", code: "eq(lessonTitle(1), 'Переменные')" },
         { name: "lessonTitle('99') → 'Урок не найден'", code: "eq(lessonTitle('99'), 'Урок не найден')" },
       ],
-      hint: "Две причины. Первая: `'2' === 2` — false, приведи id к числу через `Number(id)`. Вторая: find может вернуть undefined, проверь это до чтения .title.",
+      hint: "Причин две. Какого типа id приходит из URL и чем '2' === 2 отличается от 2 === 2? И что вернёт find, если ничего не нашёл?",
       solution: `const lessons = [
   { id: 1, title: 'Переменные' },
   { id: 2, title: 'Циклы' },
@@ -1222,7 +1222,7 @@ function lessonTitle(id) {
       stage: 'challenge',
       type: 'review',
       id: 'r-errors',
-      q: 'ИИ написал работу с сохранённым счётом. Найди строки, из-за которых баги будет трудно найти.',
+      q: 'Код работает с сохранённым счётом. Найди строки, из-за которых баги будет трудно найти.',
       code: `function saveScore(score) {
   try {
     localStorage.setItem('score', JSON.stringify(score))
