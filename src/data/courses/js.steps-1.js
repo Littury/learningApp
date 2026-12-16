@@ -100,7 +100,7 @@ console.log(kindOf(null))`,
         { name: "kindOf({}) → 'object'", code: "eq(kindOf({}), 'object')" },
         { name: "kindOf(undefined) → 'undefined'", code: "eq(kindOf(undefined), 'undefined')" },
       ],
-      hint: 'Сначала обработай особые случаи (`value === null`, `Array.isArray(value)`) и сразу верни результат через return. В конце — общий случай `typeof value`.',
+      hint: "Какие значения typeof описывает неточно? Обработай их первыми и сразу верни результат, а общий случай оставь в конце.",
       solution: `function kindOf(value) {
   if (value === null) return 'null'
   if (Array.isArray(value)) return 'array'
@@ -244,7 +244,7 @@ console.log(lessonLabel(3))`,
         { name: "lessonLabel(11, 21) → 'Урок 11 из 21'", code: "eq(lessonLabel(11, 21), 'Урок 11 из 21')" },
         { name: "lessonLabel(3) → 'Урок 03'", code: "eq(lessonLabel(3), 'Урок 03')" },
       ],
-      hint: '`String(n).padStart(2, \'0\')` даёт «03». Для total проверь `total === undefined` и верни короткий вариант.',
+      hint: "Как из 3 получить «03» — какой метод строки добивает её слева до нужной длины? И что делать, если total не передали?",
       solution: `function lessonLabel(n, total) {
   const num = String(n).padStart(2, '0')
   if (total === undefined) return \`Урок \${num}\`
@@ -268,7 +268,7 @@ console.log(matches('Flexbox и Grid', 'grid'))`,
         { name: "matches('Каскад', '') → true", code: "eq(matches('Каскад', ''), true)" },
         { name: "matches('Каскад', '   ') → true", code: "eq(matches('Каскад', '   '), true)" },
       ],
-      hint: 'Сначала нормализуй запрос: `query.trim().toLowerCase()`. Пустая строка входит в любую строку: `\'abc\'.includes(\'\')` — true.',
+      hint: "Что будет, если в запросе пробелы по краям или заглавные буквы? Приведи запрос и название к одному виду. А что вернёт includes для пустой строки?",
       solution: `function matches(title, query) {
   const q = query.trim().toLowerCase()
   return title.toLowerCase().includes(q)
@@ -292,7 +292,7 @@ console.log(initials(' анна  петрова '))`,
         { name: "initials(' анна  петрова ') → 'АП'", code: "eq(initials(' анна  петрова '), 'АП')" },
         { name: "initials('boris ivanov') → 'BI'", code: "eq(initials('boris ivanov'), 'BI')" },
       ],
-      hint: "Посмотри в консоли, что вернёт `' анна  петрова '.split(' ')`. Там есть пустые строки. Убери пробелы по краям и отфильтруй пустые части (или раздели по регулярному выражению `/\\s+/`).",
+      hint: "Посмотри в консоли, что вернёт split(' ') для « анна  петрова ». Откуда в результате пустые строки и как от них избавиться?",
       solution: `function initials(fullName) {
   const parts = fullName.trim().split(/\\s+/)
   return (parts[0][0] + parts[1][0]).toUpperCase()
@@ -397,7 +397,7 @@ console.log(parseCount('abc'))`,
         { name: "parseCount('-2') → null", code: "eq(parseCount('-2'), null)" },
         { name: "parseCount('0') → 0", code: "eq(parseCount('0'), 0)" },
       ],
-      hint: "Осторожно: `Number('')` и `Number('   ')` дают 0, а не NaN. Пустую строку проверь отдельно через `text.trim() === ''`.",
+      hint: "Проверь в консоли, что дают Number('') и Number('   '). Совпадает ли это с тем, что пустой ввод — не число?",
       solution: `function parseCount(text) {
   if (text.trim() === '') return null
   const n = Number(text)
@@ -426,7 +426,7 @@ console.log(total(prices))`,
         { name: 'total([]) → 0', code: 'eq(total([]), 0)' },
         { name: "total(['9.5', '0.5']) → 10", code: "eq(total(['9.5', '0.5']), 10)" },
       ],
-      hint: 'Число + строка = строка. Приведи каждую цену к числу перед сложением.',
+      hint: "Какого типа цены приходят из полей ввода? Что делает + с числом и строкой?",
       solution: `function total(list) {
   let sum = 0
   for (const p of list) sum = sum + Number(p)
@@ -566,7 +566,7 @@ console.log(greeting(null))`,
         { name: "greeting({}) → 'Привет, гость!'", code: "eq(greeting({}), 'Привет, гость!')" },
         { name: "greeting({ name: '   ' }) → 'Привет, гость!'", code: "eq(greeting({ name: '   ' }), 'Привет, гость!')" },
       ],
-      hint: "`user?.name?.trim()` безопасно достанет имя. Пустую строку после trim подмени через `||` — здесь это как раз уместно: пустое имя должно замениться.",
+      hint: "Что, если user нет, или у него нет name, или name из одних пробелов? Какой оператор безопасно читает свойства по цепочке, а какой подменит пустую строку?",
       solution: `function greeting(user) {
   const name = user?.name?.trim() || 'гость'
   return \`Привет, \${name}!\`
@@ -586,7 +586,7 @@ console.log(greeting(null))`,
         { name: "badge(0, 5) → 'Не начато'", code: "eq(badge(0, 5), 'Не начато')" },
         { name: "badge(2, 5) → '2 из 5'", code: "eq(badge(2, 5), '2 из 5')" },
       ],
-      hint: 'Порядок проверок важен: badge(0, 0) подходит и под «всё решено», и под «не начато». Самый частный случай проверяй первым.',
+      hint: "badge(0, 0) подходит сразу под два условия. Какое из них частный случай и в каком порядке их проверять?",
       solution: `function badge(solved, total) {
   if (total === 0) return null
   if (solved === total) return '✓ Готово'
@@ -613,7 +613,7 @@ console.log(finalPrice(1000, {}))`,
         { name: 'скидки нет → 900', code: 'eq(finalPrice(1000, {}), 900)' },
         { name: 'скидка 25 → 750', code: 'eq(finalPrice(1000, { discount: 25 }), 750)' },
       ],
-      hint: 'Какой оператор считает 0 «пустым», а какой — нет?',
+      hint: "Какой оператор считает 0 «пустым», а какой — нет?",
       solution: `function finalPrice(price, user) {
   const discount = user.discount ?? 10
   return price - (price * discount) / 100
@@ -746,7 +746,7 @@ console.log(countDays([true, true, false, true, true, true, false]))`,
         { name: '[true, true, true, true] → 4', code: 'eq(countDays([true, true, true, true]), 4)' },
         { name: 'серия в конце: [false, true, true] → 2', code: 'eq(countDays([false, true, true]), 2)' },
       ],
-      hint: 'Нужны две переменные: текущая серия и лучшая. День без занятий обнуляет текущую. После каждого дня с занятием сравни текущую с лучшей.',
+      hint: "Сколько чисел нужно помнить, пока идёшь по дням? Что происходит с текущей серией в день без занятий и когда обновляется лучшая?",
       solution: `function countDays(days) {
   let current = 0
   let best = 0
@@ -803,7 +803,7 @@ console.log(firstUndone([{ done: true }, { done: false }]))`,
         { name: 'все пройдены → -1', code: 'eq(firstUndone([{ done: true }, { done: true }]), -1)' },
         { name: 'пустой список → -1', code: 'eq(firstUndone([]), -1)' },
       ],
-      hint: 'Ответь на третий вопрос к циклу: что меняется на каждом шаге? Если первый урок пройден, i так и остаётся 0.',
+      hint: "Ответь на третий вопрос к циклу: что меняется на каждом шаге? Что будет с i, если первый урок пройден?",
       solution: `function firstUndone(lessons) {
   let i = 0
   while (i < lessons.length) {
@@ -920,7 +920,7 @@ console.log(addLesson('События'))`,
         { name: 'исходный массив не меняется', code: "const list = ['DOM']\naddLesson(list, 'События')\neq(list, ['DOM'])" },
         { name: 'возвращается новый массив', code: "const list = ['DOM']\nok(addLesson(list, 'X') !== list, 'Вернулся тот же массив, а нужен новый')" },
       ],
-      hint: 'Новый массив из старого плюс элемент: `[...list, title]`.',
+      hint: "Чистая функция не меняет массив, который ей передали. Как получить новый массив из старого плюс один элемент?",
       solution: `function addLesson(list, title) {
   return [...list, title]
 }`,
@@ -940,7 +940,7 @@ console.log(addLesson('События'))`,
         { name: "0 → '0 мин'", code: "eq(formatMinutes(0), '0 мин')" },
         { name: "180 → '3 ч'", code: "eq(formatMinutes(180), '3 ч')" },
       ],
-      hint: 'Часы — `Math.floor(min / 60)`, остаток минут — `min % 60`. Дальше три случая: только минуты, только часы, и то и другое.',
+      hint: "Как из минут получить целые часы и остаток? Сколько разных случаев вывода получается: только минуты, только часы, и то и другое?",
       solution: `function formatMinutes(min) {
   const h = Math.floor(min / 60)
   const m = min % 60
