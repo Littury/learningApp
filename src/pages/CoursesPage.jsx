@@ -123,7 +123,8 @@ function CoursePanel({ course }) {
   const starts = course.sections.map((_, i) => course.sections.slice(0, i).reduce((n, s) => n + s.lessons.length, 0))
 
   return (
-    <>
+    // display: contents — обёртка только раздаёт цвет курса списку уроков, в раскладке её нет.
+    <div className="course-scope" style={accentStyle(course.color)}>
       <section className="course-card" style={accentStyle(course.color)}>
         <CourseArt scene={course.scene} color={course.color} className="course-art" />
         <div className="course-card-body">
@@ -188,6 +189,6 @@ function CoursePanel({ course }) {
           </ol>
         </section>
       ))}
-    </>
+    </div>
   )
 }

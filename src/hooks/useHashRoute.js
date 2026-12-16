@@ -59,7 +59,9 @@ export function useHashRoute() {
       // а CSS (::view-transition-*) анимирует переход в нужную сторону.
       document.documentElement.dataset.nav = dir
       const t = document.startViewTransition(() => flushSync(update))
-      t.finished.finally(() => delete document.documentElement.dataset.nav)
+      t.finished.finally(() => {
+        if (document.documentElement.dataset.nav === dir) delete document.documentElement.dataset.nav
+      })
     }
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
