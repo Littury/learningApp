@@ -84,11 +84,21 @@ const SOURCES = {
   'web.dev': 'web.dev',
   'doka.guide': 'Дока',
   'react.dev': 'react.dev',
+  'docs.npmjs.com': 'npm Docs',
+  'vite.dev': 'Vite',
+  'oxc.rs': 'Oxc',
+  'prettier.io': 'Prettier',
+  'semver.org': 'semver.org',
+  'docs.github.com': 'GitHub Docs',
+  'github.com': 'GitHub',
+  'stackblitz.com': 'StackBlitz',
+  'code.visualstudio.com': 'VS Code',
 }
 
 function linkMeta(link) {
   const host = new URL(link.url).hostname.replace(/^www\./, '')
-  return [SOURCES[host] ?? host, link.min && `≈${link.min} мин`, link.en && 'на англ.'].filter(Boolean).join(' · ')
+  const source = SOURCES[host] ?? host
+  return [source !== link.title && source, link.min && `≈${link.min} мин`, link.en && 'на англ.'].filter(Boolean).join(' · ')
 }
 
 function LinkText({ link }) {
@@ -96,7 +106,7 @@ function LinkText({ link }) {
     <span className="ext-text">
       <span className="ext-title">{link.title}</span>
       {link.about && <span className="ext-about">{link.about}</span>}
-      <span className="ext-meta">{linkMeta(link)}</span>
+      {linkMeta(link) && <span className="ext-meta">{linkMeta(link)}</span>}
     </span>
   )
 }

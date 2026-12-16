@@ -110,6 +110,9 @@ for (const lesson of allLessons) {
     if (ex.type === 'concept' && ex.options.some((o) => !o.why)) problem(where, 'у варианта нет why')
   }
   for (const s of lesson.article?.sections ?? []) if (!s.title || !s.md?.trim()) problem(lesson.id, 'раздел статьи без заголовка или текста')
+  const links = [...lesson.learn, ...(lesson.article?.sections ?? []).flatMap((s) => s.more ?? [])]
+  for (const l of links) if (!l.title || !/^https:\/\//.test(l.url)) problem(lesson.id, `ссылка без названия или не https: ${l.url}`)
+  if (lesson.article && new Set(links.map((l) => l.url)).size !== links.length) problem(lesson.id, 'одна ссылка дважды')
 }
 
 // Словарь: у аналогии обязательно «где не работает», ссылки [[текст|id]] ведут на существующие термины.
