@@ -93,7 +93,7 @@
   --hero-tag: #2a4387;
   --hero-track: #2a4387;
 
-  --strong: #3462f5;
+  --strong: #2f63f5;
   --strong-ink: #ffffff;
 
   --code-bg: #0f1630;
@@ -499,7 +499,7 @@ a.card:active,
 }
 
 .ring.is-complete .ring-inner {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: #fff;
 }
 
@@ -516,7 +516,7 @@ a.card:active,
 
 .is-done .check {
   background: var(--accent-fill);
-  border-color: var(--accent);
+  border-color: var(--accent-fill);
 }
 
 /* ——— Ссылки и код ——— */
@@ -1774,7 +1774,7 @@ li.parsons-line {
   --soft-l: color-mix(in oklab, var(--acc) 42%, white);
   --soft-r: color-mix(in oklab, var(--acc) 55%, white);
   --pink-c: #f91155;
-  --yellow-c: #ffc400;
+  --yellow-c: #f5b700;
   --blue-c: #005bff;
   --green-c: #12b76a;
   --shade: color-mix(in oklab, var(--acc) 30%, transparent);
@@ -1788,9 +1788,9 @@ li.parsons-line {
   --ink-l: #1d2a4d;
   --ink-r: #131d3a;
   --acc-t: color-mix(in oklab, var(--acc) 85%, white);
-  --soft-t: color-mix(in oklab, var(--acc) 45%, #2a2a30);
-  --soft-l: color-mix(in oklab, var(--acc) 35%, #2a2a30);
-  --soft-r: color-mix(in oklab, var(--acc) 25%, #2a2a30);
+  --soft-t: color-mix(in oklab, var(--acc) 45%, #1e2741);
+  --soft-l: color-mix(in oklab, var(--acc) 35%, #1e2741);
+  --soft-r: color-mix(in oklab, var(--acc) 25%, #1e2741);
   --base-t: #2a3760;
   --base-l: color-mix(in oklab, var(--acc) 35%, #1d2a4d);
   --base-r: color-mix(in oklab, var(--acc) 22%, #131d3a);
@@ -2376,7 +2376,7 @@ li.parsons-line {
 
 .review-line.is-extra {
   background: rgba(255, 255, 255, 0.08);
-  border-left-color: #8e8e96;
+  border-left-color: var(--code-muted);
   text-decoration: line-through;
 }
 
