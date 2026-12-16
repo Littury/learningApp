@@ -1677,8 +1677,7 @@ li.parsons-line {
 }
 
 .lesson-row.is-next {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .lesson-row.is-next .check {
@@ -1704,6 +1703,11 @@ li.parsons-line {
 
 .row-meta .is-solved {
   color: var(--green);
+}
+
+.row-meta .next-mark {
+  color: var(--accent);
+  font-weight: 500;
 }
 
 .tag.tag-accent {

@@ -141,7 +141,7 @@ function CoursePanel({ course }) {
           <p className="course-tagline">{course.tagline}</p>
           <ProgressBar done={done} total={course.lessons.length} label="Прогресс курса" />
           {next && (
-            <a className="btn btn-block btn-dark" href={`#/lesson/${next.id}`}>
+            <a className="btn btn-block" href={`#/lesson/${next.id}`}>
               {done === 0 ? 'Начать курс' : 'Продолжить курс'}
             </a>
           )}
@@ -178,7 +178,7 @@ function CoursePanel({ course }) {
                     <span className="row-body row-body-tight">
                       <span className="row-title">{l.title}</span>
                       <span className="row-meta">
-                        {isNext && <span className="tag tag-accent">Следующий</span>}
+                        {isNext && <span className="next-mark">Следующий</span>}
                         {keys.length > 0 && (
                           <span className={solved === keys.length ? 'is-solved' : ''}>
                             Практика {solved}/{keys.length}
