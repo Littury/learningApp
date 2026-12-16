@@ -46,8 +46,8 @@ const course = {
           title: 'HTTP: запросы, методы и коды ответов',
           why: 'Когда «не грузится», в Network ты увидишь код ответа. 401, 404 и 500 — три разные проблемы с тремя разными решениями. Без этого остаётся только «ничего не работает».',
           learn: [
-            { title: 'MDN: Обзор HTTP', url: 'https://developer.mozilla.org/ru/docs/Web/HTTP/Overview' },
-            { title: 'MDN: Коды ответа HTTP', url: 'https://developer.mozilla.org/ru/docs/Web/HTTP/Status' },
+            { title: 'Обзор HTTP', about: 'Весь протокол на одной странице: соединения, cookie, кэш, версии HTTP.', url: 'https://developer.mozilla.org/ru/docs/Web/HTTP/Overview', min: 15 },
+            { title: 'Fetch: запросы из JavaScript', about: 'Как отправить запрос из кода и проверить код ответа. Пригодится в курсе JavaScript.', url: 'https://learn.javascript.ru/fetch', min: 15 },
           ],
           task: 'Открой вкладку Network на любом сайте и найди запросы с разными методами (GET, POST) и разными кодами (200, 304, 404). Для каждого запиши: метод, код, что это значит.',
         },
