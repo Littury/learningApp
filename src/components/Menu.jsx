@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { allLessons, courses, findCourse, totalExercises } from '../data/program.js'
-import { COURSES, LESSONS, TASKS, plural } from '../lib/plural.js'
-import { ProgressBar } from './ProgressBar.jsx'
+import { allLessons, findCourse } from '../data/program.js'
+import { TASKS, plural } from '../lib/plural.js'
 import { useAccount } from '../hooks/useAccount.jsx'
 import { useProgress } from '../hooks/useProgress.jsx'
 import { countDone, findMistakes, findNextLesson } from '../lib/progress.js'
@@ -28,7 +27,7 @@ export function MenuButton() {
 
   return (
     <>
-      <button type="button" className="burger" aria-label="Открыть меню" onClick={open}>
+      <button type="button" className="burger" aria-label="Открыть меню" aria-haspopup="dialog" onClick={open}>
         <span />
         <span />
       </button>
@@ -69,16 +68,24 @@ function MenuContent({ onClose }) {
         </button>
       </div>
 
-      <ProgramCard />
+      <NextLesson />
 
       <ul className="drawer-links">
         <li>
           <a href="#/">Главная</a>
         </li>
         <li>
+          <a href="#/program">Программа</a>
+        </li>
+        <li>
           <a href="#/review">
             Работа над ошибками
-            {mistakes > 0 && <span className="count">{mistakes}</span>}
+            {mistakes > 0 && (
+              <span className="count">
+                {mistakes}
+                <span className="sr-only"> {plural(mistakes, TASKS)} на повторение</span>
+              </span>
+            )}
           </a>
         </li>
         <li>
@@ -93,56 +100,38 @@ function MenuContent({ onClose }) {
       </ul>
 
       <ThemeSwitch />
-
-      <p className="drawer-label">Курсы</p>
-      <ul className="drawer-links drawer-links-small">
-        {courses.map((c) => (
-          <li key={c.id}>
-            <a href={`#/course/${c.id}`} style={{ '--acc': c.color }}>
-              <span className="chip-dot" aria-hidden="true" />
-              <span className="drawer-course">{c.title}</span>
-              <span className="muted">
-                {countDone(c.lessons, state)}/{c.lessons.length}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </nav>
   )
 }
 
-// Программа целиком: цель, объём, общий прогресс и следующий урок.
-function ProgramCard() {
+// Куда продолжать: следующий урок одной строкой. Обзор программы — на отдельном экране.
+function NextLesson() {
   const { state } = useProgress()
   const done = countDone(allLessons, state)
   const next = findNextLesson(allLessons, state)
 
+  if (!next) {
+    return (
+      <a className="menu-next" href="#/program">
+        <span className="menu-next-label">Программа пройдена</span>
+        <span className="menu-next-title">Время оформлять кейс и идти на собеседования</span>
+      </a>
+    )
+  }
+
+  const course = findCourse(next.courseId)
+  const verb = done === 0 ? 'Начать' : 'Продолжить'
   return (
-    <section className="hero-card program-card">
-      <div className="tags">
-        <span className="tag">{plural(courses.length, COURSES)}</span>
-        <span className="tag">{plural(allLessons.length, LESSONS)}</span>
-        <span className="tag">{plural(totalExercises, TASKS)}</span>
-      </div>
-      <h2 className="program-title">
-        Фронтенд до <span className="slant">Junior</span>
-      </h2>
-      <p className="program-text">
-        В эру ИИ и вайбкодинга код пишется быстро. Цель — понимать, что в нём происходит, и уметь на это влиять.
-      </p>
-      <ProgressBar done={done} total={allLessons.length} label="Общий прогресс" />
-      {next ? (
-        <a className="btn btn-block program-btn" href={`#/lesson/${next.id}`}>
-          <span>{done === 0 ? 'Начать' : 'Продолжить'}</span>
-          <span className="btn-sub">
-            {findCourse(next.courseId).short} · {next.title}
-          </span>
-        </a>
-      ) : (
-        <p className="hero-caption">Программа пройдена. Время оформлять кейс и идти на собеседования.</p>
-      )}
-    </section>
+    <a className="menu-next" href={`#/lesson/${next.id}`}>
+      <span className="menu-next-label">
+        {verb} · {course.short}
+        <span className="sr-only">: </span>
+      </span>
+      <span className="menu-next-title">{next.title}</span>
+      <span className="menu-next-arrow" aria-hidden="true">
+        →
+      </span>
+    </a>
   )
 }
 
@@ -157,6 +146,16 @@ function ThemeSwitch() {
   const [pref, setPref] = useState(getThemePref)
   useEffect(() => subscribeTheme(setPref), [])
 
+  // Радиогруппа по правилам ARIA: Tab заходит на выбранный вариант, стрелки переключают.
+  function onKeyDown(e) {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
+    if (!step) return
+    e.preventDefault()
+    const i = (THEMES.findIndex(([v]) => v === pref) + step + THEMES.length) % THEMES.length
+    setThemePref(THEMES[i][0])
+    e.currentTarget.parentElement.children[i].focus()
+  }
+
   return (
     <div className="theme-switch">
       <p className="drawer-label" id="theme-label">
@@ -169,8 +168,10 @@ function ThemeSwitch() {
             type="button"
             role="radio"
             aria-checked={pref === value}
+            tabIndex={pref === value ? 0 : -1}
             className={pref === value ? 'is-active' : ''}
             onClick={() => setThemePref(value)}
+            onKeyDown={onKeyDown}
           >
             {label}
           </button>

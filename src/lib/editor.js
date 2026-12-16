@@ -31,6 +31,7 @@ export function createEditor(parent, { doc, onChange, label }) {
           autocapitalize: 'off',
           spellcheck: 'false',
           'aria-label': label,
+          tabindex: '0',
         }),
         EditorView.updateListener.of((u) => {
           if (u.docChanged) onChange(u.state.doc.toString())
